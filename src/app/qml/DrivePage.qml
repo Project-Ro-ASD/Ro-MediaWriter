@@ -173,10 +173,9 @@ Page {
     }
 
     onNextButtonClicked: {
-        if (selectedOption != Units.MainSelect.Write)
-            releases.variant.download()
-
         if (!drives.length) {
+            if (selectedOption != Units.MainSelect.Write)
+                releases.variant.download()
             selectedPage = Units.Page.DownloadPage
             return;
         }

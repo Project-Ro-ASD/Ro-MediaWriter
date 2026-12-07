@@ -13,7 +13,7 @@ jobs:
       - name: Install liblzma
         run: |
           sudo apt update
-          sudo apt install liblzma-dev
+          sudo apt install liblzma-dev gpgv
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:

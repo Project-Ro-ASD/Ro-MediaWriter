@@ -36,7 +36,7 @@ class WriteJob : public Job
 {
     Q_OBJECT
 public:
-    explicit WriteJob(const QString &what, const QString &where);
+    explicit WriteJob(const QString &what, const QString &where, const QByteArray &expectedHash);
 
     static int staticOnMediaCheckAdvanced(void *data, long long offset, long long total);
     int onMediaCheckAdvanced(long long offset, long long total);
@@ -51,6 +51,7 @@ public slots:
     void onFileChanged(const QString &path);
 
 private:
+    QByteArray m_expectedHash;
     QFileSystemWatcher watcher{};
 };
 

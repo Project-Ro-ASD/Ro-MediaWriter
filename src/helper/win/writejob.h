@@ -38,7 +38,7 @@ class WriteJob : public QObject
 {
     Q_OBJECT
 public:
-    explicit WriteJob(const QString &image, const QString &driveNumber, QObject *parent);
+    explicit WriteJob(const QString &image, const QString &driveNumber, const QByteArray &expectedHash, QObject *parent);
 
     static int staticOnMediaCheckAdvanced(void *data, long long offset, long long total);
     int onMediaCheckAdvanced(long long offset, long long total);
@@ -55,6 +55,7 @@ private slots:
 
 private:
     QString m_image;
+    QByteArray m_expectedHash;
     std::unique_ptr<WinDiskManagement> m_diskManagement;
     std::unique_ptr<WinDisk> m_disk;
 

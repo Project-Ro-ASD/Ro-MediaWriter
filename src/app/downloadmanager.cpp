@@ -41,12 +41,12 @@ QString DownloadManager::dir()
 {
     QString d = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
 
-    return d;
+    return QDir(d).filePath("Ro-ASD MediaWriter");
 }
 
 QString DownloadManager::userAgent()
 {
-    QString ret = QString("FedoraMediaWriter/%1 (").arg(MEDIAWRITER_VERSION);
+    QString ret = QString("RoASDMediaWriter/%1 (").arg(MEDIAWRITER_VERSION);
     ret.append(QString("%1").arg(QSysInfo::prettyProductName().replace(QRegularExpression("[()]"), "")));
     ret.append(QString("; %1").arg(QSysInfo::buildAbi()));
     ret.append(QString("; %1").arg(QLocale(QLocale().language()).name()));
@@ -77,14 +77,17 @@ QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &ur
     m_mirrorCache.clear();
     m_mirrorCache << url.toString();
 
-    if (m_current)
-        m_current->deleteLater();
-
-    m_current = new Download(this, receiver, bareFileName, progress);
-    connect(m_current, &QObject::destroyed, [&]() {
-        m_current = nullptr;
+    cancel();
+    auto *download = new Download(this, receiver, bareFileName, progress);
+    m_current = download;
+    connect(download, &QObject::destroyed, this, [this, download] {
+        if (m_current == download)
+            m_current = nullptr;
     });
-    fetchPageAsync(this, "https://mirrors.fedoraproject.org/mirrorlist?path=" + url.path());
+    QTimer::singleShot(0, download, [this, download] {
+        if (m_current == download && download->hasCatchedUp())
+            download->handleNewReply(tryAnotherMirror());
+    });
 
     return bareFileName + ".part";
 }
@@ -120,7 +123,10 @@ QNetworkReply *DownloadManager::tryAnotherMirror()
     QNetworkRequest request;
     // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
     request.setUrl(m_mirrorCache.first());
-    request.setRawHeader("Range", QString("bytes=%1-").arg(m_current->bytesDownloaded()).toLocal8Bit());
+    request.setRawHeader("Accept-Encoding", "identity");
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    if (m_current->bytesDownloaded() > 0)
+        request.setRawHeader("Range", "bytes=" + QByteArray::number(m_current->bytesDownloaded()) + "-");
     if (!options.noUserAgent)
         request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
 
@@ -237,9 +243,12 @@ void Download::handleNewReply(QNetworkReply *reply)
     }
     mDebug() << this->metaObject()->className() << "Trying to download from a mirror:" << reply->url();
 
-    if (m_reply)
+    if (m_reply) {
+        m_reply->disconnect(this);
         m_reply->deleteLater();
+    }
     m_reply = reply;
+    m_checkRange = !m_path.isEmpty();
     // have only a 64MB buffer in case the user is on a very fast network
     m_reply->setReadBufferSize(64 * 1024 * 1024);
     m_reply->setParent(this);
@@ -313,6 +322,27 @@ void Download::onReadyRead()
 {
     if (!m_reply)
         return;
+    if (m_checkRange) {
+        m_checkRange = false;
+        const int status = m_reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (status == 200 && m_previousSize > 0) {
+            m_file->close();
+            m_file->open(QIODevice::WriteOnly | QIODevice::Truncate);
+            m_previousSize = 0;
+            m_bytesDownloaded = 0;
+            m_hash.reset();
+        } else if (status != 200 && (status != 206 || !m_reply->rawHeader("Content-Range").startsWith("bytes " + QByteArray::number(m_previousSize) + "-"))) {
+            m_receiver->onDownloadError(tr("The server returned an invalid download range."));
+            m_timer.stop();
+            m_reply->disconnect(this);
+            m_reply->abort();
+            m_reply->readAll();
+            m_downloadFailed = true;
+            deleteLater();
+            return;
+        }
+    }
+
     QByteArray buf = m_reply->read(1024 * 64);
     if (m_reply->error() == QNetworkReply::NoError && buf.size() > 0) {
         m_bytesDownloaded += buf.size();
@@ -381,6 +411,8 @@ void Download::onFinished()
             onReadyRead();
             qApp->eventDispatcher()->processEvents(QEventLoop::ExcludeSocketNotifiers);
         }
+        if (m_downloadFailed)
+            return;
         mDebug() << this->metaObject()->className() << "Finished successfully";
         if (m_file) {
             m_file->close();
@@ -421,6 +453,8 @@ void Download::onTimedOut()
     QNetworkReply *reply = manager()->tryAnotherMirror();
     if (reply)
         handleNewReply(reply);
-    else
+    else {
         m_receiver->onDownloadError(tr("Connection timed out"));
+        deleteLater();
+    }
 }

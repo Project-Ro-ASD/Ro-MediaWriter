@@ -130,7 +130,7 @@ Page {
             id: messageRestore
             visible: currentStatus === Units.DownloadStatus.Write_Verifying ||
                      currentStatus === Units.DownloadStatus.Writing
-            text: qsTr("Your drive is being resized to a smaller capacity. You may resize it back to normal by running Fedora Media Writer again and selecting the Restore option.")
+            text: qsTr("Your drive is being resized to a smaller capacity. You may resize it back to normal by running Ro-ASD MediaWriter again and selecting the Restore option.")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -146,7 +146,7 @@ Page {
         QQC2.Label {
             id: messageArmBoard
             visible: false //boardCombo.otherSelected
-            text: qsTr("Your board or device is not supported by Fedora Media Writer yet. Please check <a href=%1>this page</a> for more information about its compatibility with Fedora and how to create bootable media for it.").arg("https://fedoraproject.org/wiki/Architectures/ARM")
+            text: qsTr("This image may be incompatible with your hardware.")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -277,10 +277,10 @@ Page {
                    currentStatus === Units.DownloadStatus.Failed_Verification ||
                    currentStatus === Units.DownloadStatus.Failed_Download ||
                    currentStatus === Units.DownloadStatus.Ready) {
-            if (selectedOption != Units.MainSelect.Write)
+            if (drives.selected)
+                deviceWarningDialog.open()
+            else if (selectedOption != Units.MainSelect.Write)
                 releases.variant.download()
-            drives.selected.setImage(releases.variant)
-            drives.selected.write(releases.variant)
         }
     }
 }

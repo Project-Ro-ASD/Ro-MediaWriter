@@ -103,21 +103,12 @@ void Progress::reset()
 
 int Options::parse(QStringList argv)
 {
-    int index;
     if (argv.contains("--verbose") || argv.contains("-v")) {
         verbose = true;
         logging = false;
     }
     if (argv.contains("--logging") || argv.contains("-l"))
         logging = true;
-    if ((index = argv.indexOf("--releasesUrl")) >= 0) {
-        if (index >= argv.length() - 1) {
-            printHelp();
-            return 1;
-        } else {
-            releasesUrl = argv[index + 1];
-        }
-    }
     if (argv.contains("--no-user-agent")) {
         noUserAgent = true;
     }
@@ -130,7 +121,7 @@ int Options::parse(QStringList argv)
         MessageHandler::category.setEnabled(QtDebugMsg, true);
 
     if (options.logging) {
-        QString debugFileName = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/FedoraMediaWriter.log";
+        QString debugFileName = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/RoASDMediaWriter.log";
         debugFile = fopen(debugFileName.toStdString().c_str(), "w");
         if (!debugFile) {
             debugFile = stderr;
@@ -143,7 +134,7 @@ int Options::parse(QStringList argv)
 void Options::printHelp()
 {
     QTextStream out(stdout);
-    out << "mediawriter [--no-user-agent] [--releasesUrl <url>] [--logging|-l] [--verbose|-v]\n";
+    out << "mediawriter [--no-user-agent] [--logging|-l] [--verbose|-v]\n";
 }
 
 static void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QString &msg)

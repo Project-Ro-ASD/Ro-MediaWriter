@@ -27,6 +27,7 @@
 #include <QDateTime>
 
 #include "downloadmanager.h"
+#include "roasdcatalog.h"
 
 class ReleaseManager;
 class ReleaseListModel;
@@ -72,11 +73,12 @@ class ReleaseArchitecture;
  * @property selectedIndex the index of the currently selected release
  * @property architectures the list of the available architectures
  */
-class ReleaseManager : public QSortFilterProxyModel, public DownloadReceiver
+class ReleaseManager : public QSortFilterProxyModel
 {
     Q_OBJECT
     Q_PROPERTY(bool frontPage READ frontPage WRITE setFrontPage NOTIFY frontPageChanged)
     Q_PROPERTY(bool beingUpdated READ beingUpdated NOTIFY beingUpdatedChanged)
+    Q_PROPERTY(QString catalogError READ catalogError NOTIFY catalogErrorChanged)
 
     Q_PROPERTY(int filterArchitecture READ filterArchitecture WRITE setFilterArchitecture NOTIFY filterArchitectureChanged)
     Q_PROPERTY(int filterSource READ filterSource WRITE setFilterSource NOTIFY filterSourceChanged)
@@ -98,6 +100,8 @@ public:
     Q_INVOKABLE Release *get(int index) const;
 
     bool beingUpdated() const;
+    QString catalogError() const;
+    Q_INVOKABLE void fetchTestImage();
 
     bool frontPage() const;
     void setFrontPage(bool o);
@@ -107,9 +111,6 @@ public:
 
     Q_INVOKABLE void selectLocalFile(const QString &path = QString());
     ReleaseVariant *localFile() const;
-
-    bool
-    updateUrl(const QString &release, int version, const QString &status, const QString &type, const QString &category, const QDateTime &releaseDate, const QString &architecture, const QString &url, const QString &sha256, int64_t size);
 
     QStringList architectures() const;
     int filterArchitecture() const;
@@ -126,16 +127,13 @@ public:
 
     ReleaseVariant *variant();
 
-    // DownloadReceiver interface
-    void onStringDownloaded(const QString &text) override;
-    virtual void onDownloadError(const QString &message) override;
-
 public Q_SLOTS:
     void fetchReleases();
     void variantChangedFilter();
 
 Q_SIGNALS:
     void beingUpdatedChanged();
+    void catalogErrorChanged();
     void frontPageChanged();
     void filterTextChanged();
     void filterArchitectureChanged();
@@ -153,6 +151,8 @@ private:
     int m_filterSource{0};
     int m_selectedIndex{0};
     bool m_beingUpdated{false};
+    QString m_catalogError;
+    QNetworkAccessManager m_catalogNetwork;
 };
 
 /**
@@ -231,7 +231,6 @@ public:
 
     Release(ReleaseManager *parent, int index, const QString &name, const QString &summary, const QStringList &description, const QString &subvariant, Release::Source source, const QString &icon, const QStringList &screenshots);
     void setLocalFile(const QString &path);
-    bool updateUrl(int version, const QString &status, const QString &type, const QDateTime &releaseDate, const QString &architecture, const QString &url, const QString &sha256, int64_t size);
     ReleaseManager *manager();
 
     int index() const;
@@ -305,10 +304,9 @@ public:
 
     ReleaseVersion(Release *parent, int number, ReleaseVersion::Status status = FINAL, QDateTime releaseDate = QDateTime());
     ReleaseVersion(Release *parent, const QString &file, int64_t size);
+    ReleaseVersion(Release *parent, const RoAsd::Image &image, int order);
     Release *release();
     const Release *release() const;
-
-    bool updateUrl(const QString &status, const QString &type, const QDateTime &releaseDate, const QString &architecture, const QString &url, const QString &sha256, int64_t size);
 
     int number() const;
     QString name() const;
@@ -330,6 +328,7 @@ Q_SIGNALS:
 
 private:
     int m_number{0};
+    QString m_displayName;
     ReleaseVersion::Status m_status{FINAL};
     QDateTime m_releaseDate{};
     QList<ReleaseVariant *> m_variants{};
@@ -390,8 +389,6 @@ public:
     ReleaseVariant(ReleaseVersion *parent, QString url, QString shaHash, int64_t size, ReleaseArchitecture *arch, Type type = LIVE);
     ReleaseVariant(ReleaseVersion *parent, const QString &file, int64_t size);
 
-    bool updateUrl(const QString &url, const QString &sha256, int64_t size);
-
     ReleaseVersion *releaseVersion();
     const ReleaseVersion *releaseVersion() const;
     Release *release();
@@ -404,6 +401,10 @@ public:
 
     QString url() const;
     QString shaHash() const;
+    bool isRoAsdImage() const
+    {
+        return m_roImage.has_value();
+    }
     QString iso() const;
     QString temporaryPath() const;
     qreal size() const;
@@ -438,9 +439,14 @@ Q_SIGNALS:
 
 public Q_SLOTS:
     void download();
+    void setRoAsdImage(const RoAsd::Image &image);
     void resetStatus();
 
 private:
+    void startIsoDownload();
+    std::optional<RoAsd::Image> m_roImage;
+    QNetworkAccessManager m_metadataNetwork;
+    quint64 m_downloadAttempt{0};
     QString m_temporaryIso{};
     QString m_iso{};
     ReleaseArchitecture *m_arch{nullptr};

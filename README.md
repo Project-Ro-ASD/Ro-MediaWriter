@@ -1,10 +1,10 @@
-# Fedora Media Writer
+# Ro-ASD MediaWriter
 
-Fedora Media Writer is a tool that helps users write Fedora images onto USB flash drives. It can automatically download the required image and write it in a `dd`-like fashion using direct device access. Because this overwrites the drive's partition layout, it also provides a **Restore** feature to reformat the drive back to a standard single-partition layout when you are done.
+Ro-ASD MediaWriter downloads approved Ro-ASD ISO releases and writes them to USB drives. The version screen also offers the current team test image on request. You can write a local disk image or restore a USB drive to normal storage.
 
-Fedora Media Writer runs on Linux, Windows, and macOS.
+For downloads, Linux needs `/usr/bin/gpgv`. Windows pilot testers need GnuPG installed in its default location via [Gpg4win](https://gnupg.org/download/). The app checks the signed checksum manifest with its bundled Ro-ASD metadata public key and compares the written bytes to the same SHA-256 digest on Linux and Windows.
 
-![Fedora Media Writer running](/dist/screenshots/linux_main.png)
+This project is based on [Fedora Media Writer](https://github.com/FedoraQt/MediaWriter).
 
 ## Table of Contents
 

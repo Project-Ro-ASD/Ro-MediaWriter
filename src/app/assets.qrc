@@ -44,8 +44,6 @@
         <file alias="silverblue">data/assets/logos/png/256x256/silverblue-logo_color.png</file>
     </qresource>
     <qresource prefix="/">
-        <file alias="metadata.json">data/assets/metadata.json</file>
-        <file alias="releases.json">data/assets/releases.json</file>
         <file alias="downloadPageImage">data/assets/8-download.svg</file>
         <file alias="mainPageImage">data/assets/1-source.svg</file>
     </qresource>

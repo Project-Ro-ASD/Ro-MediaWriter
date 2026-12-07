@@ -396,12 +396,31 @@ bool Drive::write(ReleaseVariant *data)
         return false;
     }
 
+    if (!data)
+        return false;
+
+    if (data->isRoAsdImage() && (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING)) {
+        disconnect(m_waitForImage);
+        m_waitForImage = connect(data, &ReleaseVariant::statusChanged, this, [this, data] {
+            if (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING)
+                return;
+            disconnect(m_waitForImage);
+            if (data->status() == ReleaseVariant::READY)
+                write(data);
+        });
+        return true;
+    }
+
+    if (data->isRoAsdImage() && (data->status() != ReleaseVariant::READY || data->shaHash().isEmpty() || data->iso().isEmpty()))
+        return false;
+
     m_image = data;
-    m_image->setErrorString(QString());
-    if (data && data->size() > 0 && size() > 0 && data->realSize() > size()) {
+    if (data->size() > 0 && size() > 0 && qMax(data->realSize(), data->size()) > size()) {
         m_image->setErrorString(tr("This drive is not large enough."));
+        m_image->setStatus(ReleaseVariant::FAILED);
         return false;
     }
+    m_image->setErrorString(QString());
 
     const QString path = helperPath();
     if (path.isEmpty()) {
@@ -420,6 +439,10 @@ bool Drive::write(ReleaseVariant *data)
     else
         args << data->temporaryPath();
     args << m_deviceIdentifier;
+#if !defined(__APPLE__)
+    if (data->isRoAsdImage())
+        args << data->shaHash();
+#endif
 
     m_process.reset(new QProcess());
     m_process->setProgram(path);
@@ -437,10 +460,11 @@ bool Drive::write(ReleaseVariant *data)
 
 void Drive::cancel()
 {
+    disconnect(m_waitForImage);
     m_error = QString();
 
     if (m_process && m_image) {
-        if (m_image->status() == ReleaseVariant::WRITE_VERIFYING) {
+        if (m_image->status() == ReleaseVariant::WRITE_VERIFYING && !m_image->isRoAsdImage()) {
             m_image->setStatus(ReleaseVariant::FINISHED);
         } else {
             m_image->setErrorString(tr("Stopped before writing has finished."));

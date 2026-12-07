@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/ro-asd">
+        <file alias="metadata.gpg">data/keys/ro-asd-metadata.gpg</file>
+    </qresource>
+</RCC>

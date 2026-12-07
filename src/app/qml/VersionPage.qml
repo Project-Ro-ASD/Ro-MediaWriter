@@ -24,60 +24,45 @@ import QtQuick.Layouts
 
 Page {
     id: versionPage
-    property int prevSource: 0
+    text: qsTr("Ro-ASD releases")
 
-    text: qsTr("Select Fedora Release")
+    QQC2.CheckBox {
+        id: testing
+        text: qsTr("Show the current team test image")
+        enabled: !releases.beingUpdated
+        onToggled: {
+            releases.selectedIndex = checked ? 2 : 0
+            if (checked)
+                releases.fetchTestImage()
+            else
+                releases.fetchReleases()
+        }
+    }
 
     QQC2.Label {
-        text: qsTr("Select from:")
-    }
-
-    QQC2.RadioButton {
-        checked: true
-        text: qsTr("Official Editions")
-        onClicked: changeFilter(Units.Source.Product)
-    }
-
-    QQC2.RadioButton {
-        text: qsTr("Atomic Desktops")
-        onClicked: changeFilter(Units.Source.Emerging)
-    }
-
-    QQC2.RadioButton {
-        text: qsTr("Spins")
-        onClicked: changeFilter(Units.Source.Spins)
-    }
-
-    QQC2.RadioButton {
-        text: qsTr("Labs")
-        onClicked: changeFilter(Units.Source.Labs)
-    }
-
-    QQC2.ComboBox {
-        id: selectFromComboBox
         Layout.fillWidth: true
-        Layout.topMargin: units.gridUnit / 2
-        textRole: "name"
-        valueRole: "sourceIndex"
-        model: releases
-        onCurrentValueChanged: updateSelectedIndex()
-    }
-
-    function changeFilter(filter) {
-        releases.filterSource = filter
-        if (releases.filterSource != prevSource) {
-            prevSource = releases.filterSource
-            selectFromComboBox.currentIndex = 0
+        wrapMode: Text.WordWrap
+        text: {
+            if (releases.beingUpdated)
+                return qsTr("Loading releases…")
+            if (releases.catalogError)
+                return releases.catalogError
+            if (!releases.variant)
+                return qsTr("No downloadable release is available.")
+            if (testing.checked)
+                return qsTr("This image is intended for team testing.")
+            return qsTr("Choose a Ro-ASD version on the next screen.")
         }
     }
 
-    function updateSelectedIndex() {
-        // Guard passing an invalid value we get when resetting
-        // index while changing filter above
-        if (selectFromComboBox.currentValue) {
-            releases.selectedIndex = parseInt(selectFromComboBox.currentValue)
-        }
+    QQC2.Button {
+        text: qsTr("Refresh")
+        enabled: !releases.beingUpdated
+        onClicked: testing.checked ? releases.fetchTestImage() : releases.fetchReleases()
     }
+
+    Component.onCompleted: releases.selectedIndex = 0
+    nextButtonEnabled: !releases.beingUpdated && !!releases.variant
 
     onPreviousButtonClicked: selectedPage = Units.Page.MainPage
     onNextButtonClicked: selectedPage = Units.Page.DrivePage

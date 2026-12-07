@@ -28,10 +28,13 @@
 
 #include <lzma.h>
 
+#include "isoimagehash.h"
 #include "isomd5/libcheckisomd5.h"
+#include <QFileInfo>
 
-WriteJob::WriteJob(const QString &what, const QString &where)
+WriteJob::WriteJob(const QString &what, const QString &where, const QByteArray &expectedHash)
     : Job(what, where)
+    , m_expectedHash(expectedHash)
 {
     connect(&watcher, &QFileSystemWatcher::fileChanged, this, &WriteJob::onFileChanged);
     QTimer::singleShot(0, this, SLOT(work()));
@@ -193,7 +196,26 @@ bool WriteJob::check(int fd)
 {
     out << "CHECK\n";
     out.flush();
-    switch (mediaCheckFD(fd, &WriteJob::staticOnMediaCheckAdvanced, this)) {
+    int result;
+    if (m_expectedHash.isEmpty()) {
+        result = mediaCheckFD(fd, &WriteJob::staticOnMediaCheckAdvanced, this);
+    } else {
+        auto [owner, buffer, capacity] = pageAlignedBuffer();
+        const bool verified = ::lseek(fd, 0, SEEK_SET) == 0
+            && verifyWrittenIso(
+                                  QFileInfo(what).size(),
+                                  m_expectedHash,
+                                  buffer,
+                                  capacity,
+                                  [fd](char *data, qint64 bytes) {
+                                      return ::read(fd, data, bytes);
+                                  },
+                                  [this](qint64 offset, qint64 total) {
+                                      onMediaCheckAdvanced(offset, total);
+                                  });
+        result = verified ? ISOMD5SUM_CHECK_PASSED : ISOMD5SUM_CHECK_FAILED;
+    }
+    switch (result) {
     case ISOMD5SUM_CHECK_NOT_FOUND:
     case ISOMD5SUM_CHECK_PASSED:
         out << "DONE\n";
