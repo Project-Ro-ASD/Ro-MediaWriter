@@ -40,5 +40,12 @@ endif()
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED Core DBus Gui Network Svg Qml Quick QuickControls2 Widgets)
 
 add_subdirectory(src)
+include(CTest)
+if (BUILD_TESTING)
+    add_executable(roasdcatalog-test tests/roasdcatalog.cpp src/app/roasdcatalog.cpp)
+    target_include_directories(roasdcatalog-test PRIVATE src/app)
+    target_link_libraries(roasdcatalog-test PRIVATE Qt6::Core)
+    add_test(NAME roasdcatalog COMMAND roasdcatalog-test)
+endif()
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)
