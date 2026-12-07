@@ -48,56 +48,6 @@ jobs:
           name: org.fedoraproject.MediaWriter.flatpak
           path: org.fedoraproject.MediaWriter.flatpak
 
-  macOS:
-    strategy:
-      matrix:
-        arch: [x86_64, arm64]
-        include:
-          - arch: x86_64
-            runner: macos-15-intel
-            dmg_suffix: ""
-          - arch: arm64
-            runner: macos-15
-            dmg_suffix: "-arm64"
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{env.QT_VERSION}}
-          modules: qtimageformats
-          cache: true
-          cache-key-prefix: ${{ github.job }}-${{ matrix.arch }}-qt
-
-      - name: Build
-        run: |
-          set -eo pipefail
-          mkdir build
-          cd build
-          if [ "${{ matrix.arch }}" == "x86_64" ]; then
-            cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch }}"
-          else
-            cmake .. -DCMAKE_BUILD_TYPE=Release
-          fi
-          cmake --build . --parallel
-
-      - name: Bundle
-        run: |
-          set -eo pipefail
-          "$QT_ROOT_DIR"/bin/macdeployqt build/src/app/FedoraMediaWriter.app -qmldir=src/app/qml -executable=build/src/app/FedoraMediaWriter.app/Contents/MacOS/helper
-          # No idea why but macdeployqt deploys debug libs too, just remove them, maybe fix this sometimes
-          for i in `find build/src/app/FedoraMediaWriter.app/ -name '*.dSYM'`; do rm -fr "$i"; done
-          cd build/src/app/
-          "$QT_ROOT_DIR"/bin/macdeployqt FedoraMediaWriter.app -dmg -always-overwrite
-          mv FedoraMediaWriter.dmg ../../../FedoraMediaWriter-macos${{ matrix.dmg_suffix }}.dmg
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: FedoraMediaWriter-macos${{ matrix.dmg_suffix }}.dmg
-          path: FedoraMediaWriter-macos${{ matrix.dmg_suffix }}.dmg
-
   Windows-MSVC:
     runs-on: windows-latest
     steps:

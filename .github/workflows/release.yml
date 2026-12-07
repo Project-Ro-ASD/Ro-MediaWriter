@@ -8,67 +8,6 @@ env:
     QT_VERSION: '6.10.2'
 
 jobs:
-  macOS:
-    strategy:
-      matrix:
-        arch: [x86_64, arm64]
-        include:
-          - arch: x86_64
-            runner: macos-15-intel
-            dmg_arch_suffix: ""
-          - arch: arm64
-            runner: macos-15
-            dmg_arch_suffix: "-arm64"
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Set env (TAG_NAME)
-        run: echo "TAG_NAME=$(bash ./dist/get-tag-name.sh)" >> $GITHUB_ENV
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{env.QT_VERSION}}
-          modules: qtimageformats
-          cache: true
-          cache-key-prefix: ${{ github.job }}-${{ matrix.arch }}-qt
-
-      - name: Build
-        run: |
-          set -eo pipefail
-          mkdir build
-          cd build
-          if [ "${{ matrix.arch }}" == "x86_64" ]; then
-            cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch }}"
-          else
-            cmake .. -DCMAKE_BUILD_TYPE=Release
-          fi
-          cmake --build . --parallel
-
-      - name: Bundle
-        run: |
-          set -eo pipefail
-          "$QT_ROOT_DIR"/bin/macdeployqt build/src/app/FedoraMediaWriter.app -qmldir=src/app/qml -executable=build/src/app/FedoraMediaWriter.app/Contents/MacOS/helper
-          # No idea why but macdeployqt deploys debug libs too, just remove them, maybe fix this sometimes
-          for i in `find build/src/app/FedoraMediaWriter.app/ -name '*.dSYM'`; do rm -fr "$i"; done
-          cd build/src/app/
-          "$QT_ROOT_DIR"/bin/macdeployqt FedoraMediaWriter.app -dmg -always-overwrite
-          mv FedoraMediaWriter.dmg ../../../FedoraMediaWriter-macos${{ matrix.dmg_arch_suffix }}-${{ env.TAG_NAME }}.dmg
-
-      - name: Upload artifact (for direct download from workflow)
-        uses: actions/upload-artifact@v6
-        with:
-          # Use the dmg_arch_suffix for the artifact name
-          name: FedoraMediaWriter-macos${{ matrix.dmg_arch_suffix }}-${{ env.TAG_NAME }}.dmg
-          path: FedoraMediaWriter-macos${{ matrix.dmg_arch_suffix }}-${{ env.TAG_NAME }}.dmg
-
-      - name: Upload to GitHub (release)
-        run: |
-          set -eo pipefail
-          # Pass the full filename including the architecture suffix
-          bash dist/upload-to-github.sh github_api_token=${{ secrets.GITHUB_TOKEN }} tag="${{ env.TAG_NAME }}" filename="FedoraMediaWriter-macos${{ matrix.dmg_arch_suffix }}-${{ env.TAG_NAME }}.dmg"
-
   Windows-MSVC:
     runs-on: windows-latest
     steps:
