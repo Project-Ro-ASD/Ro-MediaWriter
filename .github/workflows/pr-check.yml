@@ -27,6 +27,7 @@ jobs:
           cd build
           cmake ..
           make -j5
+          ctest --output-on-failure
 
   Flatpak:
     runs-on: ubuntu-latest
