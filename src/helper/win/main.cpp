@@ -38,8 +38,8 @@ int main(int argc, char *argv[])
     const QStringList args = app.arguments();
     if (args.count() == 3 && args[1] == "restore") {
         new RestoreJob(args[2], &app);
-    } else if (args.count() == 4 && args[1] == "write") {
-        new WriteJob(args[2], args[3], &app);
+    } else if ((args.count() == 4 || args.count() == 5) && args[1] == "write") {
+        new WriteJob(args[2], args[3], args.value(4).toLatin1(), &app);
     } else {
         QTextStream err(stderr);
         err << "Helper: Wrong arguments entered\n";

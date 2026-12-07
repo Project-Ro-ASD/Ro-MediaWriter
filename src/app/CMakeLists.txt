@@ -12,6 +12,7 @@ set(MEDIAWRITER_SRCS
     portalfiledialog.cpp
     releasemanager.cpp
     roasdcatalog.cpp
+    roasdverification.cpp
     utilities.cpp
 )
 
@@ -28,7 +29,7 @@ if (WIN32)
     set (MEDIAWRITER_SRCS ${MEDIAWRITER_SRCS} windrivemanager.cpp)
 endif()
 
-qt6_add_resources(MEDIAWRITER_SRCS assets.qrc qml.qrc ${CMAKE_SOURCE_DIR}/src/translations/translations.qrc)
+qt6_add_resources(MEDIAWRITER_SRCS roasdkeys.qrc assets.qrc qml.qrc ${CMAKE_SOURCE_DIR}/src/translations/translations.qrc)
 
 if (WIN32)
     qt6_add_resources(MEDIAWRITER_SRCS windowsicon.qrc)

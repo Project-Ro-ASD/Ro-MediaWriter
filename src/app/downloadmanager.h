@@ -133,6 +133,8 @@ private:
     Progress *m_progress{nullptr};
     QTimer m_timer{};
     bool m_catchingUp{false};
+    bool m_checkRange{false};
+    bool m_downloadFailed{false};
 
     QFile *m_file{nullptr};
     QByteArray m_buf{};

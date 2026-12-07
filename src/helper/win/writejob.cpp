@@ -33,7 +33,9 @@
 
 #include <lzma.h>
 
+#include "isoimagehash.h"
 #include "isomd5/libcheckisomd5.h"
+#include <QFileInfo>
 
 static QString getLastError()
 {
@@ -42,9 +44,10 @@ static QString getLastError()
     return QString::fromWCharArray(message).trimmed();
 }
 
-WriteJob::WriteJob(const QString &image, const QString &driveNumber, QObject *parent)
+WriteJob::WriteJob(const QString &image, const QString &driveNumber, const QByteArray &expectedHash, QObject *parent)
     : QObject(parent)
     , m_image(image)
+    , m_expectedHash(expectedHash)
 {
     const int wmiDriveNumber = driveNumber.toInt();
 
@@ -499,7 +502,26 @@ bool WriteJob::check(HANDLE driveHandle)
         return false;
     }
 
-    switch (mediaCheckFD(_open_osfhandle(reinterpret_cast<intptr_t>(driveHandle), 0), &WriteJob::staticOnMediaCheckAdvanced, this)) {
+    int result;
+    if (m_expectedHash.isEmpty()) {
+        result = mediaCheckFD(_open_osfhandle(reinterpret_cast<intptr_t>(driveHandle), 0), &WriteJob::staticOnMediaCheckAdvanced, this);
+    } else {
+        QByteArray buffer(1024 * 1024, Qt::Uninitialized);
+        const bool verified = verifyWrittenIso(
+            QFileInfo(m_image).size(),
+            m_expectedHash,
+            buffer.data(),
+            buffer.size(),
+            [driveHandle](char *buffer, qint64 bytes) -> qint64 {
+                DWORD count = 0;
+                return ReadFile(driveHandle, buffer, DWORD(bytes), &count, nullptr) ? count : -1LL;
+            },
+            [this](qint64 offset, qint64 total) {
+                onMediaCheckAdvanced(offset, total);
+            });
+        result = verified ? ISOMD5SUM_CHECK_PASSED : ISOMD5SUM_CHECK_FAILED;
+    }
+    switch (result) {
     case ISOMD5SUM_CHECK_NOT_FOUND:
     case ISOMD5SUM_CHECK_PASSED:
         m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Check passed"));

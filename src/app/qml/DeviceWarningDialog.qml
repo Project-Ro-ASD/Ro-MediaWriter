@@ -24,6 +24,9 @@ import QtQuick.Layouts
 ModalDialog {
     id: deviceWarningDialog
 
+    property var targetDrive
+    onAboutToShow: targetDrive = drives.selected
+
     width: Math.max(360, units.gridUnit * 20)
     height: Math.max(180, units.gridUnit * 10)
 
@@ -39,7 +42,7 @@ ModalDialog {
 
         QQC2.Label {
             Layout.fillWidth: true
-            text: qsTr("The entire device (all of %1) will be erased and the selected image will be written to it. Do you want to continue?").arg(formatSize(drives.selected ? drives.selected.size : 0))
+            text: targetDrive ? qsTr("%1 (%2) will be erased to write %3.").arg(targetDrive.name).arg(formatSize(targetDrive.size)).arg((selectedOption === Units.MainSelect.Write ? releases.variant.iso.split("/").pop() : releases.selected.version.name)) : qsTr("The selected drive was disconnected.")
             wrapMode: QQC2.Label.Wrap
         }
 
@@ -59,12 +62,16 @@ ModalDialog {
 
             QQC2.Button {
                 id: continueButton
+                enabled: !!targetDrive && targetDrive === drives.selected
                 onClicked: {
+                    const drive = targetDrive
+                    if (selectedOption != Units.MainSelect.Write)
+                        releases.variant.download()
                     deviceWarningDialog.close()
                     selectedPage = Units.Page.DownloadPage
-                    if (drives.selected) {
-                        drives.selected.setImage(releases.variant)
-                        drives.selected.write(releases.variant)
+                    if (drive) {
+                        drive.setImage(releases.variant)
+                        drive.write(releases.variant)
                     }
                 }
                 text: {

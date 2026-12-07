@@ -26,6 +26,7 @@ Requires:       qt6-qtdeclarative
 Requires:       polkit
 %endif
 Requires:       xz-libs
+Requires:       /usr/bin/gpgv
 
 %if !0%{?flatpak}
 %if 0%{?fedora} && 0%{?fedora} != 25

@@ -209,6 +209,7 @@ Q_SIGNALS:
 
 protected:
     ReleaseVariant *m_image{nullptr};
+    QMetaObject::Connection m_waitForImage;
     Progress *m_progress{nullptr};
     QString m_deviceName;
     QString m_deviceIdentifier;
