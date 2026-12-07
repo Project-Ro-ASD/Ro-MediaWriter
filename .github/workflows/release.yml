@@ -110,7 +110,10 @@ jobs:
         shell: bash
         if: ${{ !steps.cache-qt.outputs.cache-hit }}
         run: |
-          eval "$(./dist/win/make-vs2022-env.bat)"
+          msvc_env="$(./dist/win/make-vs2022-env.bat)" || exit 1
+          eval "$msvc_env"
+          command -v cl.exe >/dev/null || exit 1
+          export CC=cl.exe CXX=cl.exe
           git clone https://git.tukaani.org/xz.git
           cd xz
           git checkout v5.4.5
@@ -128,7 +131,10 @@ jobs:
       - name: Build MediaWriter
         shell: bash
         run: |
-          eval "$(./dist/win/make-vs2022-env.bat)"
+          msvc_env="$(./dist/win/make-vs2022-env.bat)" || exit 1
+          eval "$msvc_env"
+          command -v cl.exe >/dev/null || exit 1
+          export CC=cl.exe CXX=cl.exe
           mkdir build
           cd build
           export CPM_SOURCE_CACHE=~/cpm-cache

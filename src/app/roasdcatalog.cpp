@@ -19,8 +19,7 @@ const QRegularExpression versionPattern(QStringLiteral("\\A[A-Za-z0-9][A-Za-z0-9
 
 bool matchesUrl(const QUrl &url, const QString &host, const QString &path)
 {
-    return url.isValid() && url.scheme() == "https" && url.authority() == host
-        && !url.hasQuery() && !url.hasFragment() && url.path(QUrl::FullyEncoded) == path;
+    return url.isValid() && url.scheme() == "https" && url.authority() == host && !url.hasQuery() && !url.hasFragment() && url.path(QUrl::FullyEncoded) == path;
 }
 
 std::optional<Image> parseImage(const QJsonObject &row, bool test)
@@ -57,9 +56,7 @@ std::optional<Image> parseImage(const QJsonObject &row, bool test)
         prefix = "/images/" + image.channel + "/" + image.version + "/";
     }
 
-    if (!image.date.isValid() || !matchesUrl(image.iso, host, prefix + image.filename)
-        || !matchesUrl(image.checksum, host, prefix + "SHA256SUMS")
-        || !matchesUrl(image.signature, host, prefix + "SHA256SUMS.asc"))
+    if (!image.date.isValid() || !matchesUrl(image.iso, host, prefix + image.filename) || !matchesUrl(image.checksum, host, prefix + "SHA256SUMS") || !matchesUrl(image.signature, host, prefix + "SHA256SUMS.asc"))
         return std::nullopt;
     return image;
 }

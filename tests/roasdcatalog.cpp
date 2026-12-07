@@ -19,9 +19,15 @@ QJsonObject release(const QString &channel, const QString &version, const QStrin
     const QString filename = "Ro-ASD-" + version + "-" + channel + "-x86_64.iso";
     const QString base = "https://downloads.ro-asd.org/images/" + channel + "/" + version + "/";
     return {
-        {"channel", channel}, {"version", version}, {"date", date}, {"filename", filename},
-        {"arch", "x86_64"}, {"bytes", qint64(3526602752)}, {"iso", base + filename},
-        {"checksum", base + "SHA256SUMS"}, {"signature", base + "SHA256SUMS.asc"},
+        {"channel", channel},
+        {"version", version},
+        {"date", date},
+        {"filename", filename},
+        {"arch", "x86_64"},
+        {"bytes", qint64(3526602752)},
+        {"iso", base + filename},
+        {"checksum", base + "SHA256SUMS"},
+        {"signature", base + "SHA256SUMS.asc"},
     };
 }
 
@@ -56,7 +62,6 @@ int main()
         "checksums": "https://packages.ro-asd.org/iso/fedora/44/Ro-ASD-44-integration-0003/SHA256SUMS",
         "signature": "https://packages.ro-asd.org/iso/fedora/44/Ro-ASD-44-integration-0003/SHA256SUMS.asc"
     })");
-    check(test && test->channel == "testing" && test->date == QDate(2026, 11, 21),
-          "The HP test record must parse independently of official releases");
+    check(test && test->channel == "testing" && test->date == QDate(2026, 11, 21), "The HP test record must parse independently of official releases");
     return EXIT_SUCCESS;
 }
