@@ -11,8 +11,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-24 15:36+0100\n"
-"PO-Revision-Date: 2026-05-07 17:59+0000\n"
-"Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
+"PO-Revision-Date: 2026-10-25 13:18+0000\n"
+"Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <https://translate.fedoraproject.org/projects/"
 "fedora-media-writer/mediawriter/sl/>\n"
 "Language: sl\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #: ../src/app/qml/AboutDialog.qml:48
 msgctxt "AboutDialog|"
@@ -274,13 +274,12 @@ msgstr "Vstavite USB pogon."
 #: ../src/app/qml/DownloadPage.qml:133
 msgctxt "DownloadPage|"
 msgid ""
-"Your drive will be resized to a smaller capacity. You may resize it back to "
-"normal by using Fedora Media Writer. This will remove installation media "
-"from your drive."
+"Your drive is being resized to a smaller capacity. You may resize it back to "
+"normal by running Fedora Media Writer again and selecting the Restore option."
 msgstr ""
-"Vaš pogon bo spremenil velikost na manjšo vrednosti. Lahko ga nazaj povečate "
-"na normalno velikost z uporabo Fedora Media Writer. To pa bo odstranilo "
-"medij namestitve iz vašega pogona."
+"Vaš pogon se spreminja na manjšo velikost Lahko ga spremenite v normalno "
+"stanje, tako da ponovno zaženete Fedora Media Writer in izberete možnost "
+"Obnovi."
 
 #: ../src/app/qml/DownloadPage.qml:141
 msgctxt "DownloadPage|"
@@ -350,13 +349,10 @@ msgid "This drive is not large enough."
 msgstr "Ta pogon ni dovolj velik."
 
 #: ../src/app/drivemanager.cpp:397
-#, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Could not find the helper binary. Check your installation."
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
 msgstr ""
-"Ni bilo mogoče najti izvajalno obliko pomočnika. Preverite vašo namestitev."
+"Ni bilo možno najti izvajalne datoteke pomočnika. Preverite vašo namestitev."
 
 #: ../src/app/drivemanager.cpp:435
 msgctxt "Drive|"
@@ -678,7 +674,7 @@ msgstr "Pripravljeno za pisanje"
 msgctxt "ReleaseVariant|"
 msgid "Image file was saved to your downloads folder. Writing is not possible"
 msgstr ""
-"Datoteka slike OS je bila shranjena v vašo mapo prenosov. Pisanje ni mogoče"
+"Datoteka slike OS je bila shranjena v vašo mapo prenosov. Pisanje ni možno"
 
 #: ../src/app/releasemanager.h:383
 msgctxt "ReleaseVariant|"
@@ -1039,12 +1035,9 @@ msgid "Failed to write entire image. Total written: %1 out of %2"
 msgstr "Zapis celotne slike je spodletel. Skupaj zapisano %1 od %2"
 
 #: ../src/helper/win/writejob.cpp:480
-#, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for data verification for %1:"
 msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
-msgstr "Ni bilo mogoče odpreti pogona za preverjanje podatkov za %1:"
+msgstr "Ni se bilo možno postaviti na začetek pogona za preverjanje"
 
 #: ../src/app/qml/main.qml:80 ../src/app/qml/main.qml:127
 msgctxt "main|"
@@ -1071,7 +1064,7 @@ msgstr "Obnovi"
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:9
 #: ../src/app/data/org.fedoraproject.MediaWriter.desktop:3
 msgid "Fedora Media Writer"
-msgstr "Fedora Media Writer"
+msgstr "Zapisovalnik medijev Fedora"
 
 #. (itstool) path: component/summary
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
@@ -1122,11 +1115,8 @@ msgstr "usb"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
-#, fuzzy
-#| msgctxt "DeviceWarningDialog|"
-#| msgid "Write"
 msgid "writer"
-msgstr "Piši"
+msgstr "writer"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
@@ -1136,17 +1126,17 @@ msgstr "live"
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
 msgid "spin"
-msgstr ""
+msgstr "spin"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
 msgid "creator"
-msgstr ""
+msgstr "ustvarjalci"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
 msgid "media"
-msgstr ""
+msgstr "mediji"
 
 #: ../src/app/data/org.fedoraproject.MediaWriter.desktop:48
 msgid "Write Fedora images to your portable drives"
@@ -1180,6 +1170,11 @@ msgid ""
 "or download it manually from:\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
 msgstr ""
+"Neuspel prejem Visual C++ Redistributable.\n"
+"\n"
+"Preverite svojo internetno povezavo in poskusite znova\n"
+"ali ga ročno prenesite z naslova:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
 
 #: NSIS:VCRedistDownloading
 msgctxt "NSIS:VCRedistDownloading"
@@ -1200,6 +1195,11 @@ msgid ""
 "\n"
 "Would you like to download and install it now? (approximately 25 MB)"
 msgstr ""
+"Microsoft Visual C++ Redistributable ni nameščen na vašem sistemu.\n"
+"\n"
+"Zahtevan je za pravilno delovanje ${APPNAME}.\n"
+"\n"
+"Ali ga želite prejeti in namestiti zdaj (pribl. 25 MB)?"
 
 #: NSIS:VCRedistSkipped
 msgctxt "NSIS:VCRedistSkipped"
@@ -1211,6 +1211,12 @@ msgid ""
 "You can download it manually from:\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
 msgstr ""
+"Izbrali ste preskok namestitve Visual C++ Redistributable.\n"
+"\n"
+"${APPNAME} morda ne bo pravilno deloval brez tega.\n"
+"\n"
+"Prejem lahko izvedete ročno z naslova:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
 
 #~ msgctxt "MacDrive|"
 #~ msgid "Could not find the helper binary. Check your installation."

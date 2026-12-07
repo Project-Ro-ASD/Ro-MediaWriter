@@ -1,0 +1,1222 @@
+# #-#-#-#-#  mediawriter.pot (PACKAGE VERSION)  #-#-#-#-#
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# "#-#-#-#-#  mediawriter.pot (PACKAGE VERSION)  #-#-#-#-#\n"
+# Basil Cat <catice567@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-24 15:36+0100\n"
+"PO-Revision-Date: 2026-07-15 01:33+0000\n"
+"Last-Translator: Basil Cat <catice567@gmail.com>\n"
+"Language-Team: Yoruba <https://translate.fedoraproject.org/projects/fedora-"
+"media-writer/mediawriter/yo/>\n"
+"Language: yo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.7.1\n"
+
+#: ../src/app/qml/AboutDialog.qml:48
+msgctxt "AboutDialog|"
+msgid "About Fedora Media Writer"
+msgstr "Nípa Agbéwòránkálẹ̀ Fedora"
+
+#: ../src/app/qml/AboutDialog.qml:57
+#, qt-format
+msgctxt "AboutDialog|"
+msgid "Version %1"
+msgstr "Ẹ̀yà %1"
+
+#: ../src/app/qml/AboutDialog.qml:64
+msgctxt "AboutDialog|"
+msgid "Fedora Media Writer is now checking for new releases"
+msgstr "Agbéwòránkálẹ̀ Fedora ti ń wá ẹ̀yà tuntun kó lè gbé kalẹ̀"
+
+#: ../src/app/qml/AboutDialog.qml:70
+#, qt-format
+msgctxt "AboutDialog|"
+msgid "Please report bugs or your suggestions on %1"
+msgstr "Jọ, àwọn aṣiṣe tó wà pẹ̀lú ẹ̀rọ %1 , ko jẹ́ ka mọ̀"
+
+#: ../src/app/qml/AboutDialog.qml:93
+msgctxt "AboutDialog|"
+msgid "Close"
+msgstr "Tì"
+
+#: ../src/app/qml/CancelDialog.qml:65
+msgctxt "CancelDialog|"
+msgid "Cancel Download?"
+msgstr "Ṣo fẹ́ dá ìgbàsílẹ̀ dúró?"
+
+#: ../src/app/qml/CancelDialog.qml:67
+msgctxt "CancelDialog|"
+msgid "Cancel Writing?"
+msgstr "Ṣo fẹ́ ka fagilẹ̀ ìgbékálé ta ń ṣe fún àwòrán yìí?"
+
+#: ../src/app/qml/CancelDialog.qml:69
+msgctxt "CancelDialog|"
+msgid "Cancel Verification?"
+msgstr "Ṣo ò fẹ́ ka jẹ́rìísí?"
+
+#: ../src/app/qml/CancelDialog.qml:76
+msgctxt "CancelDialog|"
+msgid ""
+"Download and media writing will be aborted. This process can be resumed any "
+"time later."
+msgstr ""
+"A máa dá ìgbàsílẹ̀ àti ìgbékalẹ̀ àwòrán dúró. O lè tún tẹ̀síwájú nígbàmíì."
+
+#: ../src/app/qml/CancelDialog.qml:78
+msgctxt "CancelDialog|"
+msgid ""
+"Writing process will be aborted and your drive will have to be restored "
+"afterwards."
+msgstr ""
+"A máa dá ìgbékalẹ̀ àwòrán dúró. O máa tún ní láti mú ẹ̀rọ ìpamọ́ ẹ̀ padà bọ̀ sí "
+"ipò tó wà tẹ́lẹ̀."
+
+#: ../src/app/qml/CancelDialog.qml:80
+msgctxt "CancelDialog|"
+msgid "This operation is safe to be cancelled."
+msgstr "O lè dá iṣẹ́ yìí dúró."
+
+#: ../src/app/qml/CancelDialog.qml:97
+msgctxt "CancelDialog|"
+msgid "Continue"
+msgstr "Tẹ̀síwájú"
+
+#: ../src/app/qml/CancelDialog.qml:118
+msgctxt "CancelDialog|"
+msgid "Cancel Download"
+msgstr "Fagilé Ìgbàsílẹ̀"
+
+#: ../src/app/qml/CancelDialog.qml:120
+msgctxt "CancelDialog|"
+msgid "Cancel Writing"
+msgstr "Fagilé Ìgbékalẹ̀ Àwòrán"
+
+#: ../src/app/qml/CancelDialog.qml:122
+msgctxt "CancelDialog|"
+msgid "Cancel Verification"
+msgstr "Fagilé Ìjẹ́rìísí"
+
+#: ../src/app/qml/CancelDialog.qml:124
+msgctxt "CancelDialog|"
+msgid "Cancel"
+msgstr "Fagilé"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:52
+msgctxt "DeviceWarningDialog|"
+msgid "Erase confirmation"
+msgstr "Pa ìmúdájú rẹ́"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:57
+#, qt-format
+msgctxt "DeviceWarningDialog|"
+msgid ""
+"The entire device (all of %1) will be erased and the selected image will be "
+"written to it. Do you want to continue?"
+msgstr ""
+"Gbogbo nkan lórí ẹ̀rọ yìí(Gbogbo ẹ̀rọ %1) máa parẹ́, a máa gbé àwòrán to ti mú "
+"tẹ́lẹ̀ kalẹ̀. Ṣo fẹ́ ka tẹ̀síwájú?"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:72
+msgctxt "DeviceWarningDialog|"
+msgid "Cancel"
+msgstr "Fagilẹ̀"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:88
+msgctxt "DeviceWarningDialog|"
+msgid "Write"
+msgstr "Gbé Àwòrán Kálẹ̀"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:90
+msgctxt "DeviceWarningDialog|"
+msgid "Download && Write"
+msgstr "Gbà àwòrán sílẹ̀ ko lè gbé kálẹ̀"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:91
+msgctxt "DeviceWarningDialog|"
+msgid "Download & Write"
+msgstr "Gbà àwòrán sílẹ̀ ko lè gbé kálẹ̀"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:103
+msgctxt "DeviceWarningDialog|"
+msgid "GB"
+msgstr "Òṣùwọ̀n Àgbomí"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:105
+msgctxt "DeviceWarningDialog|"
+msgid "MB"
+msgstr "Òṣùwọ̀n Àgberuku"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:107
+msgctxt "DeviceWarningDialog|"
+msgid "KB"
+msgstr "Òṣùwọ̀n Àgbẹ̀kàn"
+
+#: ../src/app/qml/DeviceWarningDialog.qml:109
+msgctxt "DeviceWarningDialog|"
+msgid "Bytes"
+msgstr "Òṣùwọ̀n Àgbo"
+
+#: ../src/app/downloadmanager.cpp:235
+msgctxt "Download|"
+msgid "Unable to fetch the requested image."
+msgstr "A ò lè gbà àwòrán yìí sílẹ̀."
+
+#: ../src/app/downloadmanager.cpp:335
+msgctxt "Download|"
+msgid "You ran out of space in your Downloads folder."
+msgstr "Kò sí áàye nínú Afawémọ́lẹ̀ Àgbàsílẹ̀ ẹ̀."
+
+#: ../src/app/downloadmanager.cpp:337
+msgctxt "Download|"
+msgid "The download file is not writable."
+msgstr "A ò lè gbé fáìlì to ti gbàsílẹ̀ kálẹ̀."
+
+#: ../src/app/downloadmanager.cpp:425
+msgctxt "Download|"
+msgid "Connection timed out"
+msgstr "Ìsọpọ̀ Ayélujára ẹ̀ ti rẹ̀ kùnà"
+
+#: ../src/app/qml/DownloadPage.qml:36
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "%1 Successfully Written"
+msgstr "%1 A ti gbé e kálẹ̀ tán"
+
+#: ../src/app/qml/DownloadPage.qml:38
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Writing %1"
+msgstr "A ti ń gbé àwòrán%1 kálẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:40
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Downloading %1"
+msgstr "A ti ń gbà %1 sílẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:42
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Preparing %1"
+msgstr "A ti ń gbáradì %1"
+
+#: ../src/app/qml/DownloadPage.qml:44
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Ready to write %1"
+msgstr "A fẹ́ bẹ̀rẹ̀ gbé %1 kálẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:46
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Failed to download %1"
+msgstr "A ti kùnà láti gbà %1 sílẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:54
+msgctxt "DownloadPage|"
+msgid " B left)"
+msgstr " .Àgbo ló kù"
+
+#: ../src/app/qml/DownloadPage.qml:55
+msgctxt "DownloadPage|"
+msgid " KB left)"
+msgstr " Àgbẹ̀kan ló kù)"
+
+#: ../src/app/qml/DownloadPage.qml:56
+msgctxt "DownloadPage|"
+msgid " MB left)"
+msgstr " Àgberuku ló kú"
+
+#: ../src/app/qml/DownloadPage.qml:57
+msgctxt "DownloadPage|"
+msgid " GB left)"
+msgstr " Àgbomí ló kú"
+
+#: ../src/app/qml/DownloadPage.qml:60 ../src/app/qml/DownloadPage.qml:61
+#: ../src/app/qml/DownloadPage.qml:62 ../src/app/qml/DownloadPage.qml:63
+#, qt-format
+msgctxt "DownloadPage|"
+msgid " (%1"
+msgstr " (%1)"
+
+#: ../src/app/qml/DownloadPage.qml:73
+msgctxt "DownloadPage|"
+msgid "Your drive was unplugged during the process"
+msgstr "Ẹ̀rọ ìpamọ́ ti yọ ara ẹ̀ kúrò nígbà ta ń bé àwòrán kálẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:106
+msgctxt "DownloadPage|"
+msgid "Downloads are saved to the downloads folder."
+msgstr "Àwọn Ìgbàsílẹ̀ la ń fi pamọ́ nínú Afawémọ́lẹ̀ Ìgbàsílẹ̀."
+
+#: ../src/app/qml/DownloadPage.qml:116
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "By writing, you will lose all of the data on %1."
+msgstr "Tí o jẹ́ ka gbé àwòrán yìí kalẹ̀, gbogbo nkan lórí %1 máa sọnù."
+
+#: ../src/app/qml/DownloadPage.qml:124
+msgctxt "DownloadPage|"
+msgid "Please insert an USB drive."
+msgstr "Jọ, fi ẹ̀rọ ìpamọ́ USB sí ẹ̀rọ ayárabíàṣá."
+
+#: ../src/app/qml/DownloadPage.qml:133
+#, fuzzy
+#| msgctxt "DownloadPage|"
+#| msgid ""
+#| "Your drive will be resized to a smaller capacity. You may resize it back "
+#| "to normal by using Fedora Media Writer. This will remove installation "
+#| "media from your drive."
+msgctxt "DownloadPage|"
+msgid ""
+"Your drive is being resized to a smaller capacity. You may resize it back to "
+"normal by running Fedora Media Writer again and selecting the Restore option."
+msgstr ""
+"A máa sìsòdìwọ̀n ẹ̀rọ ìpamọ́ ẹ̀ kí ìpamọ́ ẹ̀ lè kéré si. O lè sìsòdìwọ̀n padà sí "
+"ìpamọ́ tó ní tẹ́lẹ̀ pẹ̀lú Àgbéwòránkálẹ̀ Fedora. Èyí máa yọ àwòrán ìgbékálẹ̀ kúrò "
+"láti ẹ̀rọ ìpamọ́ ẹ̀."
+
+#: ../src/app/qml/DownloadPage.qml:141
+msgctxt "DownloadPage|"
+msgid "Selected:"
+msgstr "Ìyí to ti mú:"
+
+#: ../src/app/qml/DownloadPage.qml:141
+msgctxt "DownloadPage|"
+msgid "None"
+msgstr "Kò sí àwòrán ìgbékálẹ̀ to ti mú"
+
+#: ../src/app/qml/DownloadPage.qml:149
+#, qt-format
+msgctxt "DownloadPage|"
+msgid ""
+"Your board or device is not supported by Fedora Media Writer yet. Please "
+"check <a href=%1>this page</a> for more information about its compatibility "
+"with Fedora and how to create bootable media for it."
+msgstr ""
+"Àgbéwòránkálẹ̀ Fedora kò ní ìtìlẹ́yìn fún ẹ̀rọ àbí ohun iná ẹ̀. Jọ, lọ wò <a "
+"href=%1> ojú-ewé yìí</a> fún ìmọ̀ràn míì nípa ìbámú ẹ̀ pẹ̀lú Fedora, àti báwo "
+"lo ṣe máa gbé àwòrán kálẹ̀ fún ẹ̀."
+
+#: ../src/app/qml/DownloadPage.qml:160
+#, qt-format
+msgctxt "DownloadPage|"
+msgid ""
+"The selected drive's size is %1. It's possible you have selected an external "
+"drive by accident!"
+msgstr ""
+"Ìwọ̀n ẹ̀rọ ìpamọ́ to ti mú jẹ́%1. Bóyá o ti mú ẹ̀rọ ìpamọ́ gbangba ẹ̀ láìròtẹ́lẹ̀!"
+
+#: ../src/app/qml/DownloadPage.qml:168
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Restart and boot from %1 to start using %2."
+msgstr "Tún un pa ko tan, kó sí rorò láti orí %1 ko lè bẹ̀rẹ̀ sí lò %2."
+
+#: ../src/app/qml/DownloadPage.qml:235
+msgctxt "DownloadPage|"
+msgid "Cancel"
+msgstr "Fagilẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:262
+msgctxt "DownloadPage|"
+msgid "Write"
+msgstr "Gbé àwòrán kálẹ̀"
+
+#: ../src/app/qml/DownloadPage.qml:264
+msgctxt "DownloadPage|"
+msgid "Finish"
+msgstr "Ṣetán"
+
+#: ../src/app/qml/DownloadPage.qml:266
+msgctxt "DownloadPage|"
+msgid "Retry"
+msgstr "Tún dán wò"
+
+#: ../src/app/drivemanager.cpp:288
+msgctxt "Drive|"
+msgid "The drive was removed while it was written to."
+msgstr "Nígbà ta ń gbé àwòrán ìgbékálẹ̀ sórí ẹ̀, ẹnikan ti yọ ẹ̀rọ ìpamọ́ kúrò."
+
+#: ../src/app/drivemanager.cpp:391
+msgctxt "Drive|"
+msgid "This drive is not large enough."
+msgstr "Ẹ̀rọ ìpamọ́ yìí kò tóbi tó."
+
+#: ../src/app/drivemanager.cpp:397
+msgctxt "Drive|"
+msgid "Could not find the helper binary. Check your installation."
+msgstr "A ò rí ohun-ìránlọ́wọ́. Wò agbékálẹ̀ ẹ̀."
+
+#: ../src/app/drivemanager.cpp:435
+msgctxt "Drive|"
+msgid "Stopped before writing has finished."
+msgstr "Nkan dá wa dúró kí a tó gbé àwòrán kálẹ̀ tán."
+
+#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+msgctxt "Drive|"
+msgid "Finished!"
+msgstr "A ti ṣetán!"
+
+#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#, qt-format
+msgctxt "Drive|"
+msgid "Writing %1 was successful"
+msgstr "Láti gbé %1 kálẹ̀ ló rere"
+
+#: ../src/app/drivemanager.cpp:536
+msgctxt "Drive|"
+msgid "Error"
+msgstr "Aṣiṣe"
+
+#: ../src/app/drivemanager.cpp:536
+#, qt-format
+msgctxt "Drive|"
+msgid "Writing %1 failed"
+msgstr "Láti gbé %1 kálẹ̀ ti kùnà"
+
+#: ../src/app/qml/DrivePage.qml:30
+msgctxt "DrivePage|"
+msgid "Write Options"
+msgstr "Àwọn Aṣayàn Ìgbéwòránkálẹ̀"
+
+#: ../src/app/qml/DrivePage.qml:37
+msgctxt "DrivePage|"
+msgid "Version"
+msgstr "Ẹ̀yà ẹ̀"
+
+#: ../src/app/qml/DrivePage.qml:59
+msgctxt "DrivePage|"
+msgid "Hardware Architecture"
+msgstr "Ètò ohun-èlò ẹ̀rọ"
+
+#: ../src/app/qml/DrivePage.qml:76
+msgctxt "DrivePage|"
+msgid "Selected file"
+msgstr "Fáílì to ti yàn"
+
+#: ../src/app/qml/DrivePage.qml:83
+msgctxt "DrivePage|"
+msgid "None"
+msgstr "Kò sí àwòrán ìgbékálẹ̀ to ti yàn."
+
+#: ../src/app/qml/DrivePage.qml:91
+msgctxt "DrivePage|"
+msgid "Select..."
+msgstr "Yàn..."
+
+#: ../src/app/qml/DrivePage.qml:108
+msgctxt "DrivePage|"
+msgid "Image files"
+msgstr "Àwòrán ìgbékálẹ̀"
+
+#: ../src/app/qml/DrivePage.qml:108
+msgctxt "DrivePage|"
+msgid "All files (*)"
+msgstr "Gbogbo fáílì(*)"
+
+#: ../src/app/qml/DrivePage.qml:119
+msgctxt "DrivePage|"
+msgid "USB Drive"
+msgstr "Ẹ̀rọ Ìpamọ́ USB"
+
+#: ../src/app/qml/DrivePage.qml:127
+msgctxt "DrivePage|"
+msgid "There are no portable drives connected"
+msgstr "Kò sì ẹ̀rọ ìpamọ́ alágbéká tó wà"
+
+#: ../src/app/qml/DrivePage.qml:146
+msgctxt "DrivePage|"
+msgid "Download"
+msgstr "Gbàsílẹ̀"
+
+#: ../src/app/qml/DrivePage.qml:151
+msgctxt "DrivePage|"
+msgid "Delete download after writing"
+msgstr "Pa agbàsílẹ̀ rẹ́ lẹ́yìn ta ti gbé kálẹ̀ tán"
+
+#: ../src/app/qml/DrivePage.qml:160
+msgctxt "DrivePage|"
+msgid "Write"
+msgstr "Gbé àwòrán kálẹ̀"
+
+#: ../src/app/qml/DrivePage.qml:162
+msgctxt "DrivePage|"
+msgid "Download && Write"
+msgstr "Gbà àwòrán sílẹ̀ ko lè gbé kálẹ̀"
+
+#: ../src/app/qml/DrivePage.qml:163
+msgctxt "DrivePage|"
+msgid "Download & Write"
+msgstr "Gbà àwòrán sílẹ̀ ko lè gbé kálẹ̀"
+
+#: ../src/app/linuxdrivemanager.cpp:137
+msgctxt "LinuxDriveProvider|"
+msgid "UDisks2 seems to be unavailable or unaccessible on your system."
+msgstr "Bóyá UDisks 2 kò wà lórí ètò amẹ̀rọṣẹ́ ẹ̀."
+
+#: ../src/app/qml/MainPage.qml:29
+msgctxt "MainPage|"
+msgid "Select Image Source"
+msgstr "Mú ibi to fẹ́ mú àwòrán láti"
+
+#: ../src/app/qml/MainPage.qml:33
+msgctxt "MainPage|"
+msgid "Download automatically"
+msgstr "Gbàsílẹ̀ láìfọwọ́yí"
+
+#: ../src/app/qml/MainPage.qml:40
+msgctxt "MainPage|"
+msgid "Select .iso file"
+msgstr "Lọ mú fáílì àwòrán ìgbékálẹ̀"
+
+#: ../src/app/qml/MainPage.qml:50
+#, qt-format
+msgctxt "MainPage|"
+msgid "Restore <b>%1</b>"
+msgstr "Dá <b>%1</b>padà"
+
+#: ../src/app/qml/MainPage.qml:50
+#, qt-format
+msgctxt "MainPage|"
+msgid "Restore a USB drive (%1 available)"
+msgstr "Dá ipò ti ẹ̀rọ ìpamọ́ wà nú tẹ́lẹ̀ padà(%1 ló kù)"
+
+#: ../src/app/qml/MainPage.qml:62
+msgctxt "MainPage|"
+msgid "About"
+msgstr "Nípa Agbéwòránkálẹ̀ Fedora"
+
+#: ../src/app/qml/Page.qml:99
+msgctxt "Page|"
+msgid "Previous"
+msgstr "Ìkẹ́yìn"
+
+#: ../src/app/qml/Page.qml:109
+msgctxt "Page|"
+msgid "Next"
+msgstr "Ìwájú"
+
+#: ../src/app/portalfiledialog.cpp:143
+msgctxt "PortalFileDialog|"
+msgid "Image files"
+msgstr "Àwòrán ìgbékálẹ̀"
+
+#: ../src/app/portalfiledialog.cpp:153
+msgctxt "PortalFileDialog|"
+msgid "All files"
+msgstr "Gbogbo fáílì"
+
+#: ../src/app/portalfiledialog.cpp:162
+msgctxt "PortalFileDialog|"
+msgid "Open File"
+msgstr "Ṣí Fáílì"
+
+#: ../src/helper/win/writejob.cpp:360
+#, qt-format
+msgctxt "QFileSystemModel|"
+msgid "%1 TB"
+msgstr "%1 Òṣùwọ̀n Agboìlú"
+
+#: ../src/helper/win/writejob.cpp:362
+#, qt-format
+msgctxt "QFileSystemModel|"
+msgid "%1 GB"
+msgstr "%1 Òṣùwọ̀n Agbomí"
+
+#: ../src/helper/win/writejob.cpp:364
+#, qt-format
+msgctxt "QFileSystemModel|"
+msgid "%1 MB"
+msgstr "%1 Òṣùwọ̀n Agberuku"
+
+#: ../src/helper/win/writejob.cpp:366
+#, qt-format
+msgctxt "QFileSystemModel|"
+msgid "%1 KB"
+msgstr "%1 Òṣùwọ̀n Agbẹ̀kàn"
+
+#: ../src/helper/win/writejob.cpp:369
+#, qt-format
+msgctxt "QFileSystemModel|"
+msgid "%1 byte(s)"
+msgstr "%1 Òṣùwọ̀n Àgbo"
+
+#: ../src/app/releasemanager.cpp:422
+msgctxt "Release|"
+msgid "Pick a file from your drive(s)"
+msgstr "Mú fáílì láti ẹ̀rọ-ìpamọ́ ẹ̀"
+
+#: ../src/app/releasemanager.cpp:423
+msgctxt "Release|"
+msgid ""
+"<p>Here you can choose a OS image from your hard drive to be written to your "
+"flash disk</p><p>Currently it is only supported to write raw disk images "
+"(.iso or .bin)</p>"
+msgstr ""
+"<p>Níbi lo lè mú àwòrán àmẹ̀rọṣẹ́ kan láti ẹ̀rọ ìpamọ́ ìbílẹ̀ ẹ̀ ka lé tún gbé "
+"kálẹ̀ sórí ẹ̀rọ ìpamọ́ USB ẹ̀ </p><p> Nísìnsiyi o lè kan gbé àwọn àwòràn "
+"ìgbékálẹ̀ lásán kálẹ̀(.iso àbí .bin)</p>"
+
+#: ../src/app/releasemanager.cpp:454
+msgctxt "Release|"
+msgid "Fedora Spins"
+msgstr "Àwọn Ìfarahàn Fedora"
+
+#: ../src/app/releasemanager.cpp:456
+msgctxt "Release|"
+msgid "Fedora Labs"
+msgstr "Àwọn Àkójọpọ̀ Àmúṣẹ́ Fedora"
+
+#: ../src/app/releasemanager.cpp:458
+msgctxt "Release|"
+msgid "Fedora Atomic Desktops"
+msgstr "Àwọn Àmúṣẹ́ Àìbàjẹ́ Fedora"
+
+#: ../src/app/releasemanager.cpp:460
+msgctxt "Release|"
+msgid "Other"
+msgstr "Àwọn Ìmíì"
+
+#: ../src/app/releasemanager.cpp:1106
+msgctxt "ReleaseArchitecture|"
+msgid "Intel/AMD 64bit"
+msgstr "Fún Intel/AMD 64bit"
+
+#: ../src/app/releasemanager.cpp:1106
+msgctxt "ReleaseArchitecture|"
+msgid "ISO format image for Intel, AMD and other compatible PCs (64-bit)"
+msgstr ""
+"Àṣà Àwòrán ISO fún Intel, AMD, àti àwọn ẹ̀rọ ayárabíàṣá míì tó ní ẹ̀ka-ẹ̀rọ "
+"yìí(64-bit)"
+
+#: ../src/app/releasemanager.cpp:1107
+msgctxt "ReleaseArchitecture|"
+msgid "Intel/AMD 32bit"
+msgstr "Fún Intel/AMD 32bit"
+
+#: ../src/app/releasemanager.cpp:1107
+msgctxt "ReleaseArchitecture|"
+msgid "ISO format image for Intel, AMD and other compatible PCs (32-bit)"
+msgstr ""
+"Àṣà Àwòrán ISO fún Intel, AMD, àti àwọn ẹ̀rọ ayárabíàṣá míì tó ní ẹ̀ka-ẹ̀rọ "
+"yìí(32-bit)"
+
+#: ../src/app/releasemanager.cpp:1108
+msgctxt "ReleaseArchitecture|"
+msgid "ARM v7"
+msgstr "Fún Arm v7"
+
+#: ../src/app/releasemanager.cpp:1108
+msgctxt "ReleaseArchitecture|"
+msgid ""
+"LZMA-compressed raw image for ARM v7-A machines like the Raspberry Pi 2 and 3"
+msgstr ""
+"Àwòràn Lásán tó ní ìfúnmọ́ LZMA fún àwọn ẹ̀rọ ARM v7-A bí Raspberry Pi 2 àti 3"
+
+#: ../src/app/releasemanager.cpp:1109
+msgctxt "ReleaseArchitecture|"
+msgid "AArch64"
+msgstr "Fún AArch64"
+
+#: ../src/app/releasemanager.cpp:1109
+msgctxt "ReleaseArchitecture|"
+msgid "LZMA-compressed raw image for AArch64 machines"
+msgstr "Àwòrán Lásán to ní ìfúnmọ́ LZMA fún àwọn ẹ̀rọ AArch64"
+
+#: ../src/app/releasemanager.cpp:421
+msgctxt "ReleaseListModel|"
+msgid "Custom image"
+msgstr "Àwòrán afọwọ́yí"
+
+#: ../src/app/releasemanager.cpp:965 ../src/app/releasemanager.cpp:977
+msgctxt "ReleaseVariant|"
+msgid "The downloaded image is corrupted"
+msgstr "Àwòrán to ti gbà sílẹ̀ ti bàjẹ́"
+
+#: ../src/app/releasemanager.cpp:981
+msgctxt "ReleaseVariant|"
+msgid "The downloaded file is not readable."
+msgstr "A ò lè kà fáílì to ti gbà sílẹ̀."
+
+#: ../src/app/releasemanager.cpp:992
+msgctxt "ReleaseVariant|"
+msgid "Unable to rename the temporary file."
+msgstr "A ò lé yí orúkọ fáílì tó wà fún ìgbà díẹ̀ padà."
+
+#: ../src/app/releasemanager.h:378
+msgctxt "ReleaseVariant|"
+msgid "Preparing"
+msgstr "A ti ń gbáradì"
+
+#: ../src/app/releasemanager.h:379
+msgctxt "ReleaseVariant|"
+msgid "Downloading"
+msgstr "A ti ń gbàsílẹ̀"
+
+#: ../src/app/releasemanager.h:380
+msgctxt "ReleaseVariant|"
+msgid "Checking the download"
+msgstr "A ti ń jẹ́ríìsí agbàsílẹ̀ náà"
+
+#: ../src/app/releasemanager.h:381
+msgctxt "ReleaseVariant|"
+msgid "Ready to write"
+msgstr "A ti fẹ́ gbé àwòrán kalẹ̀"
+
+#: ../src/app/releasemanager.h:382
+msgctxt "ReleaseVariant|"
+msgid "Image file was saved to your downloads folder. Writing is not possible"
+msgstr ""
+"A ti fi fáílì àwòràn ẹ̀ pamọ́ sí afawémọ́lẹ̀ agbàsílẹ̀ ẹ̀. A ò lé gbé àwòrán kálẹ̀"
+
+#: ../src/app/releasemanager.h:383
+msgctxt "ReleaseVariant|"
+msgid "Writing"
+msgstr "A ti ń gbé àwòrán kalẹ̀"
+
+#: ../src/app/releasemanager.h:384
+msgctxt "ReleaseVariant|"
+msgid "Checking the written data"
+msgstr "A ti ń wò nkan ta ti gbé kalẹ̀"
+
+#: ../src/app/releasemanager.h:385
+msgctxt "ReleaseVariant|"
+msgid "Finished!"
+msgstr "A ti ṣetán!"
+
+#: ../src/app/releasemanager.h:386
+msgctxt "ReleaseVariant|"
+msgid "The written data is corrupted"
+msgstr "Nkan ta ti gbé kálẹ̀ ti bàjẹ́"
+
+#: ../src/app/releasemanager.h:387
+msgctxt "ReleaseVariant|"
+msgid "Download failed"
+msgstr "Ìgbàsílẹ̀ kò ṣetán"
+
+#: ../src/app/releasemanager.h:388
+msgctxt "ReleaseVariant|"
+msgid "Error"
+msgstr "Aṣiṣe"
+
+#: ../src/app/releasemanager.cpp:738
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "%1 Alpha"
+msgstr "%1 Ìpele Àwọ̀fà"
+
+#: ../src/app/releasemanager.cpp:740
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "%1 Beta"
+msgstr "%1 Ìpele Àdánwò"
+
+#: ../src/app/releasemanager.cpp:742
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "%1 Release Candidate"
+msgstr "%1 Ìpele Àfẹ́ṣisíta"
+
+#: ../src/helper/linux/restorejob.cpp:73
+msgctxt "RestoreJob|"
+msgid "Failed to open device for writing"
+msgstr "A ò lè ṣí ẹ̀rọ ìpamọ́ ka lè gbé àwòrán kálẹ̀ sórí ẹ̀"
+
+#: ../src/helper/linux/restorejob.cpp:88 ../src/helper/linux/restorejob.cpp:123
+msgctxt "RestoreJob|"
+msgid "Destination drive is not writable"
+msgstr "A ò lè gbé àwòrán sí ẹ̀rọ ìpamọ́ yìí"
+
+#: ../src/helper/linux/restorejob.cpp:100
+msgctxt "RestoreJob|"
+msgid "Failed to get file size"
+msgstr "A ò lè mọ̀ ìwọ̀n fáílì"
+
+#: ../src/helper/linux/restorejob.cpp:107
+msgctxt "RestoreJob|"
+msgid "File size is smaller than 128 blocks"
+msgstr "Ìwọn Fáílì kéré jù òṣùwọ̀n kòkòrò 128"
+
+#: ../src/helper/linux/restorejob.cpp:114
+msgctxt "RestoreJob|"
+msgid "Failed to move file pointer to the end region"
+msgstr "A kùnà láti mú ìtọ́ka fáílì sí ibi-ìwájú"
+
+#: ../src/helper/linux/restorejob.cpp:131
+msgctxt "RestoreJob|"
+msgid "Failed to sync data to disk"
+msgstr "A ò lè sọ nkan pọ̀ ka lè gbé sí ẹ̀rọ-ìpamọ́"
+
+#: ../src/helper/win/restorejob.cpp:64
+msgctxt "RestoreJob|"
+msgid "Couldn't remove drive mountpoints"
+msgstr "A ò lè yọ àwọn ìdò ẹ̀rọ kúrò"
+
+#: ../src/helper/win/restorejob.cpp:78
+msgctxt "RestoreJob|"
+msgid "Failed to remove partitions from the drive"
+msgstr "A ò lè yọ àwọn àpín ẹ̀rọ yìí kúrò"
+
+#: ../src/helper/win/restorejob.cpp:87
+msgctxt "RestoreJob|"
+msgid "Failed to open the drive for formatting"
+msgstr "A ò lè ṣí ẹ̀rọ-ìpamọ́ ka lè yọ gbogbo nkan kúrò pátápátá"
+
+#: ../src/helper/win/restorejob.cpp:102
+msgctxt "RestoreJob|"
+msgid "Couldn't lock the drive"
+msgstr "A ò lè tì ẹ̀rọ-ìpamọ́ náà"
+
+#: ../src/helper/win/restorejob.cpp:124
+msgctxt "RestoreJob|"
+msgid "Failed to clear the partition table on the drive"
+msgstr "A ò lè yọ ètò-àpín ẹ̀rọ yìí kúrò"
+
+#: ../src/helper/win/restorejob.cpp:138
+msgctxt "RestoreJob|"
+msgid "Failed to set the drive to RAW partition style"
+msgstr "A kùnà láti yí ẹ̀rọ-ìpamọ́ yìí sí àṣà àpín RAW"
+
+#: ../src/helper/win/restorejob.cpp:152
+msgctxt "RestoreJob|"
+msgid "Failed to create a GPT partition on the drive"
+msgstr "A kùnà láti ṣe àṣà-àpín GPT lórí ẹ̀rọ-ìpamọ́"
+
+#: ../src/helper/win/restorejob.cpp:171
+msgctxt "RestoreJob|"
+msgid "Failed to get GUID volume path on the drive"
+msgstr "A kùnà láti mọ̀ ọ̀nà amoyè GUID lórí ẹ̀rọ"
+
+#: ../src/helper/win/restorejob.cpp:189
+msgctxt "RestoreJob|"
+msgid "Failed to mount the new partition"
+msgstr "A ò lè gbé àpín-ẹ̀rọ tuntun yìí síta"
+
+#: ../src/helper/win/restorejob.cpp:200
+msgctxt "RestoreJob|"
+msgid "Failed to format the partition to exFAT"
+msgstr "A ò lè yí àṣà àpín ẹ̀rọ śi exFAT"
+
+#: ../src/app/qml/RestorePage.qml:39
+#, qt-format
+msgctxt "RestorePage|"
+msgid "Restore Drive <b>%1</b>"
+msgstr "Mú Ipò Tẹ́lẹ̀ tí Ẹ̀rọ-Ìpamọ́<b>%1</b> padà"
+
+#: ../src/app/qml/RestorePage.qml:39
+msgctxt "RestorePage|"
+msgid "Restore Drive"
+msgstr "Mú Ipò Tẹ́lẹ̀ tí Ẹ̀rọ Ìpamọ́ padà"
+
+#: ../src/app/qml/RestorePage.qml:48
+msgctxt "RestorePage|"
+msgid "Select a drive to restore"
+msgstr "Yàn ẹ̀rọ-ìpamọ́ ko lè mú ipò tẹ́lẹ̀ ẹ̀ padà"
+
+#: ../src/app/qml/RestorePage.qml:70
+msgctxt "RestorePage|"
+msgid ""
+"<p align=\"justify\"> To reclaim all space available on the drive, it has to "
+"be restored to its factory settings. The live system and all saved data will "
+"be deleted.</p> <p align=\"justify\"> You don't need to restore the drive if "
+"you want to write another live system to it.</p> <p align=\"justify\"> Do "
+"you want to restore it to factory settings? </p>"
+msgstr ""
+"<p align=\"justify\"> Láti gbà gbogbo áàye tó wà lórí ẹ̀rọ-ìpamọ́ yìí, a ní "
+"láti mú padà sí ipò tó wànú tẹ́lẹ̀. Ètò-àmẹ̀rọṣẹ́ alágbéka àti gbogbo nkan tó wà "
+"lẹ́rọ ìpamọ́ yìí la máa pa rẹ́.</p> <p align=\"justify\"> O ò ní láti mú ẹ̀rọ-"
+"ìpamọ́ padà ti o tún fẹ́ gbé àwòrán ètò-àmẹ̀rọṣẹ́ míì kálẹ̀.</p> <p "
+"align=\"justify\"> Ṣo fẹ́ mú padà sí ipò tó wànú tẹ́lẹ̀?</p>"
+
+#: ../src/app/qml/RestorePage.qml:87
+msgctxt "RestorePage|"
+msgid ""
+"<p align=\"justify\">Please wait while Fedora Media Writer restores your "
+"portable drive.</p>"
+msgstr ""
+"<p align=\"justify\">Jọ, dákẹ́ kí Àgbéwòránkálẹ̀ Fedora lè mú ẹ̀rọ-ìpamọ́ ẹ̀ sí "
+"ipò tó wà nú tẹ́lẹ̀. </p>"
+
+#: ../src/app/qml/RestorePage.qml:103
+msgctxt "RestorePage|"
+msgid "Your drive was successfully restored!"
+msgstr "Láti mú èrọ ìpamọ́ ẹ̀ padà sí ipò ẹ̀ ti ṣaṣeyọ̀rí!"
+
+#: ../src/app/qml/RestorePage.qml:112
+msgctxt "RestorePage|"
+msgid ""
+"Unfortunately, an error occurred during the process. Please try restoring "
+"the drive using your system tools."
+msgstr ""
+"Láànú, nígbà ta fẹ́ dá ipò ẹ̀rọ-ìpamọ́ tẹ́lẹ̀ ẹ̀, aṣiṣe ló ṣẹlẹ̀. Jọ, lò àwọn ohun "
+"àtúnṣe lórí ètò-àmẹ̀rọṣẹ́ ẹ̀ ko lè mú ipò ti ẹ̀rọ ẹ̀ ni tẹ́lẹ̀ padà."
+
+#: ../src/app/qml/RestorePage.qml:122
+msgctxt "RestorePage|"
+msgid "Restoring finished"
+msgstr "Ìmúpadà ti ṣetán"
+
+#: ../src/app/qml/RestorePage.qml:139
+msgctxt "RestorePage|"
+msgid "Finish"
+msgstr "Ṣetán"
+
+#: ../src/app/qml/RestorePage.qml:139
+msgctxt "RestorePage|"
+msgid "Restore"
+msgstr "Mú padà"
+
+#: ../src/app/qml/VersionPage.qml:29
+msgctxt "VersionPage|"
+msgid "Select Fedora Release"
+msgstr "Mú ẹ̀yà ìtúsílẹ̀ Fedora"
+
+#: ../src/app/qml/VersionPage.qml:32
+msgctxt "VersionPage|"
+msgid "Select from:"
+msgstr "Yàn lára àwọn:"
+
+#: ../src/app/qml/VersionPage.qml:37
+msgctxt "VersionPage|"
+msgid "Official Editions"
+msgstr "Àwọn Onírúurú Ìfọwọ́sí Fedora"
+
+#: ../src/app/qml/VersionPage.qml:42
+msgctxt "VersionPage|"
+msgid "Atomic Desktops"
+msgstr "Àwọn Àmúṣẹ́ Àìbàjẹ́"
+
+#: ../src/app/qml/VersionPage.qml:47
+msgctxt "VersionPage|"
+msgid "Spins"
+msgstr "Àwọn Ìfarahàn"
+
+#: ../src/app/qml/VersionPage.qml:52
+msgctxt "VersionPage|"
+msgid "Labs"
+msgstr "Àdárayá"
+
+#: ../src/helper/linux/writejob.cpp:77 ../src/helper/linux/writejob.cpp:154
+#: ../src/helper/linux/writejob.cpp:169 ../src/helper/win/writejob.cpp:217
+#: ../src/helper/win/writejob.cpp:382
+msgctxt "WriteJob|"
+msgid "Source image is not readable"
+msgstr "A ò lè kà àwòràn to ti yàn"
+
+#: ../src/helper/linux/writejob.cpp:85 ../src/helper/mac/writejob.cpp:225
+#: ../src/helper/win/writejob.cpp:257
+msgctxt "WriteJob|"
+msgid "Failed to start decompressing."
+msgstr "A ò lè ṣí àwòrán lẹ̀."
+
+#: ../src/helper/linux/writejob.cpp:110 ../src/helper/linux/writejob.cpp:140
+#: ../src/helper/linux/writejob.cpp:176 ../src/helper/mac/writejob.cpp:185
+#: ../src/helper/mac/writejob.cpp:250 ../src/helper/mac/writejob.cpp:280
+#: ../src/helper/win/writejob.cpp:289 ../src/helper/win/writejob.cpp:332
+#: ../src/helper/win/writejob.cpp:427
+msgctxt "WriteJob|"
+msgid "Destination drive is not writable"
+msgstr "A ò lè gbé àwòrán sí ẹ̀rọ ìpamọ́ yìí"
+
+#: ../src/helper/linux/writejob.cpp:119 ../src/helper/mac/writejob.cpp:259
+#: ../src/helper/win/writejob.cpp:307
+msgctxt "WriteJob|"
+msgid "There is not enough memory to decompress the file."
+msgstr "Kò sí ààye nínú ọkàn ẹ̀rọ ta lè lò tú fáìlí ẹ̀ sílẹ̀."
+
+#: ../src/helper/linux/writejob.cpp:124 ../src/helper/mac/writejob.cpp:264
+#: ../src/helper/win/writejob.cpp:312
+msgctxt "WriteJob|"
+msgid "The downloaded compressed file is corrupted."
+msgstr "Fáìlì ìfúnpọ̀ to ti gbà sílẹ̀ ti bàjẹ́."
+
+#: ../src/helper/linux/writejob.cpp:127 ../src/helper/mac/writejob.cpp:267
+#: ../src/helper/win/writejob.cpp:315
+msgctxt "WriteJob|"
+msgid "Unsupported compression options."
+msgstr "Àwọn aṣayàn ìfúnpọ̀ àìtẹ́yìn."
+
+#: ../src/helper/linux/writejob.cpp:130 ../src/helper/mac/writejob.cpp:270
+#: ../src/helper/win/writejob.cpp:318
+msgctxt "WriteJob|"
+msgid "Unknown decompression error."
+msgstr "Aṣiṣe ìtúsílẹ̀ wà nígbà ta fẹ́ tú fáìlì sílẹ̀."
+
+#: ../src/helper/linux/writejob.cpp:206 ../src/helper/mac/writejob.cpp:304
+#: ../src/helper/win/writejob.cpp:497
+msgctxt "WriteJob|"
+msgid "Your drive is probably damaged."
+msgstr "Bóyá ẹ̀rọ ìpamọ́ ìbílẹ̀ ẹ̀ ti fọ́."
+
+#: ../src/helper/linux/writejob.cpp:211 ../src/helper/mac/writejob.cpp:309
+#: ../src/helper/win/writejob.cpp:502
+msgctxt "WriteJob|"
+msgid "Unexpected error occurred during media check."
+msgstr "Aṣiṣe àìròtẹ́lẹ̀ wà nígbà ta ń wò àwòrán ìgbékálẹ̀ ẹ̀."
+
+#: ../src/helper/mac/writejob.cpp:86
+msgctxt "WriteJob|"
+msgid "Unable to allocate socket pair"
+msgstr "A ò lè mọ̀ ipasẹ̀ ayélujára kejìkejì"
+
+#: ../src/helper/mac/writejob.cpp:131
+msgctxt "WriteJob|"
+msgid "Unable to open destination for writing"
+msgstr "A ò lè ṣí ẹ̀rọ ìpamọ́ ẹ̀ ka lé tún gbé àwòrán kálẹ̀"
+
+#: ../src/helper/win/writejob.cpp:148
+msgctxt "WriteJob|"
+msgid "Couldn't remove drive mountpoints"
+msgstr "A ò lè yọ àwọn ìdò ẹ̀rọ kúrò"
+
+#: ../src/helper/win/writejob.cpp:155
+msgctxt "WriteJob|"
+msgid "Failed to remove partitions from the drive"
+msgstr "A ò lè yọ àwọn àpín ẹ̀rọ yìí kúrò"
+
+#: ../src/helper/win/writejob.cpp:164
+msgctxt "WriteJob|"
+msgid "Failed to open the drive for formatting"
+msgstr "A ò lè ṣí ẹ̀rọ-ìpamọ́ ka lè yọ gbogbo nkan kúrò pátápátá"
+
+#: ../src/helper/win/writejob.cpp:170
+msgctxt "WriteJob|"
+msgid "Couldn't lock the drive"
+msgstr "A ò lè tì ẹ̀rọ-ìpamọ́ náà"
+
+#: ../src/helper/win/writejob.cpp:183
+msgctxt "WriteJob|"
+msgid "Couldn't open the logical handle"
+msgstr "A ò lè mọ̀ ìdámọ̀ afára"
+
+#: ../src/helper/win/writejob.cpp:189
+msgctxt "WriteJob|"
+msgid "Couldn't lock the logical drive"
+msgstr "A ò lè wò ẹ̀rọ ìpamọ́ ẹ̀"
+
+#: ../src/helper/win/writejob.cpp:196
+msgctxt "WriteJob|"
+msgid "Couldn't unmount drive"
+msgstr "A ò lè yọ ẹ̀rọ ìpamọ́ ẹ̀ kúrò"
+
+#: ../src/helper/win/writejob.cpp:230 ../src/helper/win/writejob.cpp:396
+msgctxt "WriteJob|"
+msgid "Failed to allocate the buffer"
+msgstr "Kò sí ààyè nínú ọkàn-ẹ̀rọ ẹ̀ ta lè lò fún iṣẹ́ yìí"
+
+#: ../src/helper/win/writejob.cpp:296 ../src/helper/win/writejob.cpp:339
+#: ../src/helper/win/writejob.cpp:435
+msgctxt "WriteJob|"
+msgid "The last block was not fully written"
+msgstr "A ò tíì kọ́ àwòrán tán"
+
+#: ../src/helper/win/writejob.cpp:428
+#, qt-format
+msgctxt "WriteJob|"
+msgid "Wrote %1 out of %2"
+msgstr "A ti gbé%1 láti %2 kálẹ̀"
+
+#: ../src/helper/win/writejob.cpp:454
+msgctxt "WriteJob|"
+msgid "Failed to read the image file: "
+msgstr "A ò lè kà àwòrán ìgbékálẹ̀: · "
+
+#: ../src/helper/win/writejob.cpp:460
+#, qt-format
+msgctxt "WriteJob|"
+msgid "Failed to write entire image. Total written: %1 out of %2"
+msgstr "A ò lè gbé gbogbo àwòrán kálẹ̀. A ti kan gbé %1 lára %2 kálẹ̀"
+
+#: ../src/helper/win/writejob.cpp:480
+msgctxt "WriteJob|"
+msgid "Couldn't seek to the beginning of the drive for verification"
+msgstr "A ò lè wò ibi ìbẹ̀rẹ̀ ẹ̀rọ ka lè tún jẹ́rìísí"
+
+#: ../src/app/qml/main.qml:80 ../src/app/qml/main.qml:127
+msgctxt "main|"
+msgid "Fedora Media Writer"
+msgstr "Àgbéwòránkálẹ̀ Fedora"
+
+#: ../src/app/qml/main.qml:99
+msgctxt "main|"
+msgid "Select Fedora Version"
+msgstr "Mú lára ẹ̀yà ìtúsílẹ̀ Fedora"
+
+#: ../src/app/qml/main.qml:113
+msgctxt "main|"
+msgid "Select Drive"
+msgstr "Yàn ẹ̀rọ ìpamọ́ kan"
+
+#: ../src/app/qml/main.qml:138
+msgctxt "main|"
+msgid "Restore"
+msgstr "Mú padà"
+
+#. #-#-#-#-#  appstream.pot (PACKAGE VERSION)  #-#-#-#-#
+#. (itstool) path: component/name
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:9
+#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:3
+msgid "Fedora Media Writer"
+msgstr "Àgbéwòránkálẹ̀ Fedora"
+
+#. (itstool) path: component/summary
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
+msgid "Create a Fedora live USB drive"
+msgstr "Gbé Fedora kálẹ̀ sí ẹ̀rọ USB ẹ̀"
+
+#. (itstool) path: description/p
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:16
+msgid ""
+"A tool to create a bootable live USB drive with an edition of Fedora. Not "
+"only can Fedora Media Writer write an image to your flash drive, it can also "
+"download it for you. It offers official editions (Server, Workstation), "
+"Fedora spins (KDE Plasma Desktop, Xfce Desktop, Cinnamon Desktop,...), and "
+"Fedora Labs (Design Suite, Security Lab,...). It provides basic information "
+"about each of them to help you make the right choice."
+msgstr ""
+"Ohun èlò to lè lò ṣe ètò-amẹ̀rọṣẹ́ alágbéká pẹ̀lú Onírúurú Fedora kan. Kíì ṣe "
+"ìgbékálẹ̀ sí USB níkan ti Agbéwòránkálẹ̀ Fedora lè ṣe, ó lè tún gbà àwòrán "
+"ìgbékálẹ̀ sílẹ̀ fún ẹ̀. Ó lè yàn lára àwọn Onírúurú Ìfọwọ́sí(Server, "
+"Workstation), àwọn ìfarahàn Fedora(KDE Plasma Desktop, Xfce Desktop, "
+"Cinnamon Desktop,...) àti àwọn àkójọpọ̀ àmúṣẹ́ Fedora(Design Suite, Security "
+"Lab,...). Ó ń fún ẹ̀ ni ìmọ̀ràn díẹ̀ nípa wọ́n lọ́kọ̀ọ̀kàn ko lè tún yàn dáàdáà "
+"fúnra ẹ̀."
+
+#. (itstool) path: description/p
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:17
+msgid ""
+"Fedora Media Writer can also write other bootable ISOs loaded from your "
+"local disk, but keep in mind that it's only tested with Fedora images."
+msgstr ""
+"Agbéwòránkálẹ̀ Fedora lè tún ṣiṣẹ́ pẹ̀lú àwọn àwòrán ìgbékálẹ̀ míì to ti lè yàn "
+"láti ẹ̀rọ ìpamọ́ ìbílẹ̀, ṣùgbọ́n jọ, rántí pé a kan dán àwọn àwòrán Fedora wò kó "
+"lè ṣiṣẹ́ dáàdáà pẹ̀lú wọ́n."
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:20
+msgid "iso"
+msgstr "àwòrán ìgbékálẹ̀"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:21
+msgid "fedora"
+msgstr "fedora"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:22
+msgid "usb"
+msgstr "Ẹ̀rọ usb"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
+msgid "writer"
+msgstr "Olùgbéwòránkálẹ̀"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
+msgid "live"
+msgstr "Ètò-àmẹ̀rọṣẹ́ alágbéká"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
+msgid "spin"
+msgstr "Ìfarahàn"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
+msgid "creator"
+msgstr "olùdá"
+
+#. (itstool) path: keywords/keyword
+#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
+msgid "media"
+msgstr "àwòrán ìgbékálẹ̀"
+
+#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:48
+msgid "Write Fedora images to your portable drives"
+msgstr "Gbé àwọn àwòrán Fedora kálẹ̀ ko lè lò lórí àwọn ẹ̀rọ ìpamọ́ alágbéká ẹ̀"
+
+#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:98
+msgid "fmw;usb;iso;bootable;"
+msgstr "fmw;usb;iso;tí a lè kó sì roro;"
+
+#: NSIS:AdminRightsRequired
+msgctxt "NSIS:AdminRightsRequired"
+msgid "Administrator rights required!"
+msgstr "A ti fún ẹ̀ ni ẹ̀tọ́ alákósò!"
+
+#: NSIS:UninstallPreviousVersion
+msgctxt "NSIS:UninstallPreviousVersion"
+msgid "Uninstalling previous version of ${APPNAME}..."
+msgstr "A ti ń yọ ẹ̀yà tẹ́lẹ̀ ti${APPNAME} kúrò..."
+
+#: NSIS:UninstallProgram
+msgctxt "NSIS:UninstallProgram"
+msgid "Do you want to uninstall ${APPNAME}?"
+msgstr "Ṣo fẹ́ yọ ${APPNAME} kúrò?"
+
+#: NSIS:VCRedistDownloadFailed
+msgctxt "NSIS:VCRedistDownloadFailed"
+msgid ""
+"Failed to download Visual C++ Redistributable.\n"
+"\n"
+"Please check your internet connection and try again,\n"
+"or download it manually from:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
+msgstr ""
+"A ò lè gbà Visual C++ Redistributable sílẹ̀ .\n"
+"\n"
+"Jọ wò ipò ayélujára ẹ̀ ko tún gbìyànjú.\n"
+"Àbí, o lé gbà sílẹ̀ fúnra ẹ̀ láti:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
+
+#: NSIS:VCRedistDownloading
+msgctxt "NSIS:VCRedistDownloading"
+msgid "Downloading Microsoft Visual C++ Redistributable..."
+msgstr "A ti ń gbà Microsoft Visual C++ Redistributable sílẹ̀..."
+
+#: NSIS:VCRedistInstalling
+msgctxt "NSIS:VCRedistInstalling"
+msgid "Installing Microsoft Visual C++ Redistributable..."
+msgstr "A ti ń gbé Microsoft Visual C++ Redistributable kálẹ̀..."
+
+#: NSIS:VCRedistNotInstalled
+msgctxt "NSIS:VCRedistNotInstalled"
+msgid ""
+"Microsoft Visual C++ Redistributable is not installed on your system.\n"
+"\n"
+"It is required for ${APPNAME} to run properly.\n"
+"\n"
+"Would you like to download and install it now? (approximately 25 MB)"
+msgstr ""
+"Microsoft Visual C++ kò wà lórí ètò-àmẹ̀rọṣẹ́ ẹ̀.\n"
+"\n"
+"Ó yẹ kó wà kí ${APPNAME} ṣiṣẹ́ dáàdáà.\n"
+"\n"
+"Ṣo fẹ́ gbà sílẹ̀ ko lè gbé kálẹ̀(Ó súnmọ́ àgberuku 25)"
+
+#: NSIS:VCRedistSkipped
+msgctxt "NSIS:VCRedistSkipped"
+msgid ""
+"You have chosen to skip the Visual C++ Redistributable installation.\n"
+"\n"
+"${APPNAME} may not work correctly without it.\n"
+"\n"
+"You can download it manually from:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
+msgstr ""
+"O ti ní pé o ò fẹ́ gbé Visual C++ Redistributable sílẹ̀.\n"
+"\n"
+"Láìsí ẹ̀, ${APPNAME} kò lè ṣiṣẹ́ dáàdáà.\n"
+"\n"
+"O lè gbà sílẹ̀ fúnra ẹ̀ láti:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"

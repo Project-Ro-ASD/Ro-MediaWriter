@@ -3,7 +3,7 @@
 # #-#-#-#-#  desktop_de.po  #-#-#-#-#
 # Tobias Weise <tobias.weise@web.de>, 2016. #zanata
 # #-#-#-#-#  mediawriter_de.po  #-#-#-#-#
-# Mario Blättermann <mario.blaettermann@gmail.com>, 2016. #zanata, 2025.
+# Mario Blättermann <mario.blaettermann@gmail.com>, 2016. #zanata, 2025, 2026.
 # Roman Spirgi <bigant@fedoraproject.org>, 2016. #zanata
 # Tobias Weise <tobias.weise@web.de>, 2016. #zanata
 # Florian H. <postfuerflo@gmail.com>, 2017. #zanata
@@ -22,8 +22,8 @@ msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-24 15:36+0100\n"
-"PO-Revision-Date: 2026-02-08 17:51+0000\n"
-"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
+"PO-Revision-Date: 2026-07-01 20:17+0000\n"
+"Last-Translator: Mario Blättermann <mario.blaettermann@gmail.com>\n"
 "Language-Team: German <https://translate.fedoraproject.org/projects/fedora-"
 "media-writer/mediawriter/de/>\n"
 "Language: de\n"
@@ -31,7 +31,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.6.1\n"
 "X-Qt-Contexts: true\n"
 
 #: ../src/app/qml/AboutDialog.qml:48
@@ -285,11 +285,16 @@ msgid "Please insert an USB drive."
 msgstr "Bitte schliessen Sie ein USB Laufwerk an."
 
 #: ../src/app/qml/DownloadPage.qml:133
+#, fuzzy
+#| msgctxt "DownloadPage|"
+#| msgid ""
+#| "Your drive will be resized to a smaller capacity. You may resize it back "
+#| "to normal by using Fedora Media Writer. This will remove installation "
+#| "media from your drive."
 msgctxt "DownloadPage|"
 msgid ""
-"Your drive will be resized to a smaller capacity. You may resize it back to "
-"normal by using Fedora Media Writer. This will remove installation media "
-"from your drive."
+"Your drive is being resized to a smaller capacity. You may resize it back to "
+"normal by running Fedora Media Writer again and selecting the Restore option."
 msgstr ""
 "Die verfügbare Kapazität Ihres Wechseldatenträgers wird verkleinert. Sie "
 "können den Datenträger über den Fedora Media Writer auf die normale Größe "
@@ -356,12 +361,9 @@ msgid "Retry"
 msgstr "Erneut versuchen"
 
 #: ../src/app/drivemanager.cpp:288
-#, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "The drive was removed while it was written to."
 msgctxt "Drive|"
 msgid "The drive was removed while it was written to."
-msgstr "Das Laufwerk wurde während des Schreibvorganges entfernt."
+msgstr "Das Laufwerk wurde entfernt, während darauf geschrieben wurde."
 
 #: ../src/app/drivemanager.cpp:391
 msgctxt "Drive|"
@@ -369,53 +371,37 @@ msgid "This drive is not large enough."
 msgstr "Das Laufwerk ist nicht ausreichend groß."
 
 #: ../src/app/drivemanager.cpp:397
-#, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Could not find the helper binary. Check your installation."
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
 msgstr ""
 "Die Hilfe konnte nicht gefunden werden. Überprüfen Sie Ihre Installation."
 
 #: ../src/app/drivemanager.cpp:435
-#, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Stopped before writing has finished."
 msgctxt "Drive|"
 msgid "Stopped before writing has finished."
 msgstr "Angehalten, bevor der Schreibvorgang abgeschlossen wurde."
 
 #: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
-#, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Finished!"
 msgctxt "Drive|"
 msgid "Finished!"
 msgstr "Abgeschlossen!"
 
 #: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
-#, fuzzy, qt-format
-#| msgctxt "LinuxDrive|"
-#| msgid "Writing %1 was successful"
+#, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 was successful"
 msgstr "Schreiben von %1 war erfolgreich"
 
 #: ../src/app/drivemanager.cpp:536
-#, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Error"
 msgctxt "Drive|"
 msgid "Error"
 msgstr "Fehler"
 
 #: ../src/app/drivemanager.cpp:536
-#, fuzzy, qt-format
-#| msgctxt "LinuxDrive|"
-#| msgid "Writing %1 failed"
+#, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 failed"
-msgstr "Schreiben von %1 fehlgeschlagen"
+msgstr "Schreiben von %1 ist fehlgeschlagen"
 
 #: ../src/app/qml/DrivePage.qml:30
 msgctxt "DrivePage|"
@@ -524,7 +510,7 @@ msgstr "<b>%1</b> wiederherstellen"
 #, qt-format
 msgctxt "MainPage|"
 msgid "Restore a USB drive (%1 available)"
-msgstr ""
+msgstr "USB-Laufwerk wiederherstellen (%1 verfügbar)"
 
 #: ../src/app/qml/MainPage.qml:62
 msgctxt "MainPage|"
@@ -599,8 +585,8 @@ msgid ""
 "(.iso or .bin)</p>"
 msgstr ""
 "<p> Hier können Sie eine System-Abbilddatei von ihrer Festplatte auswählen, "
-"die dann auf den USB-Stick geschrieben werden soll</p><p>Zur Zeit werden nur "
-"Raw-Abbilddateien (.iso oder .bin) unterstützt</p>"
+"die dann auf den USB-Stick geschrieben werden soll.</p><p>Zur Zeit werden "
+"nur Raw-Abbilddateien (.iso oder .bin) unterstützt.</p>"
 
 #: ../src/app/releasemanager.cpp:454
 msgctxt "Release|"
@@ -847,17 +833,14 @@ msgid "Restore Drive <b>%1</b>"
 msgstr "Laufwerk <b>%1</b> wiederherstellen"
 
 #: ../src/app/qml/RestorePage.qml:39
-#, fuzzy
-#| msgctxt "RestorePage|"
-#| msgid "Restore Drive <b>%1</b>"
 msgctxt "RestorePage|"
 msgid "Restore Drive"
-msgstr "Laufwerk <b>%1</b> wiederherstellen"
+msgstr "Laufwerk wiederherstellen"
 
 #: ../src/app/qml/RestorePage.qml:48
 msgctxt "RestorePage|"
 msgid "Select a drive to restore"
-msgstr ""
+msgstr "Laufwerk für die Wiederherstellung auswählen"
 
 #: ../src/app/qml/RestorePage.qml:70
 msgctxt "RestorePage|"
@@ -1077,13 +1060,11 @@ msgstr ""
 "Fehler beim Schreiben des gesamten Abbilds. Insgesamt geschrieben: %1 von %2"
 
 #: ../src/helper/win/writejob.cpp:480
-#, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for data verification for %1:"
 msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr ""
-"Das Laufwerk konnte nicht zur Datenverifizierung für %1 geöffnet werden:"
+"Es war nicht möglich, zur Verifizierung am Anfang des Laufwerks zu "
+"positionieren"
 
 #: ../src/app/qml/main.qml:80 ../src/app/qml/main.qml:127
 msgctxt "main|"
@@ -1115,7 +1096,7 @@ msgstr "Fedora Media Writer"
 #. (itstool) path: component/summary
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
 msgid "Create a Fedora live USB drive"
-msgstr ""
+msgstr "Fedora-Live-USB-Laufwerk erstellen"
 
 #. (itstool) path: description/p
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:16
@@ -1148,45 +1129,42 @@ msgstr ""
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:20
 msgid "iso"
-msgstr ""
+msgstr "iso"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:21
 msgid "fedora"
-msgstr ""
+msgstr "fedora"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:22
 msgid "usb"
-msgstr ""
+msgstr "usb"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
-#, fuzzy
-#| msgctxt "DeviceWarningDialog|"
-#| msgid "Write"
 msgid "writer"
-msgstr "Schreiben"
+msgstr "schreiber"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
 msgid "live"
-msgstr ""
+msgstr "live"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
 msgid "spin"
-msgstr ""
+msgstr "drehen"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
 msgid "creator"
-msgstr ""
+msgstr "ersteller"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
 msgid "media"
-msgstr ""
+msgstr "medium"
 
 #: ../src/app/data/org.fedoraproject.MediaWriter.desktop:48
 msgid "Write Fedora images to your portable drives"
@@ -1209,7 +1187,7 @@ msgstr "Vorherige Version von ${APPNAME} wird deinstalliert..."
 #: NSIS:UninstallProgram
 msgctxt "NSIS:UninstallProgram"
 msgid "Do you want to uninstall ${APPNAME}?"
-msgstr ""
+msgstr "Möchten Sie ${APPNAME}? deinstallieren?"
 
 #: NSIS:VCRedistDownloadFailed
 msgctxt "NSIS:VCRedistDownloadFailed"
@@ -1220,6 +1198,11 @@ msgid ""
 "or download it manually from:\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
 msgstr ""
+"Das Herunterladen des Visual C++ Redistributable ist fehlgeschlagen.\n"
+"\n"
+"Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut,\n"
+"oder laden Sie es manuell von folgender Adresse herunter:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
 
 #: NSIS:VCRedistDownloading
 msgctxt "NSIS:VCRedistDownloading"
@@ -1240,6 +1223,12 @@ msgid ""
 "\n"
 "Would you like to download and install it now? (approximately 25 MB)"
 msgstr ""
+"Microsoft Visual C++ Redistributable ist nicht auf Ihrem System "
+"installiert.\n"
+"\n"
+"Es wird für den ordnungsgemäßen Betrieb von ${APPNAME} benötigt.\n"
+"\n"
+"Möchten Sie es jetzt herunterladen und installieren? (ca. 25 MB)"
 
 #: NSIS:VCRedistSkipped
 msgctxt "NSIS:VCRedistSkipped"
@@ -1251,6 +1240,13 @@ msgid ""
 "You can download it manually from:\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
 msgstr ""
+"Sie haben sich entschieden, die Installation der Visual C++ Redistributable "
+"zu überspringen.\n"
+"\n"
+"${APPNAME} funktioniert ohne es möglicherweise nicht ordnungsgemäß.\n"
+"\n"
+"Sie können es manuell hier herunterladen:\n"
+"https://aka.ms/vs/17/release/vc_redist.x64.exe"
 
 #~ msgctxt "MacDrive|"
 #~ msgid "Could not find the helper binary. Check your installation."
