@@ -12,12 +12,14 @@
 # yangyangdaji <1504305527@qq.com>, 2022, 2025.
 # Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2026.
 # 耗子 <haozi@loli.email>, 2026.
+# Jean-Baptiste Holcroft <jean-baptiste@holcroft.fr>, 2026.
+# Kung Kun <kun17.kung317@silomails.com>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-24 15:36+0100\n"
-"PO-Revision-Date: 2026-04-02 06:59+0000\n"
-"Last-Translator: 耗子 <haozi@loli.email>\n"
+"PO-Revision-Date: 2026-10-12 03:18+0000\n"
+"Last-Translator: Kung Kun <kun17.kung317@silomails.com>\n"
 "Language-Team: Chinese (Simplified) <https://translate.fedoraproject.org/"
 "projects/fedora-media-writer/mediawriter/zh_CN/>\n"
 "Language: zh-CN\n"
@@ -25,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.10.1\n"
 "X-Qt-Contexts: true\n"
 
 #: ../src/app/qml/AboutDialog.qml:48
@@ -275,12 +277,11 @@ msgstr "请插入一个USB驱动器。"
 #: ../src/app/qml/DownloadPage.qml:133
 msgctxt "DownloadPage|"
 msgid ""
-"Your drive will be resized to a smaller capacity. You may resize it back to "
-"normal by using Fedora Media Writer. This will remove installation media "
-"from your drive."
+"Your drive is being resized to a smaller capacity. You may resize it back to "
+"normal by running Fedora Media Writer again and selecting the Restore option."
 msgstr ""
-"您的驱动器将被调整至较小容量。您将可以使用 Fedora Media Writer 将其调整回其正"
-"常容量，但这也将从您的驱动器上删除安装介质。"
+"您的存储盘可用空间已被缩减。您可以再次运行 Fedora Media Writer 并选择“恢复”选"
+"项，将其还原为正常容量。"
 
 #: ../src/app/qml/DownloadPage.qml:141
 msgctxt "DownloadPage|"
@@ -340,7 +341,7 @@ msgstr "重试"
 #: ../src/app/drivemanager.cpp:288
 msgctxt "Drive|"
 msgid "The drive was removed while it was written to."
-msgstr "此驱动器在写入过程中被移除。"
+msgstr "驱动器在写入时被移除。"
 
 #: ../src/app/drivemanager.cpp:391
 msgctxt "Drive|"
@@ -350,7 +351,7 @@ msgstr "此驱动器容量不足。"
 #: ../src/app/drivemanager.cpp:397
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
-msgstr "找不到辅助程序二进制文件。请检查您的安装。"
+msgstr "找不到 helper 二进制文件，请检查您的安装是否完整。"
 
 #: ../src/app/drivemanager.cpp:435
 msgctxt "Drive|"
@@ -360,13 +361,13 @@ msgstr "在写入完成前已停止。"
 #: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
 msgctxt "Drive|"
 msgid "Finished!"
-msgstr "完成！"
+msgstr "已完成！"
 
 #: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 was successful"
-msgstr "成功写入 %1"
+msgstr "成功写入%1"
 
 #: ../src/app/drivemanager.cpp:536
 msgctxt "Drive|"
@@ -377,7 +378,7 @@ msgstr "错误"
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 failed"
-msgstr "写入 %1 失败"
+msgstr "写入 %1失败"
 
 #: ../src/app/qml/DrivePage.qml:30
 msgctxt "DrivePage|"
@@ -804,12 +805,12 @@ msgstr "重置驱动器 <b>%1</b>"
 #: ../src/app/qml/RestorePage.qml:39
 msgctxt "RestorePage|"
 msgid "Restore Drive"
-msgstr "恢复驱动器"
+msgstr "重置驱动器"
 
 #: ../src/app/qml/RestorePage.qml:48
 msgctxt "RestorePage|"
 msgid "Select a drive to restore"
-msgstr "选择要恢复的驱动器"
+msgstr "选择要重置的驱动器"
 
 #: ../src/app/qml/RestorePage.qml:70
 msgctxt "RestorePage|"
@@ -821,8 +822,9 @@ msgid ""
 "you want to restore it to factory settings? </p>"
 msgstr ""
 "<p align=\"justify\"> 为了使用全部可用空间，该驱动器必须恢复到出厂设置。Live "
-"系统及所有存储数据都会被删除。</p><p align=\"justify\">如果你只是希望写入其"
-"他 live 系统，则不需要重置。</p><p align=\"justify\">要恢复到出厂设置吗？</p>"
+"系统及所有存储数据都会被删除。</p> <p align=\"justify\"> 如果你只是希望写入其"
+"他 live 系统，则不需要重置。</p> <p align=\"justify\"> 要恢复到出厂设置吗？ "
+"</p>"
 
 #: ../src/app/qml/RestorePage.qml:87
 msgctxt "RestorePage|"
@@ -830,7 +832,7 @@ msgid ""
 "<p align=\"justify\">Please wait while Fedora Media Writer restores your "
 "portable drive.</p>"
 msgstr ""
-"<p align=\"justify\">请等待 Fedora Media Writer 恢复您的可移动设备。</p>"
+"<p align=\"justify\">请等待 Fedora Media Writer 重置您的可移动设备。</p>"
 
 #: ../src/app/qml/RestorePage.qml:103
 msgctxt "RestorePage|"
@@ -842,12 +844,12 @@ msgctxt "RestorePage|"
 msgid ""
 "Unfortunately, an error occurred during the process. Please try restoring "
 "the drive using your system tools."
-msgstr "很不幸，此过程中发生了错误。请使用系统工具恢复此驱动器。"
+msgstr "很不幸，此过程中发生了错误。请使用系统工具重置此驱动器。"
 
 #: ../src/app/qml/RestorePage.qml:122
 msgctxt "RestorePage|"
 msgid "Restoring finished"
-msgstr "恢复完成"
+msgstr "重置完成"
 
 #: ../src/app/qml/RestorePage.qml:139
 msgctxt "RestorePage|"
@@ -1055,7 +1057,7 @@ msgstr "Fedora Media Writer"
 #. (itstool) path: component/summary
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
 msgid "Create a Fedora live USB drive"
-msgstr "创建 Fedora 立付 USB 驱动器"
+msgstr "创建 Fedora Live USB 驱动器"
 
 #. (itstool) path: description/p
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:16
@@ -1099,22 +1101,22 @@ msgstr "usb"
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
 msgid "writer"
-msgstr "写入工具"
+msgstr "写入器"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
 msgid "live"
-msgstr "立付"
+msgstr "Live"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
 msgid "spin"
-msgstr "定制版"
+msgstr "Spin"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
 msgid "creator"
-msgstr "创建工具"
+msgstr "制作工具"
 
 #. (itstool) path: keywords/keyword
 #: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
@@ -1137,7 +1139,7 @@ msgstr "需要管理员权限！"
 #: NSIS:UninstallPreviousVersion
 msgctxt "NSIS:UninstallPreviousVersion"
 msgid "Uninstalling previous version of ${APPNAME}..."
-msgstr "正在卸载旧版本的 ${APPNAME}..."
+msgstr "正在卸载 ${APPNAME} 的旧版本..."
 
 #: NSIS:UninstallProgram
 msgctxt "NSIS:UninstallProgram"
