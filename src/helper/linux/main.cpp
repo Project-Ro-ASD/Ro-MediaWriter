@@ -34,10 +34,15 @@ int main(int argc, char *argv[])
         app.installTranslator(&translator);
     }
 
-    if (app.arguments().count() == 3 && app.arguments()[1] == "restore") {
-        new RestoreJob(app.arguments()[2]);
-    } else if ((app.arguments().count() == 4 || app.arguments().count() == 5) && app.arguments()[1] == "write") {
-        new WriteJob(app.arguments()[2], app.arguments()[3], app.arguments().value(4).toLatin1());
+    // restore <device> <serial> <size>
+    // write <image> <device> <serial> <size> [<sha256>]
+    // <serial> and <size> are the identity of the drive the user confirmed.
+    const QStringList args = app.arguments();
+    bool sizeOk = false;
+    if (args.count() == 5 && args[1] == "restore" && args[4].toULongLong(&sizeOk) && sizeOk) {
+        new RestoreJob(args[2], args[3], args[4].toULongLong());
+    } else if ((args.count() == 6 || args.count() == 7) && args[1] == "write" && args[5].toULongLong(&sizeOk) && sizeOk) {
+        new WriteJob(args[2], args[3], args[4], args[5].toULongLong(), args.value(6).toLatin1());
     } else {
         QTextStream err(stderr);
         err << "Helper: Wrong arguments entered";

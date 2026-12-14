@@ -34,8 +34,7 @@
 #include <lzma.h>
 
 #include "isoimagehash.h"
-#include "isomd5/libcheckisomd5.h"
-#include <QFileInfo>
+#include "targetcheck.h"
 
 static QString getLastError()
 {
@@ -44,12 +43,15 @@ static QString getLastError()
     return QString::fromWCharArray(message).trimmed();
 }
 
-WriteJob::WriteJob(const QString &image, const QString &driveNumber, const QByteArray &expectedHash, QObject *parent)
+WriteJob::WriteJob(const QString &image, const QString &driveNumber, const QString &serial, quint64 size, const QByteArray &expectedHash, QObject *parent)
     : QObject(parent)
     , m_image(image)
     , m_expectedHash(expectedHash)
+    , m_expectedSerial(serial)
+    , m_expectedSize(size)
 {
     const int wmiDriveNumber = driveNumber.toInt();
+    m_index = wmiDriveNumber;
 
     m_diskManagement = std::make_unique<WinDiskManagement>(this, true);
     m_disk = m_diskManagement->getDiskDriveInformation(wmiDriveNumber);
@@ -84,8 +86,26 @@ int WriteJob::onMediaCheckAdvanced(long long offset, long long total)
     return 0;
 }
 
+void WriteJob::sourceWritten(const char *data, qint64 bytes)
+{
+    m_sourceHash.addData(QByteArrayView(data, bytes));
+    m_written += bytes;
+}
+
 void WriteJob::work()
 {
+    // The image may have been downloading for minutes: make sure the disk number still
+    // belongs to the USB drive the user confirmed before anything is erased.
+    const QString mismatch = targetMismatch(m_diskManagement.get(), m_index, m_expectedSerial, m_expectedSize);
+    if (!mismatch.isEmpty()) {
+        m_diskManagement->logMessage(QtCriticalMsg, mismatch);
+        m_err << tr("The selected drive changed or is not a removable drive. Select the drive again.") << "\n" << mismatch << "\n";
+        m_err.flush();
+        qApp->exit(2);
+        return;
+    }
+    m_disk = m_diskManagement->getDiskDriveInformation(m_index);
+
     HANDLE driveHandle = INVALID_HANDLE_VALUE;
     HANDLE logicalHandle = INVALID_HANDLE_VALUE;
 
@@ -158,6 +178,9 @@ void WriteJob::onFileChanged(const QString &path)
 
 bool WriteJob::write(HANDLE &driveHandle, HANDLE &logicalHandle)
 {
+    m_sourceHash.reset();
+    m_written = 0;
+
     m_out << "WRITE\n";
     m_out.flush();
 
@@ -299,6 +322,8 @@ bool WriteJob::writeCompressed(HANDLE driveHandle)
         if (ret == LZMA_STREAM_END) {
             qint64 writtenBytes = 0;
             qint64 readBytes = blockSize - strm.avail_out;
+            sourceWritten(reinterpret_cast<char *>(outBuffer), readBytes);
+            // pad the last block to whole sectors; only the image bytes are verified
             readBytes = ((readBytes + sectorSize - 1) / sectorSize) * sectorSize;
             // ALT: Qt for writing
             // writtenBytes = drive.write(reinterpret_cast<char *>(outBuffer), readBytes);
@@ -343,9 +368,8 @@ bool WriteJob::writeCompressed(HANDLE driveHandle)
 
         if (strm.avail_out == 0) {
             qint64 writtenBytes = 0;
-            // ALT: Qt for writing
-            // writtenBytes = drive.write(reinterpret_cast<char *>(outBuffer), sectorSize);
-            writtenBytes = m_diskManagement->writeFileWithRetry(driveHandle, reinterpret_cast<char *>(outBuffer), sectorSize, 3);
+            // The output buffer is full: write all of it (upstream wrote only its first sector).
+            writtenBytes = m_diskManagement->writeFileWithRetry(driveHandle, reinterpret_cast<char *>(outBuffer), blockSize, 3);
             if (writtenBytes <= 0) {
                 m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Destination drive is not writable: %1").arg(getLastError()));
                 m_err << tr("Destination drive is not writable") << ": " << getLastError() << "\n";
@@ -354,12 +378,13 @@ bool WriteJob::writeCompressed(HANDLE driveHandle)
                 return false;
             }
 
-            if (writtenBytes != sectorSize) {
+            if (writtenBytes != blockSize) {
                 m_err << tr("The last block was not fully written") << "\n";
                 m_err.flush();
                 qApp->exit(1);
                 return false;
             }
+            sourceWritten(reinterpret_cast<char *>(outBuffer), blockSize);
 
             strm.next_out = static_cast<uint8_t *>(outBuffer);
             strm.avail_out = blockSize;
@@ -460,6 +485,7 @@ bool WriteJob::writePlain(HANDLE driveHandle)
         osWrite.Offset = static_cast<DWORD>(newOffset & 0xFFFFFFFF);
         osWrite.OffsetHigh = static_cast<DWORD>(newOffset >> 32);
 
+        sourceWritten(buffer, readBytes);
         totalBytes += readBytes;
         m_out << totalBytes << "\n";
         m_out.flush();
@@ -488,6 +514,14 @@ bool WriteJob::writePlain(HANDLE driveHandle)
 
 bool WriteJob::check(HANDLE driveHandle)
 {
+    // A Ro-ASD image must match its signed checksum byte for byte.
+    if (!m_expectedHash.isEmpty() && m_sourceHash.result().toHex() != m_expectedHash) {
+        m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Image does not match the signed checksum"));
+        m_err << tr("The image does not match its signed checksum. Download it again.") << "\n";
+        m_err.flush();
+        return false;
+    }
+
     m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Starting verification of written data"));
 
     m_out << "CHECK\n";
@@ -498,49 +532,39 @@ bool WriteJob::check(HANDLE driveHandle)
     if (!SetFilePointerEx(driveHandle, zero, NULL, FILE_BEGIN)) {
         m_err << tr("Couldn't seek to the beginning of the drive for verification") << " (" << getLastError() << ")\n";
         m_err.flush();
-        qApp->exit(1);
         return false;
     }
 
-    int result;
-    if (m_expectedHash.isEmpty()) {
-        result = mediaCheckFD(_open_osfhandle(reinterpret_cast<intptr_t>(driveHandle), 0), &WriteJob::staticOnMediaCheckAdvanced, this);
-    } else {
-        QByteArray buffer(1024 * 1024, Qt::Uninitialized);
-        const bool verified = verifyWrittenIso(
-            QFileInfo(m_image).size(),
-            m_expectedHash,
-            buffer.data(),
-            buffer.size(),
-            [driveHandle](char *buffer, qint64 bytes) -> qint64 {
-                DWORD count = 0;
-                return ReadFile(driveHandle, buffer, DWORD(bytes), &count, nullptr) ? count : -1LL;
-            },
-            [this](qint64 offset, qint64 total) {
-                onMediaCheckAdvanced(offset, total);
-            });
-        result = verified ? ISOMD5SUM_CHECK_PASSED : ISOMD5SUM_CHECK_FAILED;
-    }
-    switch (result) {
-    case ISOMD5SUM_CHECK_NOT_FOUND:
-    case ISOMD5SUM_CHECK_PASSED:
-        m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Check passed"));
-        m_out << "DONE\n";
-        m_out.flush();
-        m_err << "OK\n";
-        m_err.flush();
-        return true;
-    case ISOMD5SUM_CHECK_FAILED:
+    // Read every written byte back and compare it to the signed checksum, or to what was
+    // written for a local image. Success is never reported without this comparison.
+    const QByteArray expected = m_expectedHash.isEmpty() ? m_sourceHash.result().toHex() : m_expectedHash;
+    const qint64 sectorSize = qMax<qint64>(512, m_disk->sectorSize());
+    QByteArray buffer(sectorSize * 2048, Qt::Uninitialized);
+    const bool verified = m_written > 0
+        && verifyDeviceHash(
+                              m_written,
+                              expected,
+                              buffer.data(),
+                              buffer.size(),
+                              sectorSize,
+                              [driveHandle](char *data, qint64 bytes) -> qint64 {
+                                  DWORD count = 0;
+                                  return ReadFile(driveHandle, data, DWORD(bytes), &count, nullptr) ? qint64(count) : -1LL;
+                              },
+                              [this](qint64 offset, qint64 total) {
+                                  onMediaCheckAdvanced(offset, total);
+                              });
+    if (!verified) {
         m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Check failed"));
-        m_err << tr("Your drive is probably damaged.") << "\n";
-        m_err.flush();
-        return false;
-    default:
-        m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Check unexpected error"));
-        m_err << tr("Unexpected error occurred during media check.") << "\n";
+        m_err << tr("The data read back from the drive does not match the image. Your drive is probably damaged.") << "\n";
         m_err.flush();
         return false;
     }
 
+    m_diskManagement->logMessage(QtCriticalMsg, QStringLiteral("Check passed"));
+    m_out << "DONE\n";
+    m_out.flush();
+    m_err << "OK\n";
+    m_err.flush();
     return true;
 }

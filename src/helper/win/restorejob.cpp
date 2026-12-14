@@ -19,16 +19,20 @@
  */
 
 #include "restorejob.h"
+#include "targetcheck.h"
 
 #include <QCoreApplication>
 #include <QTextStream>
 #include <QThread>
 #include <QTimer>
 
-RestoreJob::RestoreJob(const QString &driveNumber, QObject *parent)
+RestoreJob::RestoreJob(const QString &driveNumber, const QString &serial, quint64 size, QObject *parent)
     : QObject(parent)
+    , m_expectedSerial(serial)
+    , m_expectedSize(size)
 {
     auto index = driveNumber.toInt();
+    m_index = index;
     m_diskManagement = std::make_unique<WinDiskManagement>(this, true);
     m_disk = m_diskManagement->getDiskDriveInformation(index);
 
@@ -38,6 +42,16 @@ RestoreJob::RestoreJob(const QString &driveNumber, QObject *parent)
 void RestoreJob::work()
 {
     HANDLE drive;
+    const QString mismatch = targetMismatch(m_diskManagement.get(), m_index, m_expectedSerial, m_expectedSize);
+    if (!mismatch.isEmpty()) {
+        m_diskManagement->logMessage(QtCriticalMsg, mismatch);
+        m_err << tr("The selected drive changed or is not a removable drive. Select the drive again.") << "\n" << mismatch << "\n";
+        m_err.flush();
+        qApp->exit(2);
+        return;
+    }
+    m_disk = m_diskManagement->getDiskDriveInformation(m_index);
+
     const QString drivePath = QString("\\\\.\\PhysicalDrive%0").arg(m_disk->index());
 
     /*

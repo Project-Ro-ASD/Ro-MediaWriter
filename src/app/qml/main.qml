@@ -119,7 +119,13 @@ ApplicationWindow {
                 }
                 StateChangeScript { 
                     script: { 
-                        stackView.push("DrivePage.qml") 
+                        // coming back from the download page (retry after the drive was
+                        // removed): return to the drive page already on the stack
+                        const existing = stackView.find(function(item) { return item.objectName === "drivePage" })
+                        if (existing)
+                            stackView.pop(existing)
+                        else
+                            stackView.push("DrivePage.qml")
                         eraseVariant = false
                     }
                 }

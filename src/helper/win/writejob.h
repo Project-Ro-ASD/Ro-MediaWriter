@@ -23,6 +23,7 @@
 
 #include <libwindisk/windisk.h>
 
+#include <QCryptographicHash>
 #include <QFileSystemWatcher>
 #include <QObject>
 #include <QTextStream>
@@ -38,7 +39,7 @@ class WriteJob : public QObject
 {
     Q_OBJECT
 public:
-    explicit WriteJob(const QString &image, const QString &driveNumber, const QByteArray &expectedHash, QObject *parent);
+    WriteJob(const QString &image, const QString &driveNumber, const QString &serial, quint64 size, const QByteArray &expectedHash, QObject *parent);
 
     static int staticOnMediaCheckAdvanced(void *data, long long offset, long long total);
     int onMediaCheckAdvanced(long long offset, long long total);
@@ -55,7 +56,15 @@ private slots:
 
 private:
     QString m_image;
+    void sourceWritten(const char *data, qint64 bytes);
+
     QByteArray m_expectedHash;
+    QString m_expectedSerial;
+    quint64 m_expectedSize{0};
+    // SHA-256 and length of the bytes sent to the drive (decompressed for .xz images)
+    QCryptographicHash m_sourceHash{QCryptographicHash::Sha256};
+    qint64 m_written{0};
+    quint32 m_index{0};
     std::unique_ptr<WinDiskManagement> m_diskManagement;
     std::unique_ptr<WinDisk> m_disk;
 

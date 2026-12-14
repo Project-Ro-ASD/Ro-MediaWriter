@@ -25,6 +25,7 @@ import QtQuick.Layouts
 
 Page {
     id: drivePage
+    objectName: "drivePage"
     
     layoutSpacing: units.gridUnit
     text: qsTr("Write Options")
@@ -123,8 +124,8 @@ Page {
             id: driveCombo
             Layout.fillWidth: true
             model: drives
-            enabled: !(currentIndex === -1 || !currentText)
-            displayText: currentIndex === -1 || !currentText ? qsTr("There are no portable drives connected") : currentText
+            enabled: count > 0
+            displayText: count === 0 ? qsTr("There are no portable drives connected") : (currentIndex === -1 ? qsTr("Select a drive") : currentText)
             textRole: "display"
 
             Binding on currentIndex {
@@ -153,7 +154,7 @@ Page {
         }
     }
     
-    nextButtonEnabled: selectedOption != Units.MainSelect.Write || releases.localFile.iso !== ""
+    nextButtonEnabled: (selectedOption != Units.MainSelect.Write || releases.localFile.iso !== "") && (!drives.length || !!drives.selected)
 
     nextButtonText: {
         if (selectedOption == Units.MainSelect.Write || downloadManager.isDownloaded(releases.selected.version.variant.url))

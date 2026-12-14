@@ -343,18 +343,18 @@ void Download::onReadyRead()
         }
     }
 
-    QByteArray buf = m_reply->read(1024 * 64);
-    if (m_reply->error() == QNetworkReply::NoError && buf.size() > 0) {
+    // Take what has arrived in large pieces (a 64 KB read per event loop pass kept a core
+    // busy), and update the progress bar a few times per second instead of per piece.
+    constexpr qint64 chunk = 1024 * 1024;
+    qint64 budget = 32 * chunk;
+    bool received = false;
+    while (budget > 0 && m_reply->bytesAvailable() > 0 && m_reply->error() == QNetworkReply::NoError) {
+        const QByteArray buf = m_reply->read(chunk);
+        if (buf.isEmpty())
+            break;
+        budget -= buf.size();
+        received = true;
         m_bytesDownloaded += buf.size();
-
-        if (m_progress && m_reply->header(QNetworkRequest::ContentLengthHeader).isValid())
-            m_progress->setTo(m_reply->header(QNetworkRequest::ContentLengthHeader).toULongLong() + m_previousSize);
-
-        if (m_progress)
-            m_progress->setValue(m_bytesDownloaded);
-
-        if (m_timer.isActive())
-            m_timer.start(15000);
 
         if (m_file) {
             if (m_file->exists() && m_file->isOpen() && m_file->isWritable() && m_file->write(buf) == buf.size()) {
@@ -365,12 +365,30 @@ void Download::onReadyRead()
                     m_receiver->onDownloadError(tr("You ran out of space in your Downloads folder."));
                 else
                     m_receiver->onDownloadError(tr("The download file is not writable."));
+                m_timer.stop();
+                m_reply->disconnect(this);
+                m_reply->abort();
+                m_downloadFailed = true;
                 deleteLater();
+                return;
             }
         } else {
             m_buf.append(buf);
         }
     }
+
+    if (received) {
+        if (m_timer.isActive())
+            m_timer.start(15000);
+
+        if (m_progress && (!m_progressClock.isValid() || m_progressClock.hasExpired(100))) {
+            m_progressClock.start();
+            if (m_reply->header(QNetworkRequest::ContentLengthHeader).isValid())
+                m_progress->setTo(m_reply->header(QNetworkRequest::ContentLengthHeader).toULongLong() + m_previousSize);
+            m_progress->setValue(m_bytesDownloaded);
+        }
+    }
+
     if (m_reply->bytesAvailable() > 0) {
         QTimer::singleShot(0, this, SLOT(onReadyRead()));
     }

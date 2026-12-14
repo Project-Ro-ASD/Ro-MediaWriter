@@ -813,10 +813,13 @@ void ReleaseVariant::onFileDownloaded(const QString &path, const QString &hash)
     m_progress->setValue(0.0, 1.0);
 
     if ((m_roImage && (shaHash().isEmpty() || QFileInfo(path).size() != m_roImage->size)) || (!shaHash().isEmpty() && shaHash() != hash)) {
-        if (m_roImage && path.endsWith(".part"))
+        // The file is ours (Ro-ASD MediaWriter's download folder, catalog file name): remove it,
+        // also when it was already complete, so that Retry downloads it again instead of
+        // checking the same broken file forever.
+        if (m_roImage && QFileInfo(path).absolutePath() == QFileInfo(DownloadManager::dir()).absoluteFilePath())
             QFile::remove(path);
         mWarning() << "ISO failed integrity verification:" << path;
-        setErrorString(tr("The downloaded image failed verification. If the file was already downloaded, move it out of the Downloads folder and retry."));
+        setErrorString(tr("The downloaded image failed verification and was removed. Retry to download it again."));
         setStatus(FAILED_DOWNLOAD);
         return;
     }

@@ -21,6 +21,7 @@
 #define DOWNLOADMANAGER_H
 
 #include <QApplication>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -132,6 +133,7 @@ private:
     QString m_path{};
     Progress *m_progress{nullptr};
     QTimer m_timer{};
+    QElapsedTimer m_progressClock;
     bool m_catchingUp{false};
     bool m_checkRange{false};
     bool m_downloadFailed{false};

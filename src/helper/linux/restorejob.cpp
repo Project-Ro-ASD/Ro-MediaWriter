@@ -32,14 +32,17 @@
 #include <stdio.h>
 #include <sys/types.h>
 
-RestoreJob::RestoreJob(const QString &where)
-    : Job(where)
+RestoreJob::RestoreJob(const QString &where, const QString &serial, quint64 size)
+    : Job(where, serial, size)
 {
     QTimer::singleShot(0, this, SLOT(work()));
 }
 
 void RestoreJob::work()
 {
+    if (!verifyTarget())
+        return;
+
     out << "0\n";
     out.flush();
 

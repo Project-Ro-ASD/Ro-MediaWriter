@@ -36,10 +36,14 @@ int main(int argc, char *argv[])
     }
 
     const QStringList args = app.arguments();
-    if (args.count() == 3 && args[1] == "restore") {
-        new RestoreJob(args[2], &app);
-    } else if ((args.count() == 4 || args.count() == 5) && args[1] == "write") {
-        new WriteJob(args[2], args[3], args.value(4).toLatin1(), &app);
+    // restore <disk number> <serial> <size>
+    // write <image> <disk number> <serial> <size> [<sha256>]
+    // <serial> and <size> are the identity of the drive the user confirmed.
+    bool sizeOk = false;
+    if (args.count() == 5 && args[1] == "restore" && args[4].toULongLong(&sizeOk) && sizeOk) {
+        new RestoreJob(args[2], args[3], args[4].toULongLong(), &app);
+    } else if ((args.count() == 6 || args.count() == 7) && args[1] == "write" && args[5].toULongLong(&sizeOk) && sizeOk) {
+        new WriteJob(args[2], args[3], args[4], args[5].toULongLong(), args.value(6).toLatin1(), &app);
     } else {
         QTextStream err(stderr);
         err << "Helper: Wrong arguments entered\n";

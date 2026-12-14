@@ -279,6 +279,9 @@ Page {
                    currentStatus === Units.DownloadStatus.Ready) {
             if (drives.selected)
                 deviceWarningDialog.open()
+            else if (drives.length)
+                // the drive used before is gone: the user must pick the target again
+                selectedPage = Units.Page.DrivePage
             else if (selectedOption != Units.MainSelect.Write)
                 releases.variant.download()
         }
