@@ -1,15 +1,9 @@
-# Cryptographic features of Fedora Media Writer
+# How Ro-ASD MediaWriter verifies images
 
-There are two separate checksum validation processes integrated in the Fedora Media Writer.
+Every Ro-ASD release comes with a `SHA256SUMS` file and its signature, `SHA256SUMS.asc`.
 
-## SHA256 hash
+1. **Signature.** The app checks `SHA256SUMS.asc` with `gpgv` against the Ro-ASD metadata public key built into the app (`src/app/data/keys/ro-asd-metadata.gpg`). On Linux it uses `/usr/bin/gpgv`; on Windows it uses the GnuPG installed by Gpg4win.
+2. **Download.** While the ISO downloads, the app computes its SHA-256 and compares it to the signed `SHA256SUMS`. A mismatch stops the process.
+3. **Write.** After writing, the app reads the drive back and compares the written bytes to the same SHA-256.
 
-All Fedora images (except Atomic) have a SHA256 hash assigned when created. This hash is included in the release metadata that's included in Fedora Media Writer and also in the releases.json file that's provided as a part of Fedora Websites and served over HTTPS.
-
-Fedora Media Writer then computes SHA256 hash of the ISO data being downloaded to check if the image is counterfeit or not.
-
-## Integrated MD5 ISO checksum
-
-All Fedora ISO images have an integrated MD5 checksum for integrity purposes.
-
-Fedora Media Writer verifies this checksum right after the image is downloaded and also after the image has been written to a flash drive to verify if it has been written correctly.
+Local disk images that you pick yourself are not signed by Ro-ASD; the app writes them as they are.

@@ -3,7 +3,7 @@ name: Release
 # Ro-ASD producer release for ro-mediawriter (Ro-ASD MediaWriter, fork of Fedora Media Writer).
 # Contract follows Project-Ro-ASD/Ro-Style/.github/workflows/release.yml.
 # Tag vX.Y.Z = VERSION = RPM Version. Package is ro-mediawriter-X.Y.Z-N.fc44.x86_64; it does not
-# replace Fedora's mediawriter (Conflicts only). x86_64 only: the app lists x86_64 ISOs.
+# touch Fedora's mediawriter and installs next to it. x86_64 only: the app lists x86_64 ISOs.
 
 "on":
   push:
@@ -136,16 +136,18 @@ jobs:
           set -euxo pipefail
           dnf install -y release-rpms/ro-mediawriter-[0-9]*.x86_64.rpm
           rpm -q ro-mediawriter
-          ! rpm -q mediawriter || exit 1
-          ldd -r /usr/bin/mediawriter > /dev/null
-          ldd -r /usr/libexec/mediawriter/helper > /dev/null
+          ldd -r /usr/bin/ro-mediawriter > /dev/null
+          ldd -r /usr/libexec/ro-mediawriter/helper > /dev/null
           test -x /usr/bin/gpgv
-          [[ "$(rpm -qf /usr/bin/mediawriter --qf '%{NAME}')" == "ro-mediawriter" ]]
+          [[ "$(rpm -qf /usr/bin/ro-mediawriter --qf '%{NAME}')" == "ro-mediawriter" ]]
+          test -f /usr/share/applications/org.roasd.MediaWriter.desktop
           # the app reads the Ro-ASD image catalog
           # (QStringLiteral is stored as UTF-16)
-          strings -e l /usr/bin/mediawriter | grep -qx 'https://downloads.ro-asd.org/images/catalog-v1.json'
-          # Fedora's mediawriter cannot be installed next to it
-          if dnf install -y --setopt=install_weak_deps=False mediawriter; then exit 1; fi
+          strings -e l /usr/bin/ro-mediawriter | grep -qx 'https://downloads.ro-asd.org/images/catalog-v1.json'
+          # Fedora's mediawriter installs next to it and owns none of its files
+          dnf install -y --setopt=install_weak_deps=False mediawriter
+          [[ "$(rpm -qf /usr/bin/ro-mediawriter --qf '%{NAME}')" == "ro-mediawriter" ]]
+          [[ "$(rpm -qf /usr/bin/mediawriter --qf '%{NAME}')" == "mediawriter" ]]
 
       - name: Upload RPM bundle
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

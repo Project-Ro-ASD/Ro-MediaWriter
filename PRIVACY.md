@@ -1,7 +1,5 @@
-# Privacy information
+# Privacy
 
-Fedora Media Writer uses a custom User-Agent header for the Fedora project to have a clear statistic of how prevalent of a download method it is. 
+When downloading, Ro-ASD MediaWriter sends a User-Agent header in this format: `RoASDMediaWriter/$VERSION ($OS $OSVERSION; $BUILDARCH; $LOCALE; $DETAILS)`. It helps the Ro-ASD team see which systems the app runs on. Nothing else about you is sent.
 
-This User-Agent string is in the following format: `FedoraMediaWriter/$VERSION ($OS $OSVERSION; $BUILDARCH; $LOCALE; $DETAILS)`.
-
-You can disable this behavior by using `mediawriter --no-user-agent` which will make it use the Qt default User-Agent string (likely `Mozilla/5.0`).
+Start the app with `--no-user-agent` to use Qt's default User-Agent instead.

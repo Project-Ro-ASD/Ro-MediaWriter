@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+_Name=Ro-ASD MediaWriter
+_Comment=Write Ro-ASD images to USB drives
+Icon=org.roasd.MediaWriter
+Exec=ro-mediawriter
+Terminal=false
+Categories=System;
+Keywords=usb;iso;bootable;ro-asd;

@@ -2,9 +2,9 @@
 # Fork of Fedora Media Writer. Tag vX.Y.Z = VERSION = RPM Version.
 #
 # Package name: Fedora ships its own "mediawriter" (5.3.x). This package is named
-# ro-mediawriter so Fedora updates of mediawriter never replace it, and it neither
-# Provides nor Obsoletes mediawriter. Both install the same paths
-# (/usr/bin/mediawriter, org.fedoraproject.MediaWriter.*), so they conflict.
+# ro-mediawriter and installs only Ro-ASD paths (/usr/bin/ro-mediawriter,
+# /usr/libexec/ro-mediawriter, org.roasd.MediaWriter.*), so Fedora updates never
+# replace it and both can be installed side by side. Never Provides/Obsoletes mediawriter.
 
 Name:           ro-mediawriter
 Version:        1.0.0
@@ -43,8 +43,6 @@ Requires:       hicolor-icon-theme
 # signed SHA256SUMS of Ro-ASD images are checked with gpgv
 Requires:       /usr/bin/gpgv
 
-Conflicts:      mediawriter
-
 %description
 Ro-ASD MediaWriter downloads approved Ro-ASD ISO releases from the Ro-ASD
 image catalog, checks the signed SHA-256 list of each image and writes it to
@@ -63,19 +61,20 @@ USB drive to normal storage.
 
 %check
 %ctest
-desktop-file-validate %{buildroot}%{_datadir}/applications/org.fedoraproject.MediaWriter.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/org.fedoraproject.MediaWriter.metainfo.xml
+desktop-file-validate %{buildroot}%{_datadir}/applications/org.roasd.MediaWriter.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.roasd.MediaWriter.metainfo.xml
 
 %files
 %license LICENSE.GPL-2 LICENSE.LGPL-2
 %doc README.md PRIVACY.md CRYPTOGRAPHY.md
-%{_bindir}/mediawriter
-%{_libexecdir}/mediawriter/
-%{_datadir}/metainfo/org.fedoraproject.MediaWriter.metainfo.xml
-%{_datadir}/applications/org.fedoraproject.MediaWriter.desktop
-%{_datadir}/icons/hicolor/*/apps/org.fedoraproject.MediaWriter.png
+%{_bindir}/ro-mediawriter
+%{_libexecdir}/ro-mediawriter/
+%{_metainfodir}/org.roasd.MediaWriter.metainfo.xml
+%{_datadir}/applications/org.roasd.MediaWriter.desktop
+%{_datadir}/icons/hicolor/*/apps/org.roasd.MediaWriter.png
 
 %changelog
 * Tue Dec 15 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.0.0-1
 - First Ro-ASD release: Ro-ASD ISO catalog, signed checksum verification
-- Package renamed to ro-mediawriter; conflicts with Fedora's mediawriter
+- Ro-ASD identity: ro-mediawriter, org.roasd.MediaWriter; installs next to
+  Fedora's mediawriter

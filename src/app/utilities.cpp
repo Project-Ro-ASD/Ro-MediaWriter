@@ -134,7 +134,7 @@ int Options::parse(QStringList argv)
 void Options::printHelp()
 {
     QTextStream out(stdout);
-    out << "mediawriter [--no-user-agent] [--logging|-l] [--verbose|-v]\n";
+    out << "ro-mediawriter [--no-user-agent] [--logging|-l] [--verbose|-v]\n";
 }
 
 static void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QString &msg)
@@ -175,4 +175,4 @@ void MessageHandler::install()
     qInstallMessageHandler(myMessageOutput); // Install the handler
 }
 
-QLoggingCategory MessageHandler::category{"org.fedoraproject.MediaWriter"};
+QLoggingCategory MessageHandler::category{"org.roasd.MediaWriter"};

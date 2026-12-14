@@ -29,25 +29,6 @@ jobs:
           make -j5
           ctest --output-on-failure
 
-  Flatpak:
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10
-      options: --privileged
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: bilelmoussaoui/flatpak-github-actions/flatpak-builder@v6
-        with:
-          bundle: "org.fedoraproject.MediaWriter.flatpak"
-          manifest-path: "dist/flatpak/org.fedoraproject.MediaWriter.json"
-          cache-key: flatpak-builder-${{ github.sha }}
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: org.fedoraproject.MediaWriter.flatpak
-          path: org.fedoraproject.MediaWriter.flatpak
-
   Windows-MSVC:
     runs-on: windows-latest
     steps:
@@ -123,9 +104,9 @@ jobs:
           mkdir -p build/app/release
           cd build/app/release
           mv ../../src/app/helper.exe .
-          mv ../../src/app/mediawriter.exe .
+          mv ../../src/app/ro-mediawriter.exe .
           cp $QT_ROOT_DIR/bin/liblzma.dll .
-          $QT_ROOT_DIR/bin/windeployqt.exe mediawriter.exe helper.exe liblzma.dll --verbose 2 --qmldir ../../.. --compiler-runtime --release
+          $QT_ROOT_DIR/bin/windeployqt.exe ro-mediawriter.exe helper.exe liblzma.dll --verbose 2 --qmldir ../../.. --compiler-runtime --release
           find . -type d -not -path '*/\.*' | sed 's/^\.\///g' | sed 's@\/@\\@g' | grep -v "^.$" > uninstall.log
           find . -type f -not -path '*/\.*' | sed 's/^\.\///g' | sed 's@\/@\\@g' | sort >> uninstall.log
 
@@ -141,12 +122,12 @@ jobs:
           VERSION_BUILD=$(cut -d. -f3 <<< "${VERSION_STRIPPED}")
           INSTALLED_SIZE=$(du -k -d0 "build/app/release" | cut -f1)
 
-          cp "dist/win/mediawriter_native.nsi" "dist/win/mediawriter_native.tmp.nsi"
+          cp "dist/win/ro-mediawriter.nsi" "dist/win/ro-mediawriter.tmp.nsi"
 
-          sed -i "s/#!define VERSIONMAJOR/!define VERSIONMAJOR ${VERSION_MAJOR}/" "dist/win/mediawriter_native.tmp.nsi"
-          sed -i "s/#!define VERSIONMINOR/!define VERSIONMINOR ${VERSION_MINOR}/" "dist/win/mediawriter_native.tmp.nsi"
-          sed -i "s/#!define VERSIONBUILD/!define VERSIONBUILD ${VERSION_BUILD}/" "dist/win/mediawriter_native.tmp.nsi"
-          sed -i "s/#!define INSTALLSIZE/!define INSTALLSIZE ${INSTALLED_SIZE}/" "dist/win/mediawriter_native.tmp.nsi"
+          sed -i "s/#!define VERSIONMAJOR/!define VERSIONMAJOR ${VERSION_MAJOR}/" "dist/win/ro-mediawriter.tmp.nsi"
+          sed -i "s/#!define VERSIONMINOR/!define VERSIONMINOR ${VERSION_MINOR}/" "dist/win/ro-mediawriter.tmp.nsi"
+          sed -i "s/#!define VERSIONBUILD/!define VERSIONBUILD ${VERSION_BUILD}/" "dist/win/ro-mediawriter.tmp.nsi"
+          sed -i "s/#!define INSTALLSIZE/!define INSTALLSIZE ${INSTALLED_SIZE}/" "dist/win/ro-mediawriter.tmp.nsi"
 
           unix2dos < "LICENSE.GPL-2" > "build/app/release/LICENSE.GPL-2.txt"
           unix2dos < "LICENSE.LGPL-2" > "build/app/release/LICENSE.LGPL-2.txt"
@@ -160,8 +141,8 @@ jobs:
           cp NScurl_temp/Plugins/x86-unicode/NScurl.dll "dist/win/plugins/"
           rm -rf NScurl.zip NScurl_temp
 
-          "/c/Program Files (x86)/NSIS/makensis.exe" -DCERTPATH="" -DCERTPASS="" dist/win/mediawriter_native.tmp.nsi
-          mv dist/win/FMW-setup.exe ./"FedoraMediaWriter-win64.exe"
+          "/c/Program Files (x86)/NSIS/makensis.exe" -DCERTPATH="" -DCERTPASS="" dist/win/ro-mediawriter.tmp.nsi
+          mv dist/win/RoASD-MediaWriter-setup.exe ./"RoASD-MediaWriter-win64.exe"
 
       - name: Portable
         shell: bash
@@ -169,17 +150,17 @@ jobs:
           # Remove uninstall.log as it's only needed for the installer
           rm -f build/app/release/uninstall.log
 
-          mkdir -p FedoraMediaWriter-portable
-          cp -r build/app/release/* FedoraMediaWriter-portable/
+          mkdir -p RoASD-MediaWriter-portable
+          cp -r build/app/release/* RoASD-MediaWriter-portable/
 
-          7z a -tzip "FedoraMediaWriter-win64-portable.zip" ./FedoraMediaWriter-portable/*
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: FedoraMediaWriter-win64-portable.zip
-          path: FedoraMediaWriter-win64-portable.zip
+          7z a -tzip "RoASD-MediaWriter-win64-portable.zip" ./RoASD-MediaWriter-portable/*
 
       - uses: actions/upload-artifact@v6
         with:
-          name: FedoraMediaWriter-win64.exe
-          path: FedoraMediaWriter-win64.exe
+          name: RoASD-MediaWriter-win64-portable.zip
+          path: RoASD-MediaWriter-win64-portable.zip
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: RoASD-MediaWriter-win64.exe
+          path: RoASD-MediaWriter-win64.exe

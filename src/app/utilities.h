@@ -82,7 +82,7 @@ public:
 #else
     bool logging{true};
 #endif
-    bool noUserAgent{false}; // disables sending the custom Fedora Media Writer user agent header
+    bool noUserAgent{false}; // disables sending the custom Ro-ASD MediaWriter user agent header
 };
 
 class MessageHandler

@@ -26,10 +26,6 @@
 #include "linuxdrivemanager.h"
 #endif // __linux__
 
-#ifdef __APPLE__
-#include "macdrivemanager.h"
-#endif // __APPLE__
-
 #ifdef _WIN32
 #include "windrivemanager.h"
 #endif // _WIN32
@@ -250,10 +246,6 @@ void DriveManager::onBackendBroken(const QString &message)
 
 DriveProvider *DriveProvider::create(DriveManager *parent)
 {
-#ifdef __APPLE__
-    return new MacDriveProvider(parent);
-#endif // APPLE
-
 #ifdef _WIN32
     return new WinDriveProvider(parent);
 #endif // _WIN32
@@ -375,11 +367,6 @@ static QString helperPath()
         return qApp->applicationDirPath() + "/helper";
     if (QFile::exists(QString("%1/%2").arg(LIBEXECDIR).arg("helper")))
         return QString("%1/%2").arg(LIBEXECDIR).arg("helper");
-#elif defined(__APPLE__)
-    if (QFile::exists(qApp->applicationDirPath() + "/../../../../helper/mac/helper.app/Contents/MacOS/helper"))
-        return qApp->applicationDirPath() + "/../../../../helper/mac/helper.app/Contents/MacOS/helper";
-    if (QFile::exists(qApp->applicationDirPath() + "/helper"))
-        return qApp->applicationDirPath() + "/helper";
 #elif defined(_WIN32)
     if (QFile::exists(qApp->applicationDirPath() + "/helper.exe"))
         return qApp->applicationDirPath() + "/helper.exe";
@@ -439,10 +426,8 @@ bool Drive::write(ReleaseVariant *data)
     else
         args << data->temporaryPath();
     args << m_deviceIdentifier;
-#if !defined(__APPLE__)
     if (data->isRoAsdImage())
         args << data->shaHash();
-#endif
 
     m_process.reset(new QProcess());
     m_process->setProgram(path);
