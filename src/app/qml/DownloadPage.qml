@@ -27,7 +27,7 @@ Page {
 
     property int availableDrives: drives.length
     property int currentStatus: releases.variant.status
-    property string file: mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : releases.selected.name + " " + releases.selected.version.number
+    property string file: mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : (releases.selected && releases.selected.version ? releases.selected.version.title : "")
 
     imageSource: "qrc:/downloadPageImage"
     layoutSpacing: units.gridUnit
@@ -165,7 +165,7 @@ Page {
         QQC2.Label {
             id: messageFinished
             visible: currentStatus === Units.DownloadStatus.Finished
-            text: qsTr("Restart and boot from %1 to start using %2.").arg(drives.selected ? drives.selected.name : "N/A").arg(mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : releases.selected.name)
+            text: qsTr("Restart and boot from %1 to start using %2.").arg(drives.selected ? drives.selected.name : "N/A").arg(downloadPage.file)
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }

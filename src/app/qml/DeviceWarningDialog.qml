@@ -42,7 +42,7 @@ ModalDialog {
 
         QQC2.Label {
             Layout.fillWidth: true
-            text: targetDrive ? qsTr("%1 (%2) will be erased to write %3.").arg(targetDrive.name).arg(formatSize(targetDrive.size)).arg((selectedOption === Units.MainSelect.Write ? releases.variant.iso.split("/").pop() : releases.selected.version.name)) : qsTr("The selected drive was disconnected.")
+            text: targetDrive ? qsTr("%1 (%2) will be erased to write %3.").arg(targetDrive.name).arg(formatSize(targetDrive.size)).arg((selectedOption === Units.MainSelect.Write ? releases.variant.iso.split("/").pop() : releases.selected.version.title)) : qsTr("The selected drive was disconnected.")
             wrapMode: QQC2.Label.Wrap
         }
 

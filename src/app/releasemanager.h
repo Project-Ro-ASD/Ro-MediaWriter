@@ -41,14 +41,9 @@ class ReleaseArchitecture;
  *
  * Release -> Version -> Variant
  *
- * Server  -> 24      -> Full    -> x86_64
- *                               -> i686
- *                    -> Netinst -> x86_64
- *                               -> i686
- *         -> 23      -> Full    -> x86_64
- *                               -> i686
- *                    -> Netinst -> x86_64
- *                               -> i686
+ * Ro-ASD  -> one version per catalog entry ("Ro-ASD 1.0 Beta") -> x86_64
+ * Test    -> the current team test image                       -> x86_64
+ * Local   -> the image file the user picked                    -> x86_64
  *
  * Variant can be downloaded.
  * Variant can be written to a drive - that's handled by the target drive object itself.
@@ -65,37 +60,33 @@ class ReleaseArchitecture;
  *
  * It's also a @ref DownloadReceiver - it tries to fetch the list of current releases when the app is started
  *
- * @property frontPage is true if the application is on the front page
  * @property beingUpdated is true when the background data update is still running (waiting for data)
- * @property filterArchitecture index of the currently selected architecture
- * @property filterText user-entered text filter
+ * @property catalogError why the release list could not be loaded, empty when it could
+ * @property official the Ro-ASD releases from the signed catalog
+ * @property testing the current team test image (only offered with --team-test)
  * @property selected the currently selected release
  * @property selectedIndex the index of the currently selected release
- * @property architectures the list of the available architectures
  */
 class ReleaseManager : public QSortFilterProxyModel
 {
     Q_OBJECT
-    Q_PROPERTY(bool frontPage READ frontPage WRITE setFrontPage NOTIFY frontPageChanged)
     Q_PROPERTY(bool beingUpdated READ beingUpdated NOTIFY beingUpdatedChanged)
     Q_PROPERTY(QString catalogError READ catalogError NOTIFY catalogErrorChanged)
 
-    Q_PROPERTY(int filterArchitecture READ filterArchitecture WRITE setFilterArchitecture NOTIFY filterArchitectureChanged)
-    Q_PROPERTY(int filterSource READ filterSource WRITE setFilterSource NOTIFY filterSourceChanged)
-    Q_PROPERTY(QString filterText READ filterText WRITE setFilterText NOTIFY filterTextChanged)
+    Q_PROPERTY(Release *official READ official CONSTANT)
+    Q_PROPERTY(Release *testing READ testing CONSTANT)
+    Q_PROPERTY(bool teamTesting READ teamTesting CONSTANT)
 
     Q_PROPERTY(Release *selected READ selected NOTIFY selectedChanged)
     Q_PROPERTY(int selectedIndex READ selectedIndex WRITE setSelectedIndex NOTIFY selectedChanged)
 
     Q_PROPERTY(ReleaseVariant *variant READ variant NOTIFY variantChanged)
 
-    Q_PROPERTY(QStringList architectures READ architectures CONSTANT)
     Q_PROPERTY(ReleaseVariant *localFile READ localFile NOTIFY localFileChanged)
-
-    Q_PROPERTY(int firstSource READ firstSource NOTIFY firstSourceChanged)
 public:
+    enum Row { OfficialRow = 0, LocalRow = 1, TestingRow = 2 };
+
     explicit ReleaseManager(QObject *parent = 0);
-    bool filterAcceptsRow(int source_row, const QModelIndex &source_parent) const override;
 
     Q_INVOKABLE Release *get(int index) const;
 
@@ -103,23 +94,12 @@ public:
     QString catalogError() const;
     Q_INVOKABLE void fetchTestImage();
 
-    bool frontPage() const;
-    void setFrontPage(bool o);
-
-    QString filterText() const;
-    void setFilterText(const QString &o);
+    Release *official() const;
+    Release *testing() const;
+    bool teamTesting() const;
 
     Q_INVOKABLE void selectLocalFile(const QString &path = QString());
     ReleaseVariant *localFile() const;
-
-    QStringList architectures() const;
-    int filterArchitecture() const;
-    void setFilterArchitecture(int o);
-
-    int filterSource() const;
-    void setFilterSource(int source);
-
-    int firstSource() const;
 
     Release *selected() const;
     int selectedIndex() const;
@@ -134,21 +114,12 @@ public Q_SLOTS:
 Q_SIGNALS:
     void beingUpdatedChanged();
     void catalogErrorChanged();
-    void frontPageChanged();
-    void filterTextChanged();
-    void filterArchitectureChanged();
-    void filterSourceChanged();
     void selectedChanged();
-    void firstSourceChanged();
     void variantChanged();
     void localFileChanged();
 
 private:
     ReleaseListModel *m_sourceModel{nullptr};
-    bool m_frontPage{true};
-    QString m_filterText{};
-    int m_filterArchitecture{0};
-    int m_filterSource{0};
     int m_selectedIndex{0};
     bool m_beingUpdated{false};
     QString m_catalogError;
@@ -184,20 +155,17 @@ private:
 /**
  * @brief The Release class
  *
- * The class representing a fedora flavor, like for example Workstation or KDE Plasma Desktop spin.
+ * A group of images: the Ro-ASD releases, the team test image or a local file.
  *
  * It can have multiple versions.
  *
  * @property index the index in the list
- * @property name the name of the release, like "Fedora Workstation"
+ * @property name the name of the group, like "Ro-ASD"
  * @property summary the summary describing the release - displayed on the main screen
  * @property description the extensive description of the release - displayed on the detail screen
  * @property source one of the sources listed in the @ref Source enum
  * @property isLocal true if @ref source is @ref Source::LOCAL
- * @property category a string representation of @ref source
  * @property icon path of the icon of this release
- * @property screenshots a list of paths to screenshots (typically HTTP URLs)
- * @property prerelease true if the release contains a prerelease version of a future version
  * @property versions a list of available versions of the @ref ReleaseVersion class
  * @property versionNames a list of the names of the available versions
  * @property version the currently selected @ref ReleaseVersion
@@ -213,23 +181,18 @@ class Release : public QObject
 
     Q_PROPERTY(Source source READ source CONSTANT)
     Q_PROPERTY(bool isLocal READ isLocal CONSTANT)
-    Q_PROPERTY(QString category READ sourceString CONSTANT)
 
     Q_PROPERTY(QString icon READ icon CONSTANT)
-    Q_PROPERTY(QStringList screenshots READ screenshots CONSTANT)
-
-    Q_PROPERTY(QString prerelease READ prerelease NOTIFY prereleaseChanged)
 
     Q_PROPERTY(QQmlListProperty<ReleaseVersion> versions READ versions NOTIFY versionsChanged)
     Q_PROPERTY(QStringList versionNames READ versionNames NOTIFY versionsChanged)
     Q_PROPERTY(ReleaseVersion *version READ selectedVersion NOTIFY selectedVersionChanged)
     Q_PROPERTY(int versionIndex READ selectedVersionIndex WRITE setSelectedVersionIndex NOTIFY selectedVersionChanged)
 public:
-    enum Source { PRODUCT, LOCAL, SPINS, LABS, EMERGING, OTHER };
+    enum Source { PRODUCT, LOCAL, OTHER };
     Q_ENUMS(Source)
-    Q_INVOKABLE QString sourceString();
 
-    Release(ReleaseManager *parent, int index, const QString &name, const QString &summary, const QStringList &description, const QString &subvariant, Release::Source source, const QString &icon, const QStringList &screenshots);
+    Release(ReleaseManager *parent, int index, const QString &name, const QString &summary, const QStringList &description, const QString &subvariant, Release::Source source, const QString &icon);
     void setLocalFile(const QString &path);
     ReleaseManager *manager();
 
@@ -241,8 +204,6 @@ public:
     Release::Source source() const;
     bool isLocal() const;
     QString icon() const;
-    QStringList screenshots() const;
-    QString prerelease() const;
 
     void addVersion(ReleaseVersion *version);
     void removeVersion(ReleaseVersion *version);
@@ -256,7 +217,6 @@ public:
 Q_SIGNALS:
     void versionsChanged();
     void selectedVersionChanged();
-    void prereleaseChanged();
 
 private:
     int m_index{0};
@@ -266,7 +226,6 @@ private:
     QString m_subvariant{};
     Release::Source m_source{LOCAL};
     QString m_icon{};
-    QStringList m_screenshots{};
     QList<ReleaseVersion *> m_versions{};
     int m_selectedVersion{0};
 };
@@ -280,6 +239,10 @@ private:
  * @property name the name of the release (version + alpha/beta/etc)
  * @property status the release status of the version (alpha - beta - release candidate - final)
  * @property releaseDate the release date
+ * @property title the name shown in the release list ("Ro-ASD 1.0 Beta")
+ * @property channel stable, beta or testing (empty for a local file)
+ * @property channelName the translated name of @ref channel
+ * @property dateText the release date as the user's locale writes it
  * @property variants list of the version's variants, like architectures
  * @property variant the currently selected variant
  * @property variantIndex the index of the currently selected variant
@@ -292,6 +255,10 @@ class ReleaseVersion : public QObject
 
     Q_PROPERTY(ReleaseVersion::Status status READ status NOTIFY statusChanged)
     Q_PROPERTY(QDateTime releaseDate READ releaseDate NOTIFY releaseDateChanged)
+    Q_PROPERTY(QString title READ title CONSTANT)
+    Q_PROPERTY(QString channel READ channel CONSTANT)
+    Q_PROPERTY(QString channelName READ channelName CONSTANT)
+    Q_PROPERTY(QString dateText READ dateText CONSTANT)
 
     Q_PROPERTY(QQmlListProperty<ReleaseVariant> variants READ variants NOTIFY variantsChanged)
     Q_PROPERTY(ReleaseVariant *variant READ selectedVariant NOTIFY selectedVariantChanged)
@@ -312,6 +279,10 @@ public:
     QString name() const;
     ReleaseVersion::Status status() const;
     QDateTime releaseDate() const;
+    QString title() const;
+    QString channel() const;
+    QString channelName() const;
+    QString dateText() const;
 
     void addVariant(ReleaseVariant *v);
     QQmlListProperty<ReleaseVariant> variants();
@@ -329,6 +300,8 @@ Q_SIGNALS:
 private:
     int m_number{0};
     QString m_displayName;
+    QString m_title;
+    QString m_channel;
     ReleaseVersion::Status m_status{FINAL};
     QDateTime m_releaseDate{};
     QList<ReleaseVariant *> m_variants{};

@@ -112,6 +112,8 @@ int Options::parse(QStringList argv)
     if (argv.contains("--no-user-agent")) {
         noUserAgent = true;
     }
+    if (argv.contains("--team-test"))
+        teamTesting = true;
     if (argv.contains("--help")) {
         printHelp();
         return 0;
@@ -134,7 +136,7 @@ int Options::parse(QStringList argv)
 void Options::printHelp()
 {
     QTextStream out(stdout);
-    out << "ro-mediawriter [--no-user-agent] [--logging|-l] [--verbose|-v]\n";
+    out << "ro-mediawriter [--no-user-agent] [--team-test] [--logging|-l] [--verbose|-v]\n";
 }
 
 static void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QString &msg)

@@ -31,41 +31,19 @@ Page {
     text: qsTr("Write Options")
         
     ColumnLayout {
-        id: versionCol
+        id: releaseCol
         visible: selectedOption != Units.MainSelect.Write
 
         Heading {
-            text: qsTr("Version")
+            text: qsTr("Release")
         }
 
-        QQC2.ComboBox {
-            id: versionCombo
+        QQC2.Label {
             Layout.fillWidth: true
-            model: releases.selected.versions
-            textRole: "name"
-            onCurrentIndexChanged: releases.selected.versionIndex = currentIndex
-            Component.onCompleted: {
-                if (releases.selected.version.status != Units.Status.FINAL && releases.selected.versions.length > 1) {
-                    currentIndex++
-                }
-            }
-        }
-    }
-
-    ColumnLayout {
-        id: architectureCol
-        visible: selectedOption != Units.MainSelect.Write
-
-        Heading {
-            text: qsTr("Hardware Architecture")
-        }
-
-        QQC2.ComboBox {
-            id: hwArchCombo
-            Layout.fillWidth: true
-            model: releases.selected.version.variants
-            textRole: "name"
-            onCurrentIndexChanged: releases.selected.version.variantIndex = currentIndex
+            elide: Text.ElideRight
+            text: releases.selected && releases.selected.version
+                ? [releases.selected.version.title, releases.selected.version.channelName, releases.selected.version.dateText].filter(Boolean).join(" · ")
+                : ""
         }
     }
 
@@ -165,12 +143,7 @@ Page {
     }
 
     onPreviousButtonClicked: {
-        if (selectedOption == Units.MainSelect.Write)
-            selectedPage = Units.Page.MainPage
-        else {
-            selectedPage = Units.Page.VersionPage
-            stackView.pop()
-        }
+        selectedPage = Units.Page.MainPage
     }
 
     onNextButtonClicked: {

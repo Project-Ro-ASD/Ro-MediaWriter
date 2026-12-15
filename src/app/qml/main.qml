@@ -34,7 +34,6 @@ ApplicationWindow {
     maximumHeight: Math.max(480, units.gridUnit * 25)
 
     property int selectedPage: Units.Page.MainPage
-    property int selectedVersion: Units.Source.Product
     property int selectedOption: Units.MainSelect.Download
     property bool eraseVariant: false
     
@@ -87,26 +86,12 @@ ApplicationWindow {
 
                 StateChangeScript {
                     script: {
-                        //reset of source on versionPage
                         selectedOption = Units.MainSelect.Download
-                        releases.filterSource = 0
                         if (stackView.depth > 1)  {
                             while (stackView.depth != 1) {
                                 stackView.pop()
                             }
                         }
-                    }
-                }
-            },
-            State {
-                name: "versionPage"
-                when: selectedPage == Units.Page.VersionPage
-                PropertyChanges { target: mainWindow; title: qsTr("Ro-ASD releases") }
-                StateChangeScript {
-                    script: {
-                        //state was pushing same page when returing from drivePage
-                        if (stackView.depth <= 1)  
-                            stackView.push("VersionPage.qml")
                     }
                 }
             },
