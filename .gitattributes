@@ -1,0 +1,2 @@
+# Signed test data must stay byte for byte as signed (no CRLF conversion on Windows)
+tests/fixtures/** -text
