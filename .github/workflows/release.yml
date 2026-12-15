@@ -9,6 +9,10 @@ name: Release
   push:
     tags:
       - "v*"
+    # Work branches get a dry run: the RPM is built and tested, nothing is published.
+    branches:
+      - "feat/**"
+      - "fix/**"
   # Dry run: builds and tests the RPMs without creating a release.
   workflow_dispatch:
 
@@ -44,7 +48,7 @@ jobs:
           set -euo pipefail
           COMPONENT_VERSION="$(tr -d '[:space:]' < VERSION)"
           [[ "${COMPONENT_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF_TYPE}" == "tag" ]]; then
             TAG="${GITHUB_REF_NAME}"
             [[ "${TAG}" == "v${COMPONENT_VERSION}" ]]
           else

@@ -1,8 +1,13 @@
 name: windows
 
-# Windows installer and portable build for pilot testers. Manual only: Ro-ASD
-# Linux packages are published by release.yml; nothing here is sent to WinGet.
+# Windows installer and portable build for pilot testers, kept as a run artifact.
+# Nothing is published here (no release upload, no WinGet); Ro-ASD Linux packages
+# are published by release.yml.
 on:
+  push:
+    branches:
+      - "feat/**"
+      - "fix/**"
   workflow_dispatch:
 
 env:
