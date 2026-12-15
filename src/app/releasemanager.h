@@ -345,7 +345,7 @@ class ReleaseVariant : public QObject, public DownloadReceiver
 public:
     enum Type { LIVE = 0, NETINSTALL, FULL, ATOMIC };
     Q_ENUMS(Type)
-    enum Status { PREPARING = 0, DOWNLOADING, DOWNLOAD_VERIFYING, READY, WRITING_NOT_POSSIBLE, WRITING, WRITE_VERIFYING, FINISHED, FAILED_VERIFICATION, FAILED_DOWNLOAD, FAILED };
+    enum Status { PREPARING = 0, DOWNLOADING, DOWNLOAD_VERIFYING, READY, WRITING_NOT_POSSIBLE, WRITING, WRITE_VERIFYING, FINISHED, FAILED_VERIFICATION, FAILED_DOWNLOAD, FAILED, PAUSED };
     Q_ENUMS(Status)
     const QStringList m_statusStrings{tr("Preparing"),
                                       tr("Downloading"),
@@ -357,7 +357,8 @@ public:
                                       tr("Finished!"),
                                       tr("The written data is corrupted"),
                                       tr("Download failed"),
-                                      tr("Error")};
+                                      tr("Error"),
+                                      tr("Download paused")};
 
     ReleaseVariant(ReleaseVersion *parent, QString url, QString shaHash, int64_t size, ReleaseArchitecture *arch, Type type = LIVE);
     ReleaseVariant(ReleaseVersion *parent, const QString &file, int64_t size);
@@ -389,6 +390,18 @@ public:
     Status status() const;
     QString statusString() const;
     void setStatus(Status s);
+
+    // Stops a running download and keeps what has arrived; resume() continues from there
+    // (the partial file is hashed again, then the rest is requested with a Range header).
+    Q_INVOKABLE void pause();
+    Q_INVOKABLE void resume();
+
+private:
+    // download() without resetting the status first: resuming must not look like a new
+    // start to a drive that waits for this image (a reset ends that wait).
+    void beginDownload();
+
+public:
     QString errorString() const;
     void setErrorString(const QString &o);
 

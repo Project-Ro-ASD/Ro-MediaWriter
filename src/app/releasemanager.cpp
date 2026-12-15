@@ -793,6 +793,11 @@ void ReleaseVariant::download()
         return;
     }
     resetStatus();
+    beginDownload();
+}
+
+void ReleaseVariant::beginDownload()
+{
     setStatus(DOWNLOADING);
     if (!m_roImage) {
         startIsoDownload();
@@ -823,6 +828,25 @@ void ReleaseVariant::download()
             startIsoDownload();
         });
     });
+}
+
+void ReleaseVariant::pause()
+{
+    if (status() != DOWNLOADING)
+        return;
+    // invalidates pending metadata callbacks of this attempt
+    ++m_downloadAttempt;
+    DownloadManager::instance()->cancel();
+    setStatus(PAUSED);
+}
+
+void ReleaseVariant::resume()
+{
+    if (status() != PAUSED)
+        return;
+    ++m_downloadAttempt;
+    setErrorString(QString());
+    beginDownload();
 }
 
 void ReleaseVariant::startIsoDownload()

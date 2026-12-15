@@ -60,7 +60,8 @@ QtObject {
         Finished,
         Failed_Verification,
         Failed_Download,
-        Failed
+        Failed,
+        Paused
     }
     
     enum RestoreStatus {

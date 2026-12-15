@@ -55,38 +55,83 @@ Page {
             text: qsTr("Selected file")
         }
 
-        RowLayout {
-            id: fileCol
+        // An image file can also be dropped here from the file manager (local files only,
+        // the same types as the file dialog).
+        DropArea {
+            id: fileDrop
+            Layout.fillWidth: true
+            Layout.preferredHeight: fileCol.implicitHeight + units.gridUnit
 
-            QQC2.Label {
-                text: releases.localFile.iso ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : ("<font color=\"" + palette.placeholderText + "\">" + qsTr("None") + "</font>")
-                Layout.fillWidth: true
-                elide: QQC2.Label.ElideRight
+            function imageUrl(drop) {
+                if (!drop.hasUrls || drop.urls.length !== 1)
+                    return ""
+                const url = drop.urls[0].toString()
+                return /^file:\/\/.+\.(iso|raw|xz)$/i.test(url) ? url : ""
             }
 
-            QQC2.Button {
-                id: selectFileButton
-                Layout.alignment: Qt.AlignRight
-                text: qsTr("Select...")
-                onClicked: {
-                    if (portalFileDialog.isAvailable)
-                        portalFileDialog.open()
-                    else
-                        fileDialog.open()
+            onEntered: function(drag) {
+                drag.accepted = imageUrl(drag) !== ""
+            }
+            onDropped: function(drop) {
+                const url = imageUrl(drop)
+                if (url !== "") {
+                    releases.selectLocalFile(url)
+                    drop.acceptProposedAction()
                 }
+            }
 
-                Connections {
-                    target: portalFileDialog
-                    function onFileSelected(fileName) {
-                        releases.selectLocalFile(fileName)
+            Rectangle {
+                anchors.fill: parent
+                radius: units.gridUnit / 3
+                color: "transparent"
+                border.width: fileDrop.containsDrag ? 2 : 0
+                border.color: palette.highlight
+            }
+
+            RowLayout {
+                id: fileCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: units.gridUnit / 2
+                anchors.rightMargin: units.gridUnit / 2
+                anchors.verticalCenter: parent.verticalCenter
+
+                QQC2.Label {
+                    text: {
+                        if (fileDrop.containsDrag)
+                            return qsTr("Drop to select this file")
+                        if (releases.localFile.iso)
+                            return (String)(releases.localFile.iso).split("/").slice(-1)[0]
+                        return "<font color=\"" + palette.placeholderText + "\">" + qsTr("None – select a file or drop it here") + "</font>"
                     }
+                    Layout.fillWidth: true
+                    elide: QQC2.Label.ElideRight
                 }
 
-                FileDialog {
-                    id: fileDialog
-                    nameFilters: [ qsTr("Image files") + " (*.iso *.raw *.xz)", qsTr("All files (*)")]
-                    onAccepted: {
-                        releases.selectLocalFile(currentFile)
+                QQC2.Button {
+                    id: selectFileButton
+                    Layout.alignment: Qt.AlignRight
+                    text: qsTr("Select...")
+                    onClicked: {
+                        if (portalFileDialog.isAvailable)
+                            portalFileDialog.open()
+                        else
+                            fileDialog.open()
+                    }
+
+                    Connections {
+                        target: portalFileDialog
+                        function onFileSelected(fileName) {
+                            releases.selectLocalFile(fileName)
+                        }
+                    }
+
+                    FileDialog {
+                        id: fileDialog
+                        nameFilters: [ qsTr("Image files") + " (*.iso *.raw *.xz)", qsTr("All files (*)")]
+                        onAccepted: {
+                            releases.selectLocalFile(currentFile)
+                        }
                     }
                 }
             }

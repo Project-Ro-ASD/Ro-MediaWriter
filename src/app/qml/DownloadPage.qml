@@ -39,6 +39,8 @@ Page {
             qsTr("Writing %1").arg(file)
         else if (currentStatus === Units.DownloadStatus.Downloading)
             qsTr("Downloading %1").arg(file)
+        else if (currentStatus === Units.DownloadStatus.Paused)
+            qsTr("Download of %1 paused").arg(file)
         else if (currentStatus === Units.DownloadStatus.Preparing)
             qsTr("Preparing %1").arg(file)
         else if (currentStatus === Units.DownloadStatus.Ready)
@@ -79,12 +81,12 @@ Page {
         }
 
         QQC2.Label {
-            visible: currentStatus == Units.DownloadStatus.Downloading
+            visible: currentStatus == Units.DownloadStatus.Downloading || currentStatus == Units.DownloadStatus.Paused
             text: downloadPage.leftStr
         }
 
         QQC2.Label {
-            visible: currentStatus == Units.DownloadStatus.Downloading
+            visible: currentStatus == Units.DownloadStatus.Downloading || currentStatus == Units.DownloadStatus.Paused
             text: downloadPage.rightStr
         }
     }
@@ -103,8 +105,11 @@ Page {
         QQC2.Label {
             id: messageDownload
             visible: currentStatus === Units.DownloadStatus.Downloading ||
-                     currentStatus === Units.DownloadStatus.Download_Verifying
-            text: qsTr("Downloads are saved to the downloads folder.")
+                     currentStatus === Units.DownloadStatus.Download_Verifying ||
+                     currentStatus === Units.DownloadStatus.Paused
+            text: currentStatus === Units.DownloadStatus.Paused
+                  ? qsTr("The downloaded part is kept. Resume continues where it stopped.")
+                  : qsTr("Downloads are saved to the downloads folder.")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -114,7 +119,7 @@ Page {
             visible: availableDrives && (currentStatus === Units.DownloadStatus.Failed ||
                                          currentStatus === Units.DownloadStatus.Failed_Verification ||
                                          currentStatus === Units.DownloadStatus.Ready)
-            text: qsTr("By writing, you will lose all of the data on %1.").arg(drives.selected.name)
+            text: qsTr("By writing, you will lose all of the data on %1.").arg(drives.selected ? drives.selected.name : "")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -189,6 +194,14 @@ Page {
             }
         },
         State {
+            name: "paused"
+            when: currentStatus === Units.DownloadStatus.Paused
+            PropertyChanges {
+                target: progressBar;
+                value: releases.variant.progress.ratio
+            }
+        },
+        State {
             name: "download_verifying"
             when: currentStatus === Units.DownloadStatus.Download_Verifying
             PropertyChanges {
@@ -248,7 +261,11 @@ Page {
     }
 
     nextButtonVisible: {
-        if (currentStatus == Units.DownloadStatus.Finished)
+        // [Pause] / [Resume] while downloading, [Retry] after a failed download
+        if (currentStatus == Units.DownloadStatus.Finished ||
+            currentStatus == Units.DownloadStatus.Downloading ||
+            currentStatus == Units.DownloadStatus.Paused ||
+            currentStatus == Units.DownloadStatus.Failed_Download)
             return true
         // This will be [Retry] button to start the process again if there is a drive plugged in
         else if (currentStatus == Units.DownloadStatus.Ready ||
@@ -263,11 +280,19 @@ Page {
             return qsTr("Write")
         else if (currentStatus === Units.DownloadStatus.Finished)
             return qsTr("Finish")
+        else if (currentStatus === Units.DownloadStatus.Downloading)
+            return qsTr("Pause")
+        else if (currentStatus === Units.DownloadStatus.Paused)
+            return qsTr("Resume")
         else
             return qsTr("Retry")
     }
     onNextButtonClicked: {
-        if (currentStatus === Units.DownloadStatus.Finished) {
+        if (currentStatus === Units.DownloadStatus.Downloading) {
+            releases.variant.pause()
+        } else if (currentStatus === Units.DownloadStatus.Paused) {
+            releases.variant.resume()
+        } else if (currentStatus === Units.DownloadStatus.Finished) {
             if (drives.selected) {
                 drives.selected.setRestoreStatus(Units.RestoreStatus.Contains_Live)
             }

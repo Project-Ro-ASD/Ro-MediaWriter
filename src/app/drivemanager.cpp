@@ -379,7 +379,9 @@ bool Drive::write(ReleaseVariant *data)
     if (data->isRoAsdImage() && (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING)) {
         disconnect(m_waitForImage);
         m_waitForImage = connect(data, &ReleaseVariant::statusChanged, this, [this, data] {
-            if (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING)
+            // a paused download still ends in a write once it is resumed and verified
+            if (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING
+                || data->status() == ReleaseVariant::PAUSED)
                 return;
             disconnect(m_waitForImage);
             if (data->status() == ReleaseVariant::READY)

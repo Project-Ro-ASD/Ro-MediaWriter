@@ -39,27 +39,50 @@ ApplicationWindow {
 
     // The window palette comes from roTheme: the Ro palette outside Ro-ASD (Qt Quick's Fusion
     // style does not take the application palette), the system palette as is on Ro-ASD.
-    palette.window: roTheme.colors.window
-    palette.windowText: roTheme.colors.windowText
-    palette.base: roTheme.colors.base
-    palette.alternateBase: roTheme.colors.alternateBase
-    palette.text: roTheme.colors.text
-    palette.button: roTheme.colors.button
-    palette.buttonText: roTheme.colors.buttonText
-    palette.brightText: roTheme.colors.brightText
-    palette.placeholderText: roTheme.colors.placeholderText
-    palette.toolTipBase: roTheme.colors.toolTipBase
-    palette.toolTipText: roTheme.colors.toolTipText
-    palette.highlight: roTheme.colors.highlight
-    palette.highlightedText: roTheme.colors.highlightedText
-    palette.accent: roTheme.colors.accent
-    palette.link: roTheme.colors.link
-    palette.linkVisited: roTheme.colors.linkVisited
-    palette.light: roTheme.colors.light
-    palette.midlight: roTheme.colors.midlight
-    palette.mid: roTheme.colors.mid
-    palette.dark: roTheme.colors.dark
-    palette.shadow: roTheme.colors.shadow
+    // Only the active and inactive groups: a plain `palette.role` binding sets all three
+    // groups and, evaluated after `palette.disabled.*`, would erase the disabled colours.
+    palette.active.window: roTheme.colors.window
+    palette.inactive.window: roTheme.colors.window
+    palette.active.windowText: roTheme.colors.windowText
+    palette.inactive.windowText: roTheme.colors.windowText
+    palette.active.base: roTheme.colors.base
+    palette.inactive.base: roTheme.colors.base
+    palette.active.alternateBase: roTheme.colors.alternateBase
+    palette.inactive.alternateBase: roTheme.colors.alternateBase
+    palette.active.text: roTheme.colors.text
+    palette.inactive.text: roTheme.colors.text
+    palette.active.button: roTheme.colors.button
+    palette.inactive.button: roTheme.colors.button
+    palette.active.buttonText: roTheme.colors.buttonText
+    palette.inactive.buttonText: roTheme.colors.buttonText
+    palette.active.brightText: roTheme.colors.brightText
+    palette.inactive.brightText: roTheme.colors.brightText
+    palette.active.placeholderText: roTheme.colors.placeholderText
+    palette.inactive.placeholderText: roTheme.colors.placeholderText
+    palette.active.toolTipBase: roTheme.colors.toolTipBase
+    palette.inactive.toolTipBase: roTheme.colors.toolTipBase
+    palette.active.toolTipText: roTheme.colors.toolTipText
+    palette.inactive.toolTipText: roTheme.colors.toolTipText
+    palette.active.highlight: roTheme.colors.highlight
+    palette.inactive.highlight: roTheme.colors.highlight
+    palette.active.highlightedText: roTheme.colors.highlightedText
+    palette.inactive.highlightedText: roTheme.colors.highlightedText
+    palette.active.accent: roTheme.colors.accent
+    palette.inactive.accent: roTheme.colors.accent
+    palette.active.link: roTheme.colors.link
+    palette.inactive.link: roTheme.colors.link
+    palette.active.linkVisited: roTheme.colors.linkVisited
+    palette.inactive.linkVisited: roTheme.colors.linkVisited
+    palette.active.light: roTheme.colors.light
+    palette.inactive.light: roTheme.colors.light
+    palette.active.midlight: roTheme.colors.midlight
+    palette.inactive.midlight: roTheme.colors.midlight
+    palette.active.mid: roTheme.colors.mid
+    palette.inactive.mid: roTheme.colors.mid
+    palette.active.dark: roTheme.colors.dark
+    palette.inactive.dark: roTheme.colors.dark
+    palette.active.shadow: roTheme.colors.shadow
+    palette.inactive.shadow: roTheme.colors.shadow
     palette.disabled.windowText: roTheme.disabledColors.windowText
     palette.disabled.text: roTheme.disabledColors.text
     palette.disabled.buttonText: roTheme.disabledColors.buttonText
