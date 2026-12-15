@@ -88,6 +88,27 @@ jobs:
           "/c/Program Files/CMake/bin/cmake.exe" --build . --config Release
           "/c/Program Files/CMake/bin/cmake.exe" --install . --config Release
 
+      # Ro-ASD downloads are verified with gpgv: ship it next to the app so Windows users
+      # need no separate GnuPG install. It must verify the archived Ro-ASD signature with
+      # GnuPG off the PATH (only the copied DLLs).
+      - name: Bundle gpgv
+        shell: bash
+        run: |
+          set -euo pipefail
+          choco install gnupg -y --no-progress > /dev/null
+          GNUPG_BIN=""
+          for d in "/c/Program Files (x86)/GnuPG/bin" "/c/Program Files/GnuPG/bin"; do
+            if [[ -x "$d/gpgv.exe" ]]; then GNUPG_BIN="$d"; break; fi
+          done
+          test -n "$GNUPG_BIN"
+          mkdir -p build/app/release
+          cp "$GNUPG_BIN/gpgv.exe" "$GNUPG_BIN"/*.dll build/app/release/
+          ls -l build/app/release
+          ( cd build/app/release && env PATH="/usr/bin:/c/Windows/system32:/c/Windows" ./gpgv.exe \
+              --keyring "$GITHUB_WORKSPACE/src/app/data/keys/ro-asd-metadata.gpg" --status-fd 1 \
+              "$GITHUB_WORKSPACE/tests/fixtures/SHA256SUMS.asc" "$GITHUB_WORKSPACE/tests/fixtures/SHA256SUMS" ) \
+            | grep "VALIDSIG 1715DDA529B9ADB46D47CB389A62B8F9026E75E5"
+
       - name: Windeployqt
         shell: bash
         run: |

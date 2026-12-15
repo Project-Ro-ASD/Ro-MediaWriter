@@ -150,14 +150,6 @@ Page {
         }
 
         QQC2.Label {
-            id: messageArmBoard
-            visible: false //boardCombo.otherSelected
-            text: qsTr("This image may be incompatible with your hardware.")
-            width: infoColumn.width
-            wrapMode: QQC2.Label.Wrap
-        }
-
-        QQC2.Label {
             id: messageDriveSize
             enabled: currentStatus != Units.DownloadStatus.Writing &&
                      currentStatus != Units.DownloadStatus.Write_Verifying &&

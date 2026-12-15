@@ -55,22 +55,13 @@ class DownloadManager;
  *  or you can get a path to a file where all the data from the link will be stored.
  * Getting strings is pretty straightforward while downloading files is not easy at all.
  *
- * When downloading a file, the Manager asks the Fedora mirror service for a list of mirrors first.
- * At the same time, it creates a Download object (there can be only one at a time) and waits.
- * After getting the mirrosr, it inserts a new QNetworkReply inside the Download which starts
- *  crunching the incoming data. That means it stores it to a .part file while also computing a SHA256 hash.
- * If the mirror stops supplying data or the network breaks, it tries accessing another repo from the list.
- * If there is no list provided by the server, it tries to just download from the metadata URL directly.
+ * When downloading a file, the Manager creates a Download object (there can be only one at a time)
+ *  that stores the incoming data in a .part file while also computing its SHA256 hash.
+ * Ro-ASD images come from a single host; if the connection breaks or times out, the download fails
+ *  and can be retried or resumed.
  *
- * This all would work well if we didn't have to support download resuming.
- * If you have to resume a download, the newly-created Download object starts to compute the SHA256 hash
- *  while the Manager waits for the mirror list.
- * When the mirror list is delivered, a new QNetworkReply is created and inserted into the Download if
- *  (and only if) it's done computing the hash of the part already on the drive (hasCatchedUp() method).
- * Otherwise, it lets the Download finish with its business of computing the hash. It will ask for a new mirror
- *  when it's done. From this point, everything continues exactly as if it wasn't continuing.
- * For this reason I think there's a slight (really very small) possibility of getting stuck, forcing the user
- *  to reset the process.
+ * When resuming, the newly created Download first hashes the part already on the drive
+ *  (hasCatchedUp()) and only then requests the rest with a Range header.
  *
  */
 
@@ -148,11 +139,9 @@ private:
  *
  * The class to use as an entry point to downloading some data
  *
- * You can either get a string of the data cointained at an URL or save the data as a file on your hard drive.
- *
- * For files hosted on Fedora servers, it also tries to get a list of mirrors to download the file from.
+ * It saves the data at a URL as a file in the download folder (see downloadFile()).
  */
-class DownloadManager : public QObject, public DownloadReceiver
+class DownloadManager : public QObject
 {
     Q_OBJECT
 public:
@@ -161,17 +150,11 @@ public:
     static QString userAgent();
 
     QString downloadFile(DownloadReceiver *receiver, const QUrl &url, const QString &folder = dir(), Progress *progress = nullptr);
-    void fetchPageAsync(DownloadReceiver *receiver, const QString &url);
-    QString fetchPage(const QString &url);
 
     QNetworkReply *tryAnotherMirror();
 
     Q_INVOKABLE void cancel();
     Q_INVOKABLE bool isDownloaded(const QUrl &url) const;
-
-    // DownloadReceiver interface
-    virtual void onStringDownloaded(const QString &text) override;
-    virtual void onDownloadError(const QString &message) override;
 
 private:
     DownloadManager();

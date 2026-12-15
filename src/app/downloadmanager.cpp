@@ -59,7 +59,9 @@ QString DownloadManager::userAgent()
 }
 
 /*
- * TODO explain how this works
+ * Downloads `url` into `folder` as <name>.part and returns that path; an existing <name> is
+ * returned as is. A .part left by an earlier attempt is hashed again and continued with a
+ * Range request. The receiver gets onFileDownloaded() with the SHA-256 or onDownloadError().
  */
 QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &url, const QString &folder, Progress *progress)
 {
@@ -90,27 +92,6 @@ QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &ur
     });
 
     return bareFileName + ".part";
-}
-
-void DownloadManager::fetchPageAsync(DownloadReceiver *receiver, const QString &url)
-{
-    QNetworkRequest request;
-    request.setUrl(QUrl(url));
-    // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-
-    if (!options.noUserAgent)
-        request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
-
-    auto reply = m_manager.get(request);
-    auto download = new Download(this, receiver, QString());
-    download->handleNewReply(reply);
-    Q_UNUSED(download)
-}
-
-QString DownloadManager::fetchPage(const QString &url)
-{
-    Q_UNUSED(url)
-    return QString();
 }
 
 QNetworkReply *DownloadManager::tryAnotherMirror()
@@ -148,59 +129,6 @@ bool DownloadManager::isDownloaded(const QUrl &url) const
     const QString filePath = QString("%1/%2").arg(DownloadManager::dir()).arg(url.fileName());
 
     return QFile::exists(filePath);
-}
-
-void DownloadManager::onStringDownloaded(const QString &text)
-{
-    if (!m_current)
-        return;
-
-    mDebug() << this->metaObject()->className() << "Received a list of mirrors";
-
-    QStringList mirrors;
-    for (const QString &i : text.split("\n")) {
-        if (!i.trimmed().startsWith("#") && !i.trimmed().isEmpty()) {
-            mirrors.append(i.trimmed());
-            if (mirrors.count() == 8)
-                break;
-        }
-    }
-    if (!mirrors.isEmpty())
-        m_mirrorCache = mirrors;
-
-    if (!m_current->hasCatchedUp())
-        return;
-
-    QNetworkRequest request;
-    // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-    request.setUrl(m_mirrorCache.first());
-
-    request.setRawHeader("Range", QString("bytes=%1-").arg(m_current->bytesDownloaded()).toLocal8Bit());
-    if (!options.noUserAgent)
-        request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
-
-    m_mirrorCache.removeFirst();
-    m_current->handleNewReply(m_manager.get(request));
-}
-
-void DownloadManager::onDownloadError(const QString &message)
-{
-    mWarning() << "Unable to get the mirror list:" << message;
-
-    if (m_mirrorCache.isEmpty()) {
-        m_current->handleNewReply(nullptr);
-        return;
-    }
-
-    QNetworkRequest request;
-    // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-    request.setUrl(m_mirrorCache.first());
-    request.setRawHeader("Range", QString("bytes=%1-").arg(m_current->bytesDownloaded()).toLocal8Bit());
-    if (!options.noUserAgent)
-        request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
-
-    m_mirrorCache.removeFirst();
-    m_current->handleNewReply(m_manager.get(request));
 }
 
 DownloadManager::DownloadManager()
