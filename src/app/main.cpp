@@ -28,6 +28,7 @@
 #include "drivemanager.h"
 #include "portalfiledialog.h"
 #include "releasemanager.h"
+#include "rotheme.h"
 
 int main(int argc, char **argv)
 {
@@ -42,8 +43,8 @@ int main(int argc, char **argv)
     }
 #endif
 
-    QApplication::setOrganizationDomain("fedoraproject.org");
-    QApplication::setOrganizationName("fedoraproject.org");
+    QApplication::setOrganizationDomain("ro-asd.org");
+    QApplication::setOrganizationName("Ro-ASD");
     QApplication::setApplicationName("MediaWriter");
 
     QApplication app(argc, argv);
@@ -55,6 +56,8 @@ int main(int argc, char **argv)
 
     mDebug() << "Application constructed";
 
+    auto *roTheme = new RoTheme(app);
+
     QTranslator translator;
     QLocale locale(QLocale::system().language(), QLocale::system().script(), QLocale::system().territory());
     if (translator.load(locale, QLatin1String(), QLatin1String(), ":/translations")) {
@@ -62,8 +65,8 @@ int main(int argc, char **argv)
         app.installTranslator(&translator);
     }
 
-    QGuiApplication::setDesktopFileName("org.fedoraproject.MediaWriter");
-    QGuiApplication::setWindowIcon(QIcon::fromTheme("org.fedoraproject.MediaWriter"));
+    QGuiApplication::setDesktopFileName("org.roasd.MediaWriter");
+    QGuiApplication::setWindowIcon(QIcon::fromTheme("org.roasd.MediaWriter", QIcon(":/appicon")));
 
     mDebug() << "Injecting QML context properties";
     QQmlApplicationEngine engine;
@@ -73,6 +76,7 @@ int main(int argc, char **argv)
     engine.rootContext()->setContextProperty("portalFileDialog", new PortalFileDialog(&app));
     engine.rootContext()->setContextProperty("mediawriterVersion", MEDIAWRITER_VERSION);
     engine.rootContext()->setContextProperty("releases", new ReleaseManager());
+    engine.rootContext()->setContextProperty("roTheme", roTheme);
 
     mDebug() << "Loading the QML source code";
 

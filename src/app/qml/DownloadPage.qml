@@ -27,9 +27,10 @@ Page {
 
     property int availableDrives: drives.length
     property int currentStatus: releases.variant.status
-    property string file: mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : releases.selected.name + " " + releases.selected.version.number
+    property string file: mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : (releases.selected && releases.selected.version ? releases.selected.version.title : "")
 
-    imageSource: "qrc:/downloadPageImage"
+    imageSource: "qrc:/brandLogo"
+    imageMaximumHeight: units.gridUnit * 7
     layoutSpacing: units.gridUnit
     text: {
         if (currentStatus === Units.DownloadStatus.Finished)
@@ -38,6 +39,8 @@ Page {
             qsTr("Writing %1").arg(file)
         else if (currentStatus === Units.DownloadStatus.Downloading)
             qsTr("Downloading %1").arg(file)
+        else if (currentStatus === Units.DownloadStatus.Paused)
+            qsTr("Download of %1 paused").arg(file)
         else if (currentStatus === Units.DownloadStatus.Preparing)
             qsTr("Preparing %1").arg(file)
         else if (currentStatus === Units.DownloadStatus.Ready)
@@ -58,9 +61,9 @@ Page {
 
     property string leftStr: leftSize <= 0 ? "" :
                                                 (leftSize < 1024) ? qsTr(" (%1").arg(leftSize) :
-                                                                    (leftSize < (1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024).toFixed(1)) :
-                                                                                                (leftSize < (1024 * 1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024 / 1024).toFixed(1)) :
-                                                                                                                                    qsTr(" (%1").arg((leftSize / 1024 / 1024 / 1024).toFixed(1))
+                                                                    (leftSize < (1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024).toLocaleString(Qt.locale(), "f", 1)) :
+                                                                                                (leftSize < (1024 * 1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024 / 1024).toLocaleString(Qt.locale(), "f", 1)) :
+                                                                                                                                    qsTr(" (%1").arg((leftSize / 1024 / 1024 / 1024).toLocaleString(Qt.locale(), "f", 1))
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
         spacing: 0
@@ -78,12 +81,12 @@ Page {
         }
 
         QQC2.Label {
-            visible: currentStatus == Units.DownloadStatus.Downloading
+            visible: currentStatus == Units.DownloadStatus.Downloading || currentStatus == Units.DownloadStatus.Paused
             text: downloadPage.leftStr
         }
 
         QQC2.Label {
-            visible: currentStatus == Units.DownloadStatus.Downloading
+            visible: currentStatus == Units.DownloadStatus.Downloading || currentStatus == Units.DownloadStatus.Paused
             text: downloadPage.rightStr
         }
     }
@@ -102,8 +105,11 @@ Page {
         QQC2.Label {
             id: messageDownload
             visible: currentStatus === Units.DownloadStatus.Downloading ||
-                     currentStatus === Units.DownloadStatus.Download_Verifying
-            text: qsTr("Downloads are saved to the downloads folder.")
+                     currentStatus === Units.DownloadStatus.Download_Verifying ||
+                     currentStatus === Units.DownloadStatus.Paused
+            text: currentStatus === Units.DownloadStatus.Paused
+                  ? qsTr("The downloaded part is kept. Resume continues where it stopped.")
+                  : qsTr("Downloads are saved to the downloads folder.")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -113,7 +119,7 @@ Page {
             visible: availableDrives && (currentStatus === Units.DownloadStatus.Failed ||
                                          currentStatus === Units.DownloadStatus.Failed_Verification ||
                                          currentStatus === Units.DownloadStatus.Ready)
-            text: qsTr("By writing, you will lose all of the data on %1.").arg(drives.selected.name)
+            text: qsTr("By writing, you will lose all of the data on %1.").arg(drives.selected ? drives.selected.name : "")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -121,7 +127,7 @@ Page {
         QQC2.Label {
             id: messageInsertDrive
             visible: currentStatus === Units.DownloadStatus.Ready && !availableDrives
-            text: qsTr("Please insert an USB drive.")
+            text: qsTr("Please insert a USB drive.")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -138,15 +144,7 @@ Page {
         QQC2.Label {
             id: messageSelectedImage
             visible: releases.selected && releases.selected.isLocal
-            text: "<font color=\"gray\">" + qsTr("Selected:") + "</font> " + (releases.variant.iso ? (((String)(releases.variant.iso)).split("/").slice(-1)[0]) : ("<font color=\"gray\">" + qsTr("None") + "</font>"))
-            width: infoColumn.width
-            wrapMode: QQC2.Label.Wrap
-        }
-
-        QQC2.Label {
-            id: messageArmBoard
-            visible: false //boardCombo.otherSelected
-            text: qsTr("This image may be incompatible with your hardware.")
+            text: "<font color=\"" + palette.placeholderText + "\">" + qsTr("Selected:") + "</font> " + (releases.variant.iso ? (((String)(releases.variant.iso)).split("/").slice(-1)[0]) : ("<font color=\"" + palette.placeholderText + "\">" + qsTr("None") + "</font>"))
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -165,7 +163,7 @@ Page {
         QQC2.Label {
             id: messageFinished
             visible: currentStatus === Units.DownloadStatus.Finished
-            text: qsTr("Restart and boot from %1 to start using %2.").arg(drives.selected ? drives.selected.name : "N/A").arg(mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : releases.selected.name)
+            text: qsTr("Restart and boot from %1 to start using %2.").arg(drives.selected ? drives.selected.name : "N/A").arg(downloadPage.file)
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }
@@ -182,6 +180,14 @@ Page {
         State {
             name: "downloading"
             when: currentStatus === Units.DownloadStatus.Downloading
+            PropertyChanges {
+                target: progressBar;
+                value: releases.variant.progress.ratio
+            }
+        },
+        State {
+            name: "paused"
+            when: currentStatus === Units.DownloadStatus.Paused
             PropertyChanges {
                 target: progressBar;
                 value: releases.variant.progress.ratio
@@ -247,7 +253,11 @@ Page {
     }
 
     nextButtonVisible: {
-        if (currentStatus == Units.DownloadStatus.Finished)
+        // [Pause] / [Resume] while downloading, [Retry] after a failed download
+        if (currentStatus == Units.DownloadStatus.Finished ||
+            currentStatus == Units.DownloadStatus.Downloading ||
+            currentStatus == Units.DownloadStatus.Paused ||
+            currentStatus == Units.DownloadStatus.Failed_Download)
             return true
         // This will be [Retry] button to start the process again if there is a drive plugged in
         else if (currentStatus == Units.DownloadStatus.Ready ||
@@ -262,11 +272,19 @@ Page {
             return qsTr("Write")
         else if (currentStatus === Units.DownloadStatus.Finished)
             return qsTr("Finish")
+        else if (currentStatus === Units.DownloadStatus.Downloading)
+            return qsTr("Pause")
+        else if (currentStatus === Units.DownloadStatus.Paused)
+            return qsTr("Resume")
         else
             return qsTr("Retry")
     }
     onNextButtonClicked: {
-        if (currentStatus === Units.DownloadStatus.Finished) {
+        if (currentStatus === Units.DownloadStatus.Downloading) {
+            releases.variant.pause()
+        } else if (currentStatus === Units.DownloadStatus.Paused) {
+            releases.variant.resume()
+        } else if (currentStatus === Units.DownloadStatus.Finished) {
             if (drives.selected) {
                 drives.selected.setRestoreStatus(Units.RestoreStatus.Contains_Live)
             }
@@ -279,6 +297,9 @@ Page {
                    currentStatus === Units.DownloadStatus.Ready) {
             if (drives.selected)
                 deviceWarningDialog.open()
+            else if (drives.length)
+                // the drive used before is gone: the user must pick the target again
+                selectedPage = Units.Page.DrivePage
             else if (selectedOption != Units.MainSelect.Write)
                 releases.variant.download()
         }

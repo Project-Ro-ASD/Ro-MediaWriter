@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-24 15:36+0100\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-03-25 15:58+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/"
@@ -25,50 +25,50 @@ msgstr ""
 "X-Generator: Weblate 5.16.2\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/app/qml/AboutDialog.qml:48
+#: ../src/app/qml/AboutDialog.qml:40
 msgctxt "AboutDialog|"
-msgid "About Fedora Media Writer"
-msgstr "Про Fedora Media Writer"
+msgid "About Ro-ASD MediaWriter"
+msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:57
+#: ../src/app/qml/AboutDialog.qml:49
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Version %1"
 msgstr "Версія %1"
 
-#: ../src/app/qml/AboutDialog.qml:64
+#: ../src/app/qml/AboutDialog.qml:56
 msgctxt "AboutDialog|"
-msgid "Fedora Media Writer is now checking for new releases"
-msgstr "Зараз Fedora Media Writer шукає нові випуски"
+msgid "Ro-ASD MediaWriter is checking for new releases"
+msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:70
+#: ../src/app/qml/AboutDialog.qml:62
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Please report bugs or your suggestions on %1"
 msgstr ""
 "Будь ласка, повідомляйте про вади та ваші пропозиції за цією адресою: %1"
 
-#: ../src/app/qml/AboutDialog.qml:93
+#: ../src/app/qml/AboutDialog.qml:84
 msgctxt "AboutDialog|"
 msgid "Close"
 msgstr "Закрити"
 
-#: ../src/app/qml/CancelDialog.qml:65
+#: ../src/app/qml/CancelDialog.qml:48
 msgctxt "CancelDialog|"
 msgid "Cancel Download?"
 msgstr "Скасувати отримання?"
 
-#: ../src/app/qml/CancelDialog.qml:67
+#: ../src/app/qml/CancelDialog.qml:50
 msgctxt "CancelDialog|"
 msgid "Cancel Writing?"
 msgstr "Скасувати записування?"
 
-#: ../src/app/qml/CancelDialog.qml:69
+#: ../src/app/qml/CancelDialog.qml:52
 msgctxt "CancelDialog|"
 msgid "Cancel Verification?"
 msgstr "Скасувати перевірку?"
 
-#: ../src/app/qml/CancelDialog.qml:76
+#: ../src/app/qml/CancelDialog.qml:59
 msgctxt "CancelDialog|"
 msgid ""
 "Download and media writing will be aborted. This process can be resumed any "
@@ -77,7 +77,7 @@ msgstr ""
 "Отримання даних та записування на носій буде перервано. Цю процедуру можна "
 "буде відновити, коли ви цього захочете."
 
-#: ../src/app/qml/CancelDialog.qml:78
+#: ../src/app/qml/CancelDialog.qml:61
 msgctxt "CancelDialog|"
 msgid ""
 "Writing process will be aborted and your drive will have to be restored "
@@ -86,235 +86,235 @@ msgstr ""
 "Процедуру запису буде перервано, після чого структуру вашого носія даних "
 "доведеться відновлювати."
 
-#: ../src/app/qml/CancelDialog.qml:80
+#: ../src/app/qml/CancelDialog.qml:63
 msgctxt "CancelDialog|"
 msgid "This operation is safe to be cancelled."
 msgstr "Цю дію можна безпечно скасувати."
 
-#: ../src/app/qml/CancelDialog.qml:97
+#: ../src/app/qml/CancelDialog.qml:80
 msgctxt "CancelDialog|"
 msgid "Continue"
 msgstr "Продовжити"
 
-#: ../src/app/qml/CancelDialog.qml:118
+#: ../src/app/qml/CancelDialog.qml:101
 msgctxt "CancelDialog|"
 msgid "Cancel Download"
 msgstr "Скасувати отримання"
 
-#: ../src/app/qml/CancelDialog.qml:120
+#: ../src/app/qml/CancelDialog.qml:103
 msgctxt "CancelDialog|"
 msgid "Cancel Writing"
 msgstr "Скасувати записування"
 
-#: ../src/app/qml/CancelDialog.qml:122
+#: ../src/app/qml/CancelDialog.qml:105
 msgctxt "CancelDialog|"
 msgid "Cancel Verification"
 msgstr "Скасувати перевірку"
 
-#: ../src/app/qml/CancelDialog.qml:124
+#: ../src/app/qml/CancelDialog.qml:107
 msgctxt "CancelDialog|"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:52
+#: ../src/app/qml/DeviceWarningDialog.qml:40
 msgctxt "DeviceWarningDialog|"
 msgid "Erase confirmation"
 msgstr "Підтвердження витирання"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:57
+#: ../src/app/qml/DeviceWarningDialog.qml:45
 #, qt-format
 msgctxt "DeviceWarningDialog|"
-msgid ""
-"The entire device (all of %1) will be erased and the selected image will be "
-"written to it. Do you want to continue?"
+msgid "%1 (%2) will be erased to write %3."
 msgstr ""
-"З пристрою буде витерто усі дані (усі %1), і на нього буде записано вибраний "
-"образ. Хочете продовжити виконання дії?"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:72
+#: ../src/app/qml/DeviceWarningDialog.qml:45
+msgctxt "DeviceWarningDialog|"
+msgid "The selected drive was disconnected."
+msgstr ""
+
+#: ../src/app/qml/DeviceWarningDialog.qml:60
 msgctxt "DeviceWarningDialog|"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:88
+#: ../src/app/qml/DeviceWarningDialog.qml:80
 msgctxt "DeviceWarningDialog|"
 msgid "Write"
 msgstr "Записати"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:90
+#: ../src/app/qml/DeviceWarningDialog.qml:82
+msgctxt "DeviceWarningDialog|"
+msgid "Download"
+msgstr ""
+
+#: ../src/app/qml/DeviceWarningDialog.qml:83
 msgctxt "DeviceWarningDialog|"
 msgid "Download && Write"
 msgstr "Отримати і записати"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:91
-msgctxt "DeviceWarningDialog|"
-msgid "Download & Write"
-msgstr "Отримати і записати"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:103
+#: ../src/app/qml/DeviceWarningDialog.qml:95
 msgctxt "DeviceWarningDialog|"
 msgid "GB"
 msgstr "ГБ"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:105
+#: ../src/app/qml/DeviceWarningDialog.qml:97
 msgctxt "DeviceWarningDialog|"
 msgid "MB"
 msgstr "МБ"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:107
+#: ../src/app/qml/DeviceWarningDialog.qml:99
 msgctxt "DeviceWarningDialog|"
 msgid "KB"
 msgstr "кБ"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:109
+#: ../src/app/qml/DeviceWarningDialog.qml:101
 msgctxt "DeviceWarningDialog|"
 msgid "Bytes"
 msgstr "байтів"
 
-#: ../src/app/downloadmanager.cpp:235
+#: ../src/app/downloadmanager.cpp:241
 msgctxt "Download|"
 msgid "Unable to fetch the requested image."
 msgstr "Не вдалося отримати потрібний образ."
 
 #: ../src/app/downloadmanager.cpp:335
 msgctxt "Download|"
+msgid "The server returned an invalid download range."
+msgstr ""
+
+#: ../src/app/downloadmanager.cpp:365
+msgctxt "Download|"
 msgid "You ran out of space in your Downloads folder."
 msgstr "У теці «Завантаження» не лишилося вільного місця."
 
-#: ../src/app/downloadmanager.cpp:337
+#: ../src/app/downloadmanager.cpp:367
 msgctxt "Download|"
 msgid "The download file is not writable."
 msgstr "Файл, до якого слід було отримати дані, непридатний до запису."
 
-#: ../src/app/downloadmanager.cpp:425
+#: ../src/app/downloadmanager.cpp:475
 msgctxt "Download|"
 msgid "Connection timed out"
 msgstr "Вичерпано час очікування на з’єднання"
 
-#: ../src/app/qml/DownloadPage.qml:36
+#: ../src/app/qml/DownloadPage.qml:37
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "%1 Successfully Written"
 msgstr "%1 успішно записано"
 
-#: ../src/app/qml/DownloadPage.qml:38
+#: ../src/app/qml/DownloadPage.qml:39
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Writing %1"
 msgstr "Записуємо %1"
 
-#: ../src/app/qml/DownloadPage.qml:40
+#: ../src/app/qml/DownloadPage.qml:41
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Downloading %1"
 msgstr "Отримуємо %1"
 
-#: ../src/app/qml/DownloadPage.qml:42
+#: ../src/app/qml/DownloadPage.qml:43
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Download of %1 paused"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:45
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Preparing %1"
 msgstr "Готуємо %1"
 
-#: ../src/app/qml/DownloadPage.qml:44
+#: ../src/app/qml/DownloadPage.qml:47
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Ready to write %1"
 msgstr "Готові до запису %1"
 
-#: ../src/app/qml/DownloadPage.qml:46
+#: ../src/app/qml/DownloadPage.qml:49
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Failed to download %1"
 msgstr "Не вдалося отримати %1"
 
-#: ../src/app/qml/DownloadPage.qml:54
+#: ../src/app/qml/DownloadPage.qml:57
 msgctxt "DownloadPage|"
 msgid " B left)"
 msgstr " Б лишилося)"
 
-#: ../src/app/qml/DownloadPage.qml:55
+#: ../src/app/qml/DownloadPage.qml:58
 msgctxt "DownloadPage|"
 msgid " KB left)"
 msgstr " кБ лишилося)"
 
-#: ../src/app/qml/DownloadPage.qml:56
+#: ../src/app/qml/DownloadPage.qml:59
 msgctxt "DownloadPage|"
 msgid " MB left)"
 msgstr " МБ лишилося)"
 
-#: ../src/app/qml/DownloadPage.qml:57
+#: ../src/app/qml/DownloadPage.qml:60
 msgctxt "DownloadPage|"
 msgid " GB left)"
 msgstr " ГБ лишилося)"
 
-#: ../src/app/qml/DownloadPage.qml:60 ../src/app/qml/DownloadPage.qml:61
-#: ../src/app/qml/DownloadPage.qml:62 ../src/app/qml/DownloadPage.qml:63
+#: ../src/app/qml/DownloadPage.qml:63 ../src/app/qml/DownloadPage.qml:64
+#: ../src/app/qml/DownloadPage.qml:65 ../src/app/qml/DownloadPage.qml:66
 #, qt-format
 msgctxt "DownloadPage|"
 msgid " (%1"
 msgstr " (%1"
 
-#: ../src/app/qml/DownloadPage.qml:73
+#: ../src/app/qml/DownloadPage.qml:76
 msgctxt "DownloadPage|"
 msgid "Your drive was unplugged during the process"
 msgstr "Ваш диск було від'єднано під час виконання процедури"
 
-#: ../src/app/qml/DownloadPage.qml:106
+#: ../src/app/qml/DownloadPage.qml:111
+msgctxt "DownloadPage|"
+msgid "The downloaded part is kept. Resume continues where it stopped."
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:112
 msgctxt "DownloadPage|"
 msgid "Downloads are saved to the downloads folder."
 msgstr "Отримані дані буде збережено до теки «Завантаження»."
 
-#: ../src/app/qml/DownloadPage.qml:116
+#: ../src/app/qml/DownloadPage.qml:122
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "By writing, you will lose all of the data on %1."
 msgstr "Запис образу призведе до втрати усіх поточних даних на %1."
 
-#: ../src/app/qml/DownloadPage.qml:124
+#: ../src/app/qml/DownloadPage.qml:130
 msgctxt "DownloadPage|"
-msgid "Please insert an USB drive."
-msgstr "Будь ласка, вставте USB-носій."
+msgid "Please insert a USB drive."
+msgstr ""
 
-#: ../src/app/qml/DownloadPage.qml:133
-#, fuzzy
-#| msgctxt "DownloadPage|"
-#| msgid ""
-#| "Your drive will be resized to a smaller capacity. You may resize it back "
-#| "to normal by using Fedora Media Writer. This will remove installation "
-#| "media from your drive."
+#: ../src/app/qml/DownloadPage.qml:139
 msgctxt "DownloadPage|"
 msgid ""
 "Your drive is being resized to a smaller capacity. You may resize it back to "
-"normal by running Fedora Media Writer again and selecting the Restore option."
+"normal by running Ro-ASD MediaWriter again and selecting the Restore option."
 msgstr ""
-"Місткість вашого диска буде зменшено. Ви можете відновити параметри "
-"місткості до нормальних за допомогою Fedora Media Writer. У результаті "
-"виконання цієї дії носій для встановлення буде вилучено з вашого диска."
 
-#: ../src/app/qml/DownloadPage.qml:141
+#: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
 msgid "Selected:"
 msgstr "Вибрано:"
 
-#: ../src/app/qml/DownloadPage.qml:141
+#: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
 msgid "None"
 msgstr "Немає"
 
-#: ../src/app/qml/DownloadPage.qml:149
-#, qt-format
+#: ../src/app/qml/DownloadPage.qml:155
 msgctxt "DownloadPage|"
-msgid ""
-"Your board or device is not supported by Fedora Media Writer yet. Please "
-"check <a href=%1>this page</a> for more information about its compatibility "
-"with Fedora and how to create bootable media for it."
+msgid "This image may be incompatible with your hardware."
 msgstr ""
-"Підтримки вашої плати або диска у Fedora Media Writer ще не передбачено. "
-"Будь ласка, ознайомтеся із <a href=%1>цією сторінкою</a>, щоб дізнатися "
-"більше про сумісність з Fedora та способи створення придатного до "
-"завантаження носія даних з цією операційною системою."
 
-#: ../src/app/qml/DownloadPage.qml:160
+#: ../src/app/qml/DownloadPage.qml:166
 #, qt-format
 msgctxt "DownloadPage|"
 msgid ""
@@ -324,7 +324,7 @@ msgstr ""
 "Об'єм вибраного диска дорівнює %1. Ймовірно, ви випадково вибрали зовнішній "
 "диск!"
 
-#: ../src/app/qml/DownloadPage.qml:168
+#: ../src/app/qml/DownloadPage.qml:174
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Restart and boot from %1 to start using %2."
@@ -332,188 +332,247 @@ msgstr ""
 "Перезапустіть комп'ютер і завантажте систему з %1, щоб почати користуватися "
 "%2."
 
-#: ../src/app/qml/DownloadPage.qml:235
+#: ../src/app/qml/DownloadPage.qml:249
 msgctxt "DownloadPage|"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: ../src/app/qml/DownloadPage.qml:262
+#: ../src/app/qml/DownloadPage.qml:280
 msgctxt "DownloadPage|"
 msgid "Write"
 msgstr "Записати"
 
-#: ../src/app/qml/DownloadPage.qml:264
+#: ../src/app/qml/DownloadPage.qml:282
 msgctxt "DownloadPage|"
 msgid "Finish"
 msgstr "Завершено"
 
-#: ../src/app/qml/DownloadPage.qml:266
+#: ../src/app/qml/DownloadPage.qml:284
+msgctxt "DownloadPage|"
+msgid "Pause"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:286
+msgctxt "DownloadPage|"
+msgid "Resume"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:288
 msgctxt "DownloadPage|"
 msgid "Retry"
 msgstr "Повторити"
 
-#: ../src/app/drivemanager.cpp:288
+#: ../src/app/drivemanager.cpp:272
 msgctxt "Drive|"
 msgid "The drive was removed while it was written to."
 msgstr "Диск було від’єднано до завершення запису."
 
-#: ../src/app/drivemanager.cpp:391
+#: ../src/app/drivemanager.cpp:398
 msgctxt "Drive|"
 msgid "This drive is not large enough."
 msgstr "На цьому диску недостатньо місця."
 
-#: ../src/app/drivemanager.cpp:397
+#: ../src/app/drivemanager.cpp:406
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
 msgstr ""
 "Не вдалося знайти допоміжного виконуваного файла. Перевірте, чи все "
 "встановлено належним чином."
 
-#: ../src/app/drivemanager.cpp:435
+#: ../src/app/drivemanager.cpp:447
+msgctxt "Drive|"
+msgid ""
+"The image was written, but the check was stopped. The drive may not work."
+msgstr ""
+
+#: ../src/app/drivemanager.cpp:449
 msgctxt "Drive|"
 msgid "Stopped before writing has finished."
 msgstr "Зупинено до завершення запису."
 
-#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#: ../src/app/drivemanager.cpp:521
 msgctxt "Drive|"
 msgid "Finished!"
 msgstr "Завершено!"
 
-#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#: ../src/app/drivemanager.cpp:521
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 was successful"
 msgstr "Успішно записано %1"
 
-#: ../src/app/drivemanager.cpp:536
+#: ../src/app/drivemanager.cpp:552
+msgctxt "Drive|"
+msgid "The written data could not be checked. The drive may not work."
+msgstr ""
+
+#: ../src/app/drivemanager.cpp:556
 msgctxt "Drive|"
 msgid "Error"
 msgstr "Помилка"
 
-#: ../src/app/drivemanager.cpp:536
+#: ../src/app/drivemanager.cpp:556
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 failed"
 msgstr "Не вдалося записати %1"
 
-#: ../src/app/qml/DrivePage.qml:30
+#: ../src/app/qml/DrivePage.qml:31
 msgctxt "DrivePage|"
 msgid "Write Options"
 msgstr "Параметри запису"
 
-#: ../src/app/qml/DrivePage.qml:37
+#: ../src/app/qml/DrivePage.qml:38
 msgctxt "DrivePage|"
-msgid "Version"
-msgstr "Версія"
+msgid "Release"
+msgstr ""
 
-#: ../src/app/qml/DrivePage.qml:59
-msgctxt "DrivePage|"
-msgid "Hardware Architecture"
-msgstr "Апаратна архітектура"
-
-#: ../src/app/qml/DrivePage.qml:76
+#: ../src/app/qml/DrivePage.qml:55
 msgctxt "DrivePage|"
 msgid "Selected file"
 msgstr "Вибраний файл"
 
-#: ../src/app/qml/DrivePage.qml:83
+#: ../src/app/qml/DrivePage.qml:102
 msgctxt "DrivePage|"
-msgid "None"
-msgstr "Немає"
+msgid "Drop to select this file"
+msgstr ""
 
-#: ../src/app/qml/DrivePage.qml:91
+#: ../src/app/qml/DrivePage.qml:105
+msgctxt "DrivePage|"
+msgid "None – select a file or drop it here"
+msgstr ""
+
+#: ../src/app/qml/DrivePage.qml:114
 msgctxt "DrivePage|"
 msgid "Select..."
 msgstr "Вибрати…"
 
-#: ../src/app/qml/DrivePage.qml:108
+#: ../src/app/qml/DrivePage.qml:131
 msgctxt "DrivePage|"
 msgid "Image files"
 msgstr "файли образів"
 
-#: ../src/app/qml/DrivePage.qml:108
+#: ../src/app/qml/DrivePage.qml:131
 msgctxt "DrivePage|"
 msgid "All files (*)"
 msgstr "усі файли (*)"
 
-#: ../src/app/qml/DrivePage.qml:119
+#: ../src/app/qml/DrivePage.qml:143
 msgctxt "DrivePage|"
 msgid "USB Drive"
 msgstr "USB-флешка"
 
-#: ../src/app/qml/DrivePage.qml:127
+#: ../src/app/qml/DrivePage.qml:151
 msgctxt "DrivePage|"
 msgid "There are no portable drives connected"
 msgstr "Із комп’ютером не з’єднано жодного портативного носія даних"
 
-#: ../src/app/qml/DrivePage.qml:146
+#: ../src/app/qml/DrivePage.qml:151
+msgctxt "DrivePage|"
+msgid "Select a drive"
+msgstr ""
+
+#: ../src/app/qml/DrivePage.qml:170 ../src/app/qml/DrivePage.qml:186
 msgctxt "DrivePage|"
 msgid "Download"
 msgstr "Отримати"
 
-#: ../src/app/qml/DrivePage.qml:151
+#: ../src/app/qml/DrivePage.qml:175
 msgctxt "DrivePage|"
 msgid "Delete download after writing"
 msgstr "Вилучити отримані дані після записування"
 
-#: ../src/app/qml/DrivePage.qml:160
+#: ../src/app/qml/DrivePage.qml:184
 msgctxt "DrivePage|"
 msgid "Write"
 msgstr "Записати"
 
-#: ../src/app/qml/DrivePage.qml:162
+#: ../src/app/qml/DrivePage.qml:187
 msgctxt "DrivePage|"
 msgid "Download && Write"
 msgstr "Отримати і записати"
 
-#: ../src/app/qml/DrivePage.qml:163
-msgctxt "DrivePage|"
-msgid "Download & Write"
-msgstr "Отримати і записати"
+#: ../src/helper/linux/job.cpp:50
+msgctxt "Job|"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
 
-#: ../src/app/linuxdrivemanager.cpp:137
+#: ../src/app/linuxdrivemanager.cpp:168
 msgctxt "LinuxDriveProvider|"
 msgid "UDisks2 seems to be unavailable or unaccessible on your system."
 msgstr "У вашій системі немає UDisks2 або відповідна програма недоступна."
 
-#: ../src/app/qml/MainPage.qml:29
+#: ../src/app/qml/MainPage.qml:30
 msgctxt "MainPage|"
-msgid "Select Image Source"
-msgstr "Вибір джерела образу"
+msgid "Choose a Ro-ASD release"
+msgstr ""
 
-#: ../src/app/qml/MainPage.qml:33
-msgctxt "MainPage|"
-msgid "Download automatically"
-msgstr "Отримати автоматично"
-
-#: ../src/app/qml/MainPage.qml:40
-msgctxt "MainPage|"
-msgid "Select .iso file"
-msgstr "Виберіть файл .iso"
-
-#: ../src/app/qml/MainPage.qml:50
+#: ../src/app/qml/MainPage.qml:43
 #, qt-format
 msgctxt "MainPage|"
-msgid "Restore <b>%1</b>"
-msgstr "Відновити <b>%1</b>"
+msgid "%1 GB"
+msgstr ""
 
-#: ../src/app/qml/MainPage.qml:50
+#: ../src/app/qml/MainPage.qml:44
 #, qt-format
 msgctxt "MainPage|"
-msgid "Restore a USB drive (%1 available)"
-msgstr "Відновити диск USB (доступно %1)"
+msgid "%1 MB"
+msgstr ""
 
-#: ../src/app/qml/MainPage.qml:62
+#: ../src/app/qml/MainPage.qml:120
+msgctxt "MainPage|"
+msgid "Loading Ro-ASD releases…"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:124
+msgctxt "MainPage|"
+msgid "There is no team test image at the moment."
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:125
+msgctxt "MainPage|"
+msgid "No Ro-ASD release has been published yet. Try again later."
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:132
+msgctxt "MainPage|"
+msgid "Try again"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:140
+msgctxt "MainPage|"
+msgid "Show the current team test image"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:159
+msgctxt "MainPage|"
+msgid "Write an image file…"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:175
+#, qt-format
+msgctxt "MainPage|"
+msgid "Restore %1"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:175
+msgctxt "MainPage|"
+msgid "Restore a USB drive"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:183
 msgctxt "MainPage|"
 msgid "About"
 msgstr "Відомості"
 
-#: ../src/app/qml/Page.qml:99
+#: ../src/app/qml/Page.qml:100
 msgctxt "Page|"
 msgid "Previous"
 msgstr "Назад"
 
-#: ../src/app/qml/Page.qml:109
+#: ../src/app/qml/Page.qml:110
 msgctxt "Page|"
 msgid "Next"
 msgstr "Далі"
@@ -533,42 +592,42 @@ msgctxt "PortalFileDialog|"
 msgid "Open File"
 msgstr "Відкрити файл"
 
-#: ../src/helper/win/writejob.cpp:360
+#: ../src/helper/win/writejob.cpp:404
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 TB"
 msgstr "%1 ТБ"
 
-#: ../src/helper/win/writejob.cpp:362
+#: ../src/helper/win/writejob.cpp:406
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 GB"
 msgstr "%1 ГБ"
 
-#: ../src/helper/win/writejob.cpp:364
+#: ../src/helper/win/writejob.cpp:408
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 MB"
 msgstr "%1 МБ"
 
-#: ../src/helper/win/writejob.cpp:366
+#: ../src/helper/win/writejob.cpp:410
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 KB"
 msgstr "%1 кБ"
 
-#: ../src/helper/win/writejob.cpp:369
+#: ../src/helper/win/writejob.cpp:413
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 byte(s)"
 msgstr "%1 байтів"
 
-#: ../src/app/releasemanager.cpp:422
+#: ../src/app/releasemanager.cpp:249
 msgctxt "Release|"
 msgid "Pick a file from your drive(s)"
 msgstr "Виберіть файл на диску"
 
-#: ../src/app/releasemanager.cpp:423
+#: ../src/app/releasemanager.cpp:250
 msgctxt "Release|"
 msgid ""
 "<p>Here you can choose a OS image from your hard drive to be written to your "
@@ -580,52 +639,32 @@ msgstr ""
 "передбачено підтримку запису лише простих образів дисків (у форматі .iso "
 "або .bin)</p>"
 
-#: ../src/app/releasemanager.cpp:454
-msgctxt "Release|"
-msgid "Fedora Spins"
-msgstr "Збірки Fedora"
-
-#: ../src/app/releasemanager.cpp:456
-msgctxt "Release|"
-msgid "Fedora Labs"
-msgstr "Fedora Labs"
-
-#: ../src/app/releasemanager.cpp:458
-msgctxt "Release|"
-msgid "Fedora Atomic Desktops"
-msgstr "Стільниці Atomic Fedora"
-
-#: ../src/app/releasemanager.cpp:460
-msgctxt "Release|"
-msgid "Other"
-msgstr "Інше"
-
-#: ../src/app/releasemanager.cpp:1106
+#: ../src/app/releasemanager.cpp:935
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 64bit"
 msgstr "Intel/AMD 64-бітовий"
 
-#: ../src/app/releasemanager.cpp:1106
+#: ../src/app/releasemanager.cpp:935
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (64-bit)"
 msgstr "Образ у форматі ISO для Intel-сумісних ПК (64-бітовий)"
 
-#: ../src/app/releasemanager.cpp:1107
+#: ../src/app/releasemanager.cpp:936
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 32bit"
 msgstr "Intel/AMD 32-бітовий"
 
-#: ../src/app/releasemanager.cpp:1107
+#: ../src/app/releasemanager.cpp:936
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (32-bit)"
 msgstr "Образ у форматі ISO для Intel-сумісних ПК (32-бітовий)"
 
-#: ../src/app/releasemanager.cpp:1108
+#: ../src/app/releasemanager.cpp:937
 msgctxt "ReleaseArchitecture|"
 msgid "ARM v7"
 msgstr "ARM v7"
 
-#: ../src/app/releasemanager.cpp:1108
+#: ../src/app/releasemanager.cpp:937
 msgctxt "ReleaseArchitecture|"
 msgid ""
 "LZMA-compressed raw image for ARM v7-A machines like the Raspberry Pi 2 and 3"
@@ -633,187 +672,266 @@ msgstr ""
 "Стиснутий LZMA простий образ для комп’ютерів з процесором ARM v7-A, зокрема "
 "Raspberry Pi 2 і 3"
 
-#: ../src/app/releasemanager.cpp:1109
+#: ../src/app/releasemanager.cpp:938
 msgctxt "ReleaseArchitecture|"
 msgid "AArch64"
 msgstr "AArch64"
 
-#: ../src/app/releasemanager.cpp:1109
+#: ../src/app/releasemanager.cpp:938
 msgctxt "ReleaseArchitecture|"
 msgid "LZMA-compressed raw image for AArch64 machines"
 msgstr "Стиснений LZMA простий образ для архітектури AArch64"
 
-#: ../src/app/releasemanager.cpp:421
+#: ../src/app/releasemanager.cpp:248
 msgctxt "ReleaseListModel|"
 msgid "Custom image"
 msgstr "Нетиповий образ"
 
-#: ../src/app/releasemanager.cpp:965 ../src/app/releasemanager.cpp:977
+#: ../src/app/releasemanager.cpp:259
+msgctxt "ReleaseListModel|"
+msgid "Ro-ASD test image"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:91
+msgctxt "ReleaseManager|"
+msgid ""
+"The list of Ro-ASD releases could not be loaded. Check your internet "
+"connection and try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:118
+msgctxt "ReleaseManager|"
+msgid ""
+"The team test image could not be loaded. Check your internet connection and "
+"try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:722
+msgctxt "ReleaseVariant|"
+msgid ""
+"The downloaded image failed verification and was removed. Retry to download "
+"it again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:732
 msgctxt "ReleaseVariant|"
 msgid "The downloaded image is corrupted"
 msgstr "Отримані дані образу пошкоджено"
 
-#: ../src/app/releasemanager.cpp:981
+#: ../src/app/releasemanager.cpp:736
 msgctxt "ReleaseVariant|"
 msgid "The downloaded file is not readable."
 msgstr "Отриманий файл непридатний до читання."
 
-#: ../src/app/releasemanager.cpp:992
+#: ../src/app/releasemanager.cpp:746
 msgctxt "ReleaseVariant|"
 msgid "Unable to rename the temporary file."
 msgstr "Не вдалося перейменувати тимчасовий файл."
 
-#: ../src/app/releasemanager.h:378
+#: ../src/app/releasemanager.cpp:816
+msgctxt "ReleaseVariant|"
+msgid ""
+"The Ro-ASD checksum list is unavailable. Go back to the release list and try "
+"again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:824
+msgctxt "ReleaseVariant|"
+msgid ""
+"The Ro-ASD signature could not be verified. Make sure the GnuPG verifier is "
+"installed."
+msgstr ""
+
+#: ../src/app/releasemanager.h:350
 msgctxt "ReleaseVariant|"
 msgid "Preparing"
 msgstr "Приготування"
 
-#: ../src/app/releasemanager.h:379
+#: ../src/app/releasemanager.h:351
 msgctxt "ReleaseVariant|"
 msgid "Downloading"
 msgstr "Отримання даних"
 
-#: ../src/app/releasemanager.h:380
+#: ../src/app/releasemanager.h:352
 msgctxt "ReleaseVariant|"
 msgid "Checking the download"
 msgstr "Перевіряємо отримане"
 
-#: ../src/app/releasemanager.h:381
+#: ../src/app/releasemanager.h:353
 msgctxt "ReleaseVariant|"
 msgid "Ready to write"
 msgstr "Готові до запису"
 
-#: ../src/app/releasemanager.h:382
+#: ../src/app/releasemanager.h:354
 msgctxt "ReleaseVariant|"
 msgid "Image file was saved to your downloads folder. Writing is not possible"
 msgstr ""
 "Файл образу було збережено до вашої теки отриманих файлів. Запис даних "
 "неможливий."
 
-#: ../src/app/releasemanager.h:383
+#: ../src/app/releasemanager.h:355
 msgctxt "ReleaseVariant|"
 msgid "Writing"
 msgstr "Записуємо"
 
-#: ../src/app/releasemanager.h:384
+#: ../src/app/releasemanager.h:356
 msgctxt "ReleaseVariant|"
 msgid "Checking the written data"
 msgstr "Перевіряємо записані дані"
 
-#: ../src/app/releasemanager.h:385
+#: ../src/app/releasemanager.h:357
 msgctxt "ReleaseVariant|"
 msgid "Finished!"
 msgstr "Завершено!"
 
-#: ../src/app/releasemanager.h:386
+#: ../src/app/releasemanager.h:358
 msgctxt "ReleaseVariant|"
 msgid "The written data is corrupted"
 msgstr "Записані дані пошкоджено"
 
-#: ../src/app/releasemanager.h:387
+#: ../src/app/releasemanager.h:359
 msgctxt "ReleaseVariant|"
 msgid "Download failed"
 msgstr "Не вдалося отримати"
 
-#: ../src/app/releasemanager.h:388
+#: ../src/app/releasemanager.h:360
 msgctxt "ReleaseVariant|"
 msgid "Error"
 msgstr "Помилка"
 
-#: ../src/app/releasemanager.cpp:738
+#: ../src/app/releasemanager.h:361
+msgctxt "ReleaseVariant|"
+msgid "Download paused"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:473
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "Ro-ASD %1"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:474
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "%1 · %2 · %3"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:487
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Alpha"
 msgstr "%1 Alpha"
 
-#: ../src/app/releasemanager.cpp:740
+#: ../src/app/releasemanager.cpp:489
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Beta"
 msgstr "%1 Beta"
 
-#: ../src/app/releasemanager.cpp:742
+#: ../src/app/releasemanager.cpp:491
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Release Candidate"
 msgstr "%1 RC"
 
-#: ../src/helper/linux/restorejob.cpp:73
+#: ../src/app/releasemanager.cpp:510
+msgctxt "ReleaseVersion|"
+msgid "Stable"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:512
+msgctxt "ReleaseVersion|"
+msgid "Beta"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:514
+msgctxt "ReleaseVersion|"
+msgid "Team test"
+msgstr ""
+
+#: ../src/helper/linux/restorejob.cpp:76
 msgctxt "RestoreJob|"
 msgid "Failed to open device for writing"
 msgstr "Не вдалося відкрити пристрій для запису"
 
-#: ../src/helper/linux/restorejob.cpp:88 ../src/helper/linux/restorejob.cpp:123
+#: ../src/helper/linux/restorejob.cpp:91 ../src/helper/linux/restorejob.cpp:126
 msgctxt "RestoreJob|"
 msgid "Destination drive is not writable"
 msgstr "Непридатний до запису диск призначення"
 
-#: ../src/helper/linux/restorejob.cpp:100
+#: ../src/helper/linux/restorejob.cpp:103
 msgctxt "RestoreJob|"
 msgid "Failed to get file size"
 msgstr "Не вдалося отримати розмір файла"
 
-#: ../src/helper/linux/restorejob.cpp:107
+#: ../src/helper/linux/restorejob.cpp:110
 msgctxt "RestoreJob|"
 msgid "File size is smaller than 128 blocks"
 msgstr "Розмір файла є меншим за 128 блоків"
 
-#: ../src/helper/linux/restorejob.cpp:114
+#: ../src/helper/linux/restorejob.cpp:117
 msgctxt "RestoreJob|"
 msgid "Failed to move file pointer to the end region"
 msgstr "Не вдалося пересунути вказівник файла на кінцеву ділянку"
 
-#: ../src/helper/linux/restorejob.cpp:131
+#: ../src/helper/linux/restorejob.cpp:134
 msgctxt "RestoreJob|"
 msgid "Failed to sync data to disk"
 msgstr "Не вдалося синхронізувати дані на диск"
 
-#: ../src/helper/win/restorejob.cpp:64
+#: ../src/helper/win/restorejob.cpp:48
+msgctxt "RestoreJob|"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
+
+#: ../src/helper/win/restorejob.cpp:78
 msgctxt "RestoreJob|"
 msgid "Couldn't remove drive mountpoints"
 msgstr "Не вдалося вилучити точки монтування дисків"
 
-#: ../src/helper/win/restorejob.cpp:78
+#: ../src/helper/win/restorejob.cpp:92
 msgctxt "RestoreJob|"
 msgid "Failed to remove partitions from the drive"
 msgstr "Не вдалося вилучити розділи на диску"
 
-#: ../src/helper/win/restorejob.cpp:87
+#: ../src/helper/win/restorejob.cpp:101
 msgctxt "RestoreJob|"
 msgid "Failed to open the drive for formatting"
 msgstr "Не вдалося відкрити диск для форматування"
 
-#: ../src/helper/win/restorejob.cpp:102
+#: ../src/helper/win/restorejob.cpp:116
 msgctxt "RestoreJob|"
 msgid "Couldn't lock the drive"
 msgstr "Не вдалося заблокувати диск"
 
-#: ../src/helper/win/restorejob.cpp:124
+#: ../src/helper/win/restorejob.cpp:138
 msgctxt "RestoreJob|"
 msgid "Failed to clear the partition table on the drive"
 msgstr "Не вдалося очистити таблицю розділів диска"
 
-#: ../src/helper/win/restorejob.cpp:138
+#: ../src/helper/win/restorejob.cpp:152
 msgctxt "RestoreJob|"
 msgid "Failed to set the drive to RAW partition style"
 msgstr "Не вдалося встановити для диска стиль розділів RAW"
 
-#: ../src/helper/win/restorejob.cpp:152
+#: ../src/helper/win/restorejob.cpp:166
 msgctxt "RestoreJob|"
 msgid "Failed to create a GPT partition on the drive"
 msgstr "Не вдалося створити розділ GPT на диску"
 
-#: ../src/helper/win/restorejob.cpp:171
+#: ../src/helper/win/restorejob.cpp:185
 msgctxt "RestoreJob|"
 msgid "Failed to get GUID volume path on the drive"
 msgstr "Не вдалося отримати шлях до тому GUID на диску"
 
-#: ../src/helper/win/restorejob.cpp:189
+#: ../src/helper/win/restorejob.cpp:203
 msgctxt "RestoreJob|"
 msgid "Failed to mount the new partition"
 msgstr "Не вдалося змонтувати новий розділ"
 
-#: ../src/helper/win/restorejob.cpp:200
+#: ../src/helper/win/restorejob.cpp:214
 msgctxt "RestoreJob|"
 msgid "Failed to format the partition to exFAT"
 msgstr "Не вдалося форматувати розділ в exFAT"
@@ -853,11 +971,9 @@ msgstr ""
 #: ../src/app/qml/RestorePage.qml:87
 msgctxt "RestorePage|"
 msgid ""
-"<p align=\"justify\">Please wait while Fedora Media Writer restores your "
+"<p align=\"justify\">Please wait while Ro-ASD MediaWriter restores your "
 "portable drive.</p>"
 msgstr ""
-"<p align=\"justify\">Будь ласка, зачекайте, доки Fedora Media Writer "
-"відновить вміст вашого портативного диска.</p>"
 
 #: ../src/app/qml/RestorePage.qml:103
 msgctxt "RestorePage|"
@@ -888,280 +1004,256 @@ msgctxt "RestorePage|"
 msgid "Restore"
 msgstr "Відновити"
 
-#: ../src/app/qml/VersionPage.qml:29
-msgctxt "VersionPage|"
-msgid "Select Fedora Release"
-msgstr "Виберіть випуск Fedora"
+#: ../src/helper/linux/writejob.cpp:71 ../src/helper/win/writejob.cpp:520
+msgctxt "WriteJob|"
+msgid "The image does not match its signed checksum. Download it again."
+msgstr ""
 
-#: ../src/app/qml/VersionPage.qml:32
-msgctxt "VersionPage|"
-msgid "Select from:"
-msgstr "Виберіть з такого:"
-
-#: ../src/app/qml/VersionPage.qml:37
-msgctxt "VersionPage|"
-msgid "Official Editions"
-msgstr "Офіційні версії"
-
-#: ../src/app/qml/VersionPage.qml:42
-msgctxt "VersionPage|"
-msgid "Atomic Desktops"
-msgstr "Стільниці Atomic"
-
-#: ../src/app/qml/VersionPage.qml:47
-msgctxt "VersionPage|"
-msgid "Spins"
-msgstr "Збірки"
-
-#: ../src/app/qml/VersionPage.qml:52
-msgctxt "VersionPage|"
-msgid "Labs"
-msgstr "Лабораторія"
-
-#: ../src/helper/linux/writejob.cpp:77 ../src/helper/linux/writejob.cpp:154
-#: ../src/helper/linux/writejob.cpp:169 ../src/helper/win/writejob.cpp:217
-#: ../src/helper/win/writejob.cpp:382
+#: ../src/helper/linux/writejob.cpp:103 ../src/helper/linux/writejob.cpp:182
+#: ../src/helper/linux/writejob.cpp:197 ../src/helper/win/writejob.cpp:259
+#: ../src/helper/win/writejob.cpp:426
 msgctxt "WriteJob|"
 msgid "Source image is not readable"
 msgstr "Непридатний до читання образ джерела"
 
-#: ../src/helper/linux/writejob.cpp:85 ../src/helper/mac/writejob.cpp:225
-#: ../src/helper/win/writejob.cpp:257
+#: ../src/helper/linux/writejob.cpp:111 ../src/helper/win/writejob.cpp:299
 msgctxt "WriteJob|"
 msgid "Failed to start decompressing."
 msgstr "Не вдалося розпочати розпаковування."
 
-#: ../src/helper/linux/writejob.cpp:110 ../src/helper/linux/writejob.cpp:140
-#: ../src/helper/linux/writejob.cpp:176 ../src/helper/mac/writejob.cpp:185
-#: ../src/helper/mac/writejob.cpp:250 ../src/helper/mac/writejob.cpp:280
-#: ../src/helper/win/writejob.cpp:289 ../src/helper/win/writejob.cpp:332
-#: ../src/helper/win/writejob.cpp:427
+#: ../src/helper/linux/writejob.cpp:136 ../src/helper/linux/writejob.cpp:167
+#: ../src/helper/linux/writejob.cpp:204 ../src/helper/win/writejob.cpp:333
+#: ../src/helper/win/writejob.cpp:375 ../src/helper/win/writejob.cpp:471
 msgctxt "WriteJob|"
 msgid "Destination drive is not writable"
 msgstr "Непридатний до запису диск призначення"
 
-#: ../src/helper/linux/writejob.cpp:119 ../src/helper/mac/writejob.cpp:259
-#: ../src/helper/win/writejob.cpp:307
+#: ../src/helper/linux/writejob.cpp:146 ../src/helper/win/writejob.cpp:351
 msgctxt "WriteJob|"
 msgid "There is not enough memory to decompress the file."
 msgstr "Недостатньо пам’яті для розпаковування файла."
 
-#: ../src/helper/linux/writejob.cpp:124 ../src/helper/mac/writejob.cpp:264
-#: ../src/helper/win/writejob.cpp:312
+#: ../src/helper/linux/writejob.cpp:151 ../src/helper/win/writejob.cpp:356
 msgctxt "WriteJob|"
 msgid "The downloaded compressed file is corrupted."
 msgstr "Отриманий стиснений файл виявився пошкодженим."
 
-#: ../src/helper/linux/writejob.cpp:127 ../src/helper/mac/writejob.cpp:267
-#: ../src/helper/win/writejob.cpp:315
+#: ../src/helper/linux/writejob.cpp:154 ../src/helper/win/writejob.cpp:359
 msgctxt "WriteJob|"
 msgid "Unsupported compression options."
 msgstr "Непідтримувані параметри стискання."
 
-#: ../src/helper/linux/writejob.cpp:130 ../src/helper/mac/writejob.cpp:270
-#: ../src/helper/win/writejob.cpp:318
+#: ../src/helper/linux/writejob.cpp:157 ../src/helper/win/writejob.cpp:362
 msgctxt "WriteJob|"
 msgid "Unknown decompression error."
 msgstr "Невідома помилка під час спроби розпакувати."
 
-#: ../src/helper/linux/writejob.cpp:206 ../src/helper/mac/writejob.cpp:304
-#: ../src/helper/win/writejob.cpp:497
+#: ../src/helper/linux/writejob.cpp:245 ../src/helper/win/writejob.cpp:559
 msgctxt "WriteJob|"
-msgid "Your drive is probably damaged."
-msgstr "Ймовірно, флешка непрацездатна."
+msgid ""
+"The data read back from the drive does not match the image. Your drive is "
+"probably damaged."
+msgstr ""
 
-#: ../src/helper/linux/writejob.cpp:211 ../src/helper/mac/writejob.cpp:309
-#: ../src/helper/win/writejob.cpp:502
+#: ../src/helper/linux/writejob.cpp:271 ../src/helper/win/writejob.cpp:66
 msgctxt "WriteJob|"
-msgid "Unexpected error occurred during media check."
-msgstr "Під час перевірки носія даних сталася неочікувана помилка."
+msgid "Unable to watch the downloaded image."
+msgstr ""
 
-#: ../src/helper/mac/writejob.cpp:86
+#: ../src/helper/win/writejob.cpp:102
 msgctxt "WriteJob|"
-msgid "Unable to allocate socket pair"
-msgstr "не вдалося створити пару сокетів"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
 
-#: ../src/helper/mac/writejob.cpp:131
-msgctxt "WriteJob|"
-msgid "Unable to open destination for writing"
-msgstr "Не вдалося відкрити файл призначення для запису"
-
-#: ../src/helper/win/writejob.cpp:148
+#: ../src/helper/win/writejob.cpp:190
 msgctxt "WriteJob|"
 msgid "Couldn't remove drive mountpoints"
 msgstr "Не вдалося вилучити точки монтування дисків"
 
-#: ../src/helper/win/writejob.cpp:155
+#: ../src/helper/win/writejob.cpp:197
 msgctxt "WriteJob|"
 msgid "Failed to remove partitions from the drive"
 msgstr "Не вдалося вилучити розділи з диска"
 
-#: ../src/helper/win/writejob.cpp:164
+#: ../src/helper/win/writejob.cpp:206
 msgctxt "WriteJob|"
 msgid "Failed to open the drive for formatting"
 msgstr "Не вдалося відкрити диск для форматування"
 
-#: ../src/helper/win/writejob.cpp:170
+#: ../src/helper/win/writejob.cpp:212
 msgctxt "WriteJob|"
 msgid "Couldn't lock the drive"
 msgstr "Не вдалося заблокувати диск"
 
-#: ../src/helper/win/writejob.cpp:183
+#: ../src/helper/win/writejob.cpp:225
 msgctxt "WriteJob|"
 msgid "Couldn't open the logical handle"
 msgstr "Не вдалося відкрити логічний дескриптор"
 
-#: ../src/helper/win/writejob.cpp:189
+#: ../src/helper/win/writejob.cpp:231
 msgctxt "WriteJob|"
 msgid "Couldn't lock the logical drive"
 msgstr "Не вдалося заблокувати логічний диск"
 
-#: ../src/helper/win/writejob.cpp:196
+#: ../src/helper/win/writejob.cpp:238
 msgctxt "WriteJob|"
 msgid "Couldn't unmount drive"
 msgstr "Не вдалося демонтувати диск"
 
-#: ../src/helper/win/writejob.cpp:230 ../src/helper/win/writejob.cpp:396
+#: ../src/helper/win/writejob.cpp:272 ../src/helper/win/writejob.cpp:440
 msgctxt "WriteJob|"
 msgid "Failed to allocate the buffer"
 msgstr "Не вдалося розмістити у пам'яті буфер"
 
-#: ../src/helper/win/writejob.cpp:296 ../src/helper/win/writejob.cpp:339
-#: ../src/helper/win/writejob.cpp:435
+#: ../src/helper/win/writejob.cpp:340 ../src/helper/win/writejob.cpp:382
+#: ../src/helper/win/writejob.cpp:479
 msgctxt "WriteJob|"
 msgid "The last block was not fully written"
 msgstr "Останній блок записано не повністю"
 
-#: ../src/helper/win/writejob.cpp:428
+#: ../src/helper/win/writejob.cpp:472
 #, qt-format
 msgctxt "WriteJob|"
 msgid "Wrote %1 out of %2"
 msgstr "Записано %1 з %2"
 
-#: ../src/helper/win/writejob.cpp:454
+#: ../src/helper/win/writejob.cpp:499
 msgctxt "WriteJob|"
 msgid "Failed to read the image file: "
 msgstr "Не вдалося прочитати файл образу: "
 
-#: ../src/helper/win/writejob.cpp:460
+#: ../src/helper/win/writejob.cpp:505
 #, qt-format
 msgctxt "WriteJob|"
 msgid "Failed to write entire image. Total written: %1 out of %2"
 msgstr "Не вдалося записати увесь образ. Загалом записано: %1 з %2"
 
-#: ../src/helper/win/writejob.cpp:480
+#: ../src/helper/win/writejob.cpp:533
 msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr ""
 "Не вдалося встановити позиціювання на початок носія для перевірки даних"
 
-#: ../src/app/qml/main.qml:80 ../src/app/qml/main.qml:127
+#: ../src/app/qml/main.qml:136 ../src/app/qml/main.qml:175
 msgctxt "main|"
-msgid "Fedora Media Writer"
-msgstr "Fedora Media Writer"
+msgid "Ro-ASD MediaWriter"
+msgstr ""
 
-#: ../src/app/qml/main.qml:99
-msgctxt "main|"
-msgid "Select Fedora Version"
-msgstr "Виберіть версію Fedora"
-
-#: ../src/app/qml/main.qml:113
+#: ../src/app/qml/main.qml:155
 msgctxt "main|"
 msgid "Select Drive"
 msgstr "Виберіть носій"
 
-#: ../src/app/qml/main.qml:138
+#: ../src/app/qml/main.qml:186
 msgctxt "main|"
 msgid "Restore"
 msgstr "Відновити"
 
+#. (itstool) path: component/id
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:4
+msgid "org.roasd.MediaWriter"
+msgstr ""
+
+#. (itstool) path: component/launchable
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:5
+msgid "org.roasd.MediaWriter.desktop"
+msgstr ""
+
+#. (itstool) path: component/project_license
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:6
+msgid "GPL-2.0-or-later"
+msgstr ""
+
+#. (itstool) path: component/metadata_license
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:7
+msgid "CC0-1.0"
+msgstr ""
+
 #. #-#-#-#-#  appstream.pot (PACKAGE VERSION)  #-#-#-#-#
 #. (itstool) path: component/name
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:9
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:3
-msgid "Fedora Media Writer"
-msgstr "Fedora Media Writer"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:8
+#: ../src/app/data/org.roasd.MediaWriter.desktop:3
+msgid "Ro-ASD MediaWriter"
+msgstr ""
 
 #. (itstool) path: component/summary
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
-msgid "Create a Fedora live USB drive"
-msgstr "Створити портативний носій Fedora на диску USB"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:9
+msgid "Create a Ro-ASD USB drive"
+msgstr ""
+
+#. (itstool) path: branding/color
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:11
+msgid "#3059A6"
+msgstr ""
+
+#. (itstool) path: branding/color
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:12
+msgid "#7DA2E8"
+msgstr ""
 
 #. (itstool) path: description/p
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:16
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:15
 msgid ""
-"A tool to create a bootable live USB drive with an edition of Fedora. Not "
-"only can Fedora Media Writer write an image to your flash drive, it can also "
-"download it for you. It offers official editions (Server, Workstation), "
-"Fedora spins (KDE Plasma Desktop, Xfce Desktop, Cinnamon Desktop,...), and "
-"Fedora Labs (Design Suite, Security Lab,...). It provides basic information "
-"about each of them to help you make the right choice."
+"Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed "
+"checksums and writes them to a USB drive in one step."
 msgstr ""
-"Інструмент для створення придатних до завантаження записів портативної "
-"системи Fedora на носіях USB. Fedora Media Writer може не лише записувати "
-"образи на вашу флешку, але отримувати ці образи з інтернету. Програма "
-"запропонує вам офіційні випуски (Server, Workstation), Fedora spins (KDE "
-"Plasma Desktop, Xfce Desktop, Cinnamon Desktop,...) та випуски Fedora Labs "
-"(Design Suite, Security Lab,...). Вона надає основну інформацію щодо кожного "
-"з образів, що допоможе вам зробити правильний вибір."
 
 #. (itstool) path: description/p
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:17
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:16
 msgid ""
-"Fedora Media Writer can also write other bootable ISOs loaded from your "
-"local disk, but keep in mind that it's only tested with Fedora images."
+"It can also write a disk image from your computer or restore a USB drive to "
+"normal storage."
 msgstr ""
-"Fedora Media Writer можна також скористатися для запису інших придатних до "
-"завантаження образів ISO з локального диска, але слід мати на увазі, що "
-"тестування програми виконувалося лише для образів Fedora."
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:20
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:19
 msgid "iso"
 msgstr "iso"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:21
-msgid "fedora"
-msgstr "fedora"
-
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:22
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:20
 msgid "usb"
 msgstr "usb"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:21
 msgid "writer"
 msgstr "записувач"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:22
 msgid "live"
 msgstr "портативна"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
-msgid "spin"
-msgstr "збірка"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:23
+msgid "ro-asd"
+msgstr ""
 
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
-msgid "creator"
-msgstr "автор"
+#. (itstool) path: component/url
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:25
+msgid "https://github.com/Project-Ro-ASD/Ro-MediaWriter"
+msgstr ""
 
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
-msgid "media"
-msgstr "носій"
+#. (itstool) path: component/url
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:26
+msgid "https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues"
+msgstr ""
 
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:48
-msgid "Write Fedora images to your portable drives"
-msgstr "Запис образів Fedora на портативні пристрої"
+#. (itstool) path: developer/name
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:28
+msgid "Ro-ASD"
+msgstr ""
 
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:98
-msgid "fmw;usb;iso;bootable;"
-msgstr "fmw;usb;iso;bootable;юесбі;флешка;ізо;образ;завантажувальний;завантаження;"
+#: ../src/app/data/org.roasd.MediaWriter.desktop:5
+msgid "Write Ro-ASD images to USB drives"
+msgstr ""
+
+#: ../src/app/data/org.roasd.MediaWriter.desktop:11
+msgid "usb;iso;bootable;ro-asd;"
+msgstr ""
 
 #: NSIS:AdminRightsRequired
 msgctxt "NSIS:AdminRightsRequired"
@@ -1234,1218 +1326,3 @@ msgstr ""
 "\n"
 "Ви можете отримати пакунок вручну за такою адресою:\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Could not find the helper binary. Check your installation."
-#~ msgstr ""
-#~ "Не вдалося знайти допоміжного виконуваного файла. Перевірте, чи все "
-#~ "встановлено належним чином."
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Error"
-#~ msgstr "Помилка"
-
-#, qt-format
-#~ msgctxt "MacDrive|"
-#~ msgid "Writing %1 failed"
-#~ msgstr "Не вдалося записати %1"
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Finished!"
-#~ msgstr "Завершено!"
-
-#, qt-format
-#~ msgctxt "MacDrive|"
-#~ msgid "Writing %1 was successful"
-#~ msgstr "%1 успішно записано"
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Could not find the helper binary. Check your installation."
-#~ msgstr ""
-#~ "Не вдалося знайти допоміжного виконуваного файла. Перевірте, чи все "
-#~ "встановлено належним чином."
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Finished!"
-#~ msgstr "Завершено!"
-
-#, qt-format
-#~ msgctxt "WinDrive|"
-#~ msgid "Writing %1 was successful"
-#~ msgstr "%1 успішно записано"
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Writing has been cancelled"
-#~ msgstr "Запис скасовано"
-
-#~ msgid "A tool to create a live USB drive with an edition of Fedora"
-#~ msgstr "Інструмент для створення портативних дисків USB із редакцією Fedora"
-
-#~ msgctxt "main|"
-#~ msgid "Cancel"
-#~ msgstr "Скасувати"
-
-#~ msgctxt "Release|"
-#~ msgid "Emerging Fedora Editions"
-#~ msgstr "Нові редакції Fedora"
-
-#~ msgctxt "VersionPage|"
-#~ msgid "Emerging Editions"
-#~ msgstr "Нові версії"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verifying written data"
-#~ msgstr "Перевіряємо записані дані"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verifying downloaded image"
-#~ msgstr "Перевіряємо отриманий образ"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Failed"
-#~ msgstr "Помилка"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Writing not possible"
-#~ msgstr "Записування неможливе"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Writing"
-#~ msgstr "Записуємо"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Successfully written"
-#~ msgstr "Успішно записано"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verification failed due to missing drives"
-#~ msgstr "Перевірку не пройдено через нестачу дисків"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verification failed"
-#~ msgstr "Перевірку не пройдено"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Download failed"
-#~ msgstr "Не вдалося отримати"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Failed due to missing drives"
-#~ msgstr "Помилка через нестачу дисків"
-
-#~ msgctxt "main|"
-#~ msgid "Downloading"
-#~ msgstr "Отримуємо"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Write verifying"
-#~ msgstr "Перевіряємо записане"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Write Successful"
-#~ msgstr "Успішно записано"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Failed verification"
-#~ msgstr "Перевірку не пройдено"
-
-#~ msgctxt "CancelDialog|"
-#~ msgid "Download progress will be lost and media writing will be aborted."
-#~ msgstr "Отримані дані буде втрачено, а запис носія буде перервано."
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "Write the image immediately when the download is finished"
-#~ msgstr "Записати образ одразу після отримання"
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "Other"
-#~ msgstr "Інше"
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "It was not possible to delete<br>\"<a href=\"%1\">%2</a>\"."
-#~ msgstr "Не вдалося вилучити<br>\"<a href=\"%1\">%2</a>\"."
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "Back"
-#~ msgstr "Назад"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "Create Live USB…"
-#~ msgstr "Створити портативний USB…"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "(%1 after writing)"
-#~ msgstr "(%1 після запису)"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid ""
-#~ "Fedora %1 was released! Check it out!<br>If you want a stable, finished "
-#~ "system, it's better to stay at version %2."
-#~ msgstr ""
-#~ "Випущено Fedora %1! Спробуйте її!<br>Якщо вам потрібна стабільна, "
-#~ "завершена система, краще продовжити користування версією %2."
-
-#~ msgctxt "ImageDetails|"
-#~ msgid ", released on %1"
-#~ msgstr ", випущено %1"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "Other variants..."
-#~ msgstr "Інші варіанти…"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Find an operating system image"
-#~ msgstr "Пошук образу операційної системи"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Checking for new releases"
-#~ msgstr "Шукаємо нові випуски"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Version %1"
-#~ msgstr "Версія %1"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Display additional Fedora flavors"
-#~ msgstr "Показати додаткові варіанти Fedora"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Cancel"
-#~ msgstr "Скасувати"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Restore"
-#~ msgstr "Відновити"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Close"
-#~ msgstr "Закрити"
-
-#~ msgctxt "main|"
-#~ msgid ""
-#~ "You inserted <b>%1</b> that already contains a live system.<br>Do you "
-#~ "want to restore it to factory settings?"
-#~ msgstr ""
-#~ "Диск <b>%1</b> вже містить портативну операційну систему.<br>Хочете "
-#~ "відновити його до початкового порожнього стану?"
-
-#~ msgctxt "main|"
-#~ msgid "Fedora Media Writer %1 Released"
-#~ msgstr "Випущено Fedora Media Writer %1"
-
-#~ msgctxt "main|"
-#~ msgid "Update for great new features and bugfixes!"
-#~ msgstr ""
-#~ "Оновіть програму, щоб скористатися новими можливостями та виправленнями "
-#~ "вад!"
-
-#~ msgctxt "main|"
-#~ msgid "Open Browser"
-#~ msgstr "Відкрити браузер"
-
-#~ msgctxt "main|"
-#~ msgid ""
-#~ "%1<br>Writing images will not be possible.<br>You can still view Fedora "
-#~ "flavors and download images to your hard drive."
-#~ msgstr ""
-#~ "%1<br>Записати образи не вдасться.<br>Втім, ви зможете переглядати "
-#~ "варіанти Fedora і отримувати образи на диск вашого комп’ютера."
-
-#~ msgctxt "main|"
-#~ msgid "Ok"
-#~ msgstr "Гаразд"
-
-# ############## metadata.json ###############
-#~ msgid "workstation"
-#~ msgstr "workstation"
-
-#~ msgctxt "Release|"
-#~ msgid "product"
-#~ msgstr "продукт"
-
-#~ msgctxt "Release|"
-#~ msgid "This is the Linux workstation you've been waiting for."
-#~ msgstr "Це робоча станція на основі Linux, на яку ви так довго чекали."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora Workstation is a reliable, user-friendly, and powerful operating "
-#~ "system for your laptop or desktop computer. It supports a wide range of "
-#~ "developers, from hobbyists and students to professionals in corporate "
-#~ "environments."
-#~ msgstr ""
-#~ "Fedora Workstation — надійна, дружня до користувача і потужна операційна "
-#~ "система для вашого ноутбука чи стаціонарного комп’ютера. У ній можуть "
-#~ "працювати усі розробники, від початківців та студентів до професіоналів у "
-#~ "корпоративних середовищах."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "“The plethora of tools provided by<br /> Fedora allows me to get the job "
-#~ "done.<br /> It just works.”"
-#~ msgstr ""
-#~ "«Палітра інструментів, які є частиною<br /> Fedora надає мені змогу "
-#~ "виконувати свою роботу.<br /> Це просто працює як слід.»"
-
-#~ msgctxt "Release|"
-#~ msgid "JVM performance engineer"
-#~ msgstr "Інженер із швидкодії JVM"
-
-#~ msgctxt "Release|"
-#~ msgid "Sleek user interface"
-#~ msgstr "Оптимізований інтерфейс користувача"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Focus on your code in the GNOME 3 desktop environment. GNOME is built "
-#~ "with developer feedback and minimizes distractions, so you can "
-#~ "concentrate on what's important."
-#~ msgstr ""
-#~ "Зосередьтеся на вашому коді у стільничному середовищі GNOME 3. GNOME "
-#~ "створено на основі побажань розробників, середовище мінімізує сторонні "
-#~ "фактори, отже ви можете сконцентруватися на важливих моментах."
-
-#~ msgctxt "Release|"
-#~ msgid "Complete open source toolbox"
-#~ msgstr "Повний набір інструментів із відкритим кодом"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Skip the drag of trying to find or build the tools you need. With "
-#~ "Fedora's complete set of open source languages, tools, and utilities, "
-#~ "everything is a click or command line away. There's even project hosting "
-#~ "and repositories like COPR to make your code and builds available quickly "
-#~ "to the community."
-#~ msgstr ""
-#~ "Забудьте про постійний пошук і збирання потрібних вам інструментів. З "
-#~ "повним набором відкритих мов програмування, інструментів та засобів "
-#~ "Fedora будь-що з цього набору доступне за одне клацання кнопкою миші або "
-#~ "просту команду. Передбачено навіть можливості із зберігання проєктів та "
-#~ "власних сховищ пакунків, зокрема COPR, для того, щоб ваш код і пакунки "
-#~ "швидко діставалися спільноти користувачів."
-
-#~ msgctxt "Release|"
-#~ msgid "GNOME Boxes & other virt tools"
-#~ msgstr "GNOME Boxes та інші інструменти віртуалізації"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Get virtual machines up and running quickly to test your code on multiple "
-#~ "platforms using GNOME Boxes. Or dig into powerful, scriptable "
-#~ "virtualization tools for even more control."
-#~ msgstr ""
-#~ "За допомогою GNOME Boxes ви зможете швидко створювати і запускати "
-#~ "віртуальні машини для тестування вашого коду на багатьох програмних "
-#~ "платформах. Ви також можете скористатися потужними інструментами "
-#~ "віртуалізації зі скриптовим керуванням для того, щоб отримати додаткові "
-#~ "важелі керування середовищем."
-
-#~ msgctxt "Release|"
-#~ msgid "Built-in Docker support"
-#~ msgstr "Вбудована підтримка Docker"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Containerize your own apps, or deploy containerized apps out of the box "
-#~ "on Fedora, using the latest technology like Docker."
-#~ msgstr ""
-#~ "Створюйте контейнери з вашими власними програмами і розгортайте готові до "
-#~ "використання контейнери на основі Fedora за допомогою найсучасніших "
-#~ "технологій, зокрема Docker."
-
-#~ msgctxt "Release|"
-#~ msgid "server"
-#~ msgstr "сервер"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Server"
-#~ msgstr "Сервер Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The latest technology. A stable foundation. Together, for your "
-#~ "applications and services."
-#~ msgstr ""
-#~ "Найновіші технології. Міцна основа. Разом, для ваших програм і служб."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "“The simplicity introduced with rolekit and cockpit have made server "
-#~ "deployments a breeze. What took me a few days on other operating systems "
-#~ "took less than an hour with Fedora %(rel)s Server. It just works.”"
-#~ msgstr ""
-#~ "«Простота, яка є результатом впровадження набору ролей та cockpit, "
-#~ "розбить розгортання серверів гранично простим. На те, що потребувало від "
-#~ "мене декількох днів роботи в інших операційних системах, було витрачено "
-#~ "менше години у Fedora %(rel)s Server. Усе просто працює.»"
-
-#~ msgctxt "Release|"
-#~ msgid "Systems Engineer"
-#~ msgstr "Системний інженер"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora Server is a short-lifecycle, community-supported server operating "
-#~ "system that enables seasoned system administrators experienced with any "
-#~ "OS to make use of the very latest server-based technologies available in "
-#~ "the open source community."
-#~ msgstr ""
-#~ "Fedora Server — серверна операційна система зі скороченим життєвим циклом "
-#~ "підтримувана спільнотою. Ця операційна система надає змогу "
-#~ "адміністраторам з досвідом роботи із будь-якою операційною системою "
-#~ "скористатися найсвіжішими здобутками заснованих на серверах технологій, "
-#~ "які тільки доступні у середовищі із відкритим кодом."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Manage your system simply with Cockpit's powerful, modern interface. View "
-#~ "and monitor system performance and status, and deploy and manage "
-#~ "container-based services."
-#~ msgstr ""
-#~ "Керувати вашою системою дуже просто за допомогою потужного і сучасного "
-#~ "інтерфейсу Cockpit. Ви можете переглядати і спостерігати за швидкодією і "
-#~ "станом системи, розгортати служби на основі контейнерів і керувати ними."
-
-#~ msgctxt "Release|"
-#~ msgid "Server Roles"
-#~ msgstr "Ролі сервера"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "There's no need to set up your server from scratch when you use server "
-#~ "roles. Server roles plug into your Fedora Server system, providing a well-"
-#~ "integrated service on top of the Fedora Server platform. Deploy and "
-#~ "manage these prepared roles simply using the Rolekit tool."
-#~ msgstr ""
-#~ "Якщо ви використовуєте ролі сервера, немає потреби у налаштовуванні "
-#~ "сервера з нуля. Ролі сервера вбудовано до вашої системи Fedora Server — "
-#~ "вони надають у ваше розпорядження добре інтегровану службу над платформою "
-#~ "Fedora Server. Розгортайте і керуйте цими заздалегідь приготованими "
-#~ "ролями за допомогою інструментів Rolekit."
-
-#~ msgctxt "Release|"
-#~ msgid "Database Services"
-#~ msgstr "Служби баз даних"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora Server brings with it an enterprise-class, scalable database "
-#~ "server powered by the open-source PostgreSQL project."
-#~ msgstr ""
-#~ "Fedora Server може працювати як масштабований сервер бази даних "
-#~ "промислового класу на основі проекту з відкритим кодом PostgreSQL."
-
-#~ msgctxt "Release|"
-#~ msgid "Complete Enterprise Domain Solution"
-#~ msgstr "Повноцінне промислове рішення для домену"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Level up your Linux network with advanced identity management, DNS, "
-#~ "certificate services, Windows(TM) domain integration throughout your "
-#~ "environment with FreeIPA, the engine that drives Fedora Server's Domain "
-#~ "Controller role."
-#~ msgstr ""
-#~ "Розширте можливості вашої мережі Linux за допомогою удосконаленого "
-#~ "керування профілями, DNS, служб сертифікації, інтеграції доменів Windows™ "
-#~ "у всьому середовищі, скориставшись FreeIPA, рушієм, який забезпечує "
-#~ "роботу ролі контролера домену для Сервера Fedora."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "“The Docker Role for Fedora Server was simple and fast to install so that "
-#~ "you can run your Docker images. This makes a great testbed for beginners "
-#~ "and experts with docker so that they can develop their applications on "
-#~ "the fly.”"
-#~ msgstr ""
-#~ "«Роль Docker для Fedora Server просто і швидко встановити — і ви одразу "
-#~ "можете запускати ваші образи Docker. Це надає у розпорядження початківців "
-#~ "і експертів чудову тестову платформу із docker. Можна розробляти програми "
-#~ "на льоту.»"
-
-#~ msgctxt "Release|"
-#~ msgid "</p><p align=right> ― <em>John Unland, "
-#~ msgstr "</p><p align=right> ― <em>Джон Анленд (John Unland), "
-
-#~ msgctxt "Release|"
-#~ msgid "Information Systems Student"
-#~ msgstr "Студент спеціальності «Інформаційні системи»"
-
-#~ msgctxt "Release|"
-#~ msgid "silverblue"
-#~ msgstr "silverblue"
-
-#~ msgctxt "Release|"
-#~ msgid "emerging"
-#~ msgstr "нові редакції"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Silverblue"
-#~ msgstr "Fedora Silverblue"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "An extremely stable and reliable desktop operating system, excellent for "
-#~ "developers and for those using container-focused workflows."
-#~ msgstr ""
-#~ "Надзвичайно стабільна і надійна операційна система для робочих станцій, "
-#~ "ідеально для розробників і тих, хто використовує робочі процеси із "
-#~ "акцентом на контейнеризації."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Silverblue is a variant of Fedora Workstation. It looks, feels and "
-#~ "behaves like a regular desktop operating system, and the experience is "
-#~ "similar to what you find with using a standard Fedora Workstation."
-#~ msgstr ""
-#~ "Silverblue є варіантом Fedora Workstation. Система виглядає, працює і "
-#~ "поводиться як звичайна операційна система для робочих станцій — робота у "
-#~ "ній повністю подібна до роботи у стандартній системі Fedora Workstation."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "However, unlike other operating systems, Silverblue has reprovisionable "
-#~ "infrastructure with anti-hysteresis properties. This means that every "
-#~ "installation is identical to every other installation of the same "
-#~ "version. The operating system that is on disk is exactly the same from "
-#~ "one machine to the next, and it never changes as it is used."
-#~ msgstr ""
-#~ "Втім, на відміну від інших операційних систем, у Silverblue має незмінну "
-#~ "інфраструктуру із антигістерезисними властивостями. Це означає, що усі "
-#~ "встановлення певної версії системи є ідентичними. Операційна система на "
-#~ "диску є абсолютно однаковою на усіх комп'ютерах, вона ніколи не "
-#~ "змінюється у процесі використання."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Silverblue’s design is intended to make it more stable, less prone to "
-#~ "bugs, and easier to test and develop. The design also makes it an "
-#~ "excellent platform for containerized applications as well as container-"
-#~ "based software development. In each case, applications and containers are "
-#~ "kept separate from the host system, improving stability and reliability."
-#~ msgstr ""
-#~ "Побудова Silverblue сприяє стабільності, меншій вразливості та простоті у "
-#~ "тестуванні та розробці системи. Крім того, така побудова системи робить "
-#~ "її чудовою платформою для контейнеризованих програм, а також розробки "
-#~ "програмного забезпечення на основі технологій контейнеризації. Програми і "
-#~ "контейнери є відокремленими від основної системи, що підвищує її "
-#~ "стабільність та надійність."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Silverblue’s core technologies have some other helpful features. OS "
-#~ "updates are fast and there’s no waiting around for them to install: just "
-#~ "reboot as normal to start using the next version. With Silverblue, it is "
-#~ "also possible to roll back to the previous version of the operating "
-#~ "system, if something goes wrong."
-#~ msgstr ""
-#~ "У базових технологіях Silverblue закладено і деякі інші корисні "
-#~ "можливості. Оновлення операційної системи є швидким — вам не доведеться "
-#~ "чекати на встановлення нових пакунків: просто перезавантажте систему для "
-#~ "того, щоб почати користуватися новою версією. Крім того, у Silverblue "
-#~ "можна повернутися до попередньої версії операційної системи, якщо "
-#~ "виникнуть якісь негаразди."
-
-#~ msgctxt "Release|"
-#~ msgid "kde"
-#~ msgstr "kde"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora KDE Plasma Desktop"
-#~ msgstr "Стільниця Плазми KDE Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid "A complete, modern desktop built using the KDE Plasma Desktop."
-#~ msgstr "Повноцінне сучасне середовище на основі стільниці Плазма KDE."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Fedora KDE Plasma Desktop Edition is a powerful Fedora-based "
-#~ "operating system utilizing the KDE Plasma Desktop as the main user "
-#~ "interface."
-#~ msgstr ""
-#~ "Варіант Fedora із стільницею Плазми KDE є потужною операційною системою "
-#~ "на основі Fedora, де використано основний інтерфейс стільниці Плазми KDE."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora KDE Plasma Desktop comes with many pre-selected top quality "
-#~ "applications that suit all modern desktop use cases - from online "
-#~ "communication like web browsing, instant messaging and electronic mail "
-#~ "correspondence, through multimedia and entertainment, to an advanced "
-#~ "productivity suite, including office applications and enterprise grade "
-#~ "personal information management."
-#~ msgstr ""
-#~ "До складу Стільниці Плазми KDE Fedora включено багато високоякісних "
-#~ "програм, за допомогою яких можна виконувати усі сучасні завдання для "
-#~ "робочої станції — від обміну даними, зокрема роботи у інтернеті, обміну "
-#~ "повідомленнями та повідомленнями електронної пошти; відтворення "
-#~ "мультимедійних даних та розваг до власного комплекту офісних програм та "
-#~ "комплексу високоякісних програм для керування особистими даними."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "All KDE applications are well integrated, with a similar look and feel "
-#~ "and an easy to use interface, accompanied by an outstanding graphical "
-#~ "appearance."
-#~ msgstr ""
-#~ "Усі програми KDE добре інтегровано між собою, вони мають однаковий вигляд "
-#~ "і поведінку, простий у користуванні інтерфейс та чудовий зовнішній вигляд."
-
-#~ msgctxt "Release|"
-#~ msgid "xfce"
-#~ msgstr "xfce"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Xfce Desktop"
-#~ msgstr "Стільниця Xfce Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid "A complete, well-integrated Xfce Desktop."
-#~ msgstr "Повноцінне, добре інтегроване середовище Xfce."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Fedora Xfce spin showcases the Xfce desktop, which aims to be fast "
-#~ "and lightweight, while still being visually appealing and user friendly."
-#~ msgstr ""
-#~ "До складу цієї збірки Fedora включено середовище Xfce, яке намагається — "
-#~ "залишатись швидким та легким, при цьому мати привабливий вигляд та бути "
-#~ "зручним для використання."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora Xfce is a full-fledged desktop using the freedesktop.org standards."
-#~ msgstr ""
-#~ "Fedora Xfce — повноцінне графічне середовище, створене на основі "
-#~ "рекомендацій ініціативної групи freedesktop.org."
-
-#~ msgctxt "Release|"
-#~ msgid "lxqt"
-#~ msgstr "lxqt"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora LXQt Desktop"
-#~ msgstr "Стільниця LXQt Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid "A lightweight, well-integrated LXQt desktop environment."
-#~ msgstr "Невибагливе, добре інтегроване стільничне середовище LXQt."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora LXQt provides a lightweight, well-integrated LXQt desktop "
-#~ "environment. In addition to LXQt itself it provides a small, well "
-#~ "selected collection of applications like the QupZilla browser, which "
-#~ "combines Chromium's rendering engine with a nice Qt experience. Other "
-#~ "applications include the Trojita mail client, the qBittorrent client, the "
-#~ "Yarock music player and a set of some more commonly used applications. As "
-#~ "all applications use the same Qt5 toolkit and the Breeze theme known from "
-#~ "KDE, the desktop provides a unified and well-integrated style and "
-#~ "theming. In addition breeze-gtk is provided to allow the user to "
-#~ "integrate GTK applications too."
-#~ msgstr ""
-#~ "LXQt Fedora LXQt — невибагливе до ресурсів добре інтегроване стільничне "
-#~ "середовище LXQt. Окрім самого LXQt, до набору програм включено ретельно "
-#~ "відібрані програми, зокрема браузер QupZilla, у якому поєднано рушій "
-#~ "Chromium та чудову оболонку на основі Qt. Серед інших програм поштовий "
-#~ "клієнт Trojita, клієнт мереж торентів qBittorrent, програма для "
-#~ "відтворення музики Yarock та набір загальновживаних програм. Оскільки в "
-#~ "усіх програмах використовується однаковий інструмент побудови інтерфейсу "
-#~ "на основі Qt5 та тема Breeze, відома з KDE, стільниця є добре "
-#~ "інтегрованою за стилем і темою. Крім того, до середовища включено засоби "
-#~ "breeze-gtk, які допомагають інтегрувати до нього і програми на основі "
-#~ "бібліотек GTK."
-
-#~ msgctxt "Release|"
-#~ msgid "mate"
-#~ msgstr "друг"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora MATE-Compiz Desktop"
-#~ msgstr "Стільниця MATE-Compiz Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid "A classic Fedora Desktop with an additional 3D Windows Manager."
-#~ msgstr ""
-#~ "Класична стільниця Fedora із додатковим просторовим засобом керування "
-#~ "вікнами."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The MATE Compiz spin bundles MATE Desktop with Compiz Fusion. MATE "
-#~ "Desktop is a lightweight, powerful desktop designed with productivity and "
-#~ "performance in mind. The default windows manager is Marco which is usable "
-#~ "for all machines and VMs. Compiz Fusion is a beautiful 3D windowing "
-#~ "manager with Emerald and GTK+ theming."
-#~ msgstr ""
-#~ "У збірці MATE Compiz поєднано стільничне середовище MATE та Compiz "
-#~ "Fusion. Стільничне середовище MATE є невибагливим до ресурсів, потужним "
-#~ "стільничним середовищем, створеним для ефективної та швидкісної роботи. "
-#~ "Типовим засобом керування вікнами є Marco, програма, яка може працювати "
-#~ "на усіх комп’ютерах і у віртуальних машинах. Compiz Fusion — красивий "
-#~ "інструмент для керування вікнами з просторовими ефектами з обрамленням "
-#~ "вікон Emerald та темами GTK."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "If you want a powerful, lightweight Fedora desktop with 3D eyecandy you "
-#~ "should definitely try the MATE-Compiz spin."
-#~ msgstr ""
-#~ "Якщо вам потрібне потужна і невибаглива до ресурсів робоча станція на "
-#~ "Fedora з приємними просторовими ефектами, вам обов’язково слід спробувати "
-#~ "збірку з MATE Compiz."
-
-#~ msgctxt "Release|"
-#~ msgid "cinnamon"
-#~ msgstr "cinnamon"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Cinnamon Desktop"
-#~ msgstr "Стільниця Fedora Cinnamon"
-
-#~ msgctxt "Release|"
-#~ msgid "A modern desktop featuring traditional Gnome user experience."
-#~ msgstr "Сучасне середовище із традиційними елементами Gnome."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Cinnamon is a Linux desktop which provides advanced innovative features "
-#~ "and a traditional user experience. The desktop layout is similar to Gnome "
-#~ "2. The underlying technology is forked from Gnome Shell. The emphasis is "
-#~ "put on making users feel at home and providing them with an easy to use "
-#~ "and comfortable desktop experience."
-#~ msgstr ""
-#~ "Cinnamon — робоче середовище Linux, у якому поєднуються сучасні "
-#~ "інноваційні можливості і традиційні принципи роботи. Компонування "
-#~ "стільниці подібне до Gnome 2. Базові технології запозичено з Gnome Shell. "
-#~ "Акцент зроблено на забезпеченні звичайних принципів роботи комфортного і "
-#~ "простого у користуванні середовища."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Cinnamon is a popular desktop alternative to Gnome 3 and this spin "
-#~ "provides the option to quickly try and install this desktop."
-#~ msgstr ""
-#~ "Cinnamon — популярна альтернатива Gnome 3 у спектрі робочих середовищ. "
-#~ "Цей варіант операційної системи є простим і швидким способом встановити "
-#~ "відповідне робоче середовище."
-
-#~ msgctxt "Release|"
-#~ msgid "lxde"
-#~ msgstr "lxde"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora LXDE Desktop"
-#~ msgstr "Стільниця LXDE Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid "A light, fast, less-resource hungry desktop environment."
-#~ msgstr "Невибагливе до ресурсів, швидке робоче середовище."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "LXDE, the \"Lightweight X11 Desktop Environment\", is an extremely fast, "
-#~ "performant, and energy-saving desktop environment. It maintained by an "
-#~ "international community of developers and comes with a beautiful "
-#~ "interface, multi-language support, standard keyboard shortcuts and "
-#~ "additional features like tabbed file browsing."
-#~ msgstr ""
-#~ "LXDE (скорочення від \"Lightweight X11 Desktop Environment\" або «Легке "
-#~ "стільничне середовище X11») — дуже швидке, невибагливе та "
-#~ "енергозаощадливе робоче середовище. Супровід цього середовища "
-#~ "здійснюється міжнародною спільнотою розробників, воно постачається з "
-#~ "чудовим інтерфейсом, перекладами багатьма мовами, передбачено стандартні "
-#~ "клавіатурні скорочення та додаткові можливості, зокрема перегляд файлів у "
-#~ "окремих вкладках вікна."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "LXDE is not designed to be powerful and bloated, but to be usable and "
-#~ "slim. A main goal of LXDE is to keep computer resource usage low. It is "
-#~ "especially designed for computers with low hardware specifications like "
-#~ "netbooks, mobile devices (e.g. MIDs) or older computers."
-#~ msgstr ""
-#~ "LXDE не є таким потужним і різнобічним які інші середовища, — це "
-#~ "середовище є просто придатним до користування та позбавленим зайвих "
-#~ "елементів. Основним призначенням LXDE є не навантажувати ресурси "
-#~ "комп’ютера. Це середовище спеціально розроблено для комп’ютерів з "
-#~ "обмеженою потужністю, зокрема нетбуків, мобільних пристроїв (інтернет-"
-#~ "планшетів) та застарілих стаціонарних чи портативних комп’ютерів."
-
-#~ msgctxt "Release|"
-#~ msgid "soas"
-#~ msgstr "soas"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora SoaS Desktop"
-#~ msgstr "Стільниця SoaS Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid "Discover. Reflect. Share. Learn."
-#~ msgstr "Відкривай. Реагуй. Ділись. Навчайся."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Sugar on a Stick is a Fedora-based operating system featuring the award-"
-#~ "winning Sugar Learning Platform and designed to fit on an ordinary USB "
-#~ "thumbdrive (\"stick\")."
-#~ msgstr ""
-#~ "Sugar on a Stick — операційна система на основі Fedora, у якій ви зможете "
-#~ "скористатися відомою навчальною платформою Sugar. Систему створено таким "
-#~ "чином, щоб вона могла вміститися на звичайний диск USB («флешку»)."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Sugar sets aside the traditional “office-desktop” metaphor, presenting a "
-#~ "child-friendly graphical environment. Sugar automatically saves your "
-#~ "progress to a \"Journal\" on your stick, so teachers and parents can "
-#~ "easily pull up \"all collaborative web browsing sessions done in the past "
-#~ "week\" or \"papers written with Daniel and Sarah in the last 24 hours\" "
-#~ "with a simple query rather than memorizing complex file/folder "
-#~ "structures. Applications in Sugar are known as Activities, some of which "
-#~ "are described below."
-#~ msgstr ""
-#~ "Sugar лежить поза межами звичайної концепції офісної робочої станції, "
-#~ "надаючи у розпорядження користувача зручне для дітей графічне середовище. "
-#~ "Sugar автоматично зберігає дані щодо поступу навчання до журналу на "
-#~ "портативному диску, отже вчителі і батьки можуть отримати «усі сеанси "
-#~ "спільного перегляду інтернету за останній тиждень» або «тексти, написані "
-#~ "разом із Данилом і Тетяною у останні 24 години» за допомогою простого "
-#~ "запиту, без запам’ятовування складної структури тек і файлів."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "It is now deployable for the cost of a stick rather than a laptop; "
-#~ "students can take their Sugar on a Stick thumbdrive to any machine - at "
-#~ "school, at home, at a library or community center - and boot their "
-#~ "customized computing environment without touching the host machine’s hard "
-#~ "disk or existing system at all."
-#~ msgstr ""
-#~ "Тепер для запуску системи достатньо просто мати флешку, мати ноутбук "
-#~ "необов’язково. Учні можуть скористатися своїм Sugar on a Stick "
-#~ "(«льодяником на паличці») на будь-якому комп’ютері: у школі, вдома, у "
-#~ "бібліотеці чи громадському центрі. Вони можуть завантажити налаштоване "
-#~ "під них середовище не вносячи ніяких змін на жорсткий диск основної "
-#~ "системи комп’ютера та у наявну на ньому систему взагалі."
-
-#~ msgctxt "Release|"
-#~ msgid "i3"
-#~ msgstr "i3"
-
-#~ msgctxt "Release|"
-#~ msgid "Simplicity over Complexity"
-#~ msgstr "Простота над складністю"
-
-#~ msgctxt "Release|"
-#~ msgid "The Fedora i3 Spin provides the popular i3 tiling window manager."
-#~ msgstr ""
-#~ "Збірка Fedora i3 надає у ваше розпорядження популярну систему керування "
-#~ "вікнами із мозаїчністю i3."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "It makes i3 accessible and appealing to both novices and advanced users "
-#~ "who prefer not to use a mouse, touchpad, or other pointing device to "
-#~ "interact with their environment. Featuring lightweight applications for "
-#~ "web browsing, text editing, and media playback, the Fedora i3 Spin offers "
-#~ "a complete experience with a minimalist user interface."
-#~ msgstr ""
-#~ "Ця збірка робить i3 доступним і привабливим для початківців і досвідчених "
-#~ "користувачів, які не хочуть постійно використовувати мишу, сенсорну "
-#~ "панель або інший координатний пристрій для взаємодії із обчислювальним "
-#~ "середовищем. До складу збірки включено невибагливі до ресурсів програми "
-#~ "для перегляду інтернету, редагування текстів та відтворення "
-#~ "мультимедійних даних. Збірка Fedora i3 пропонує вам повноцінне середовище "
-#~ "із мінімалістичним інтерфейсом користувача."
-
-#~ msgctxt "Release|"
-#~ msgid "astronomy"
-#~ msgstr "астрономія"
-
-#~ msgctxt "Release|"
-#~ msgid "labs"
-#~ msgstr "лабораторії"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Astronomy"
-#~ msgstr "Астрономічна Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Powerful completely open-source and free tool for amateurs and "
-#~ "professionals."
-#~ msgstr ""
-#~ "Потужний і повністю відкритий та безкоштовний інструмент для аматорів і "
-#~ "професіоналів."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora Astronomy brings a complete open source toolchain to both amateur "
-#~ "and professional astronomers."
-#~ msgstr ""
-#~ "Fedora Astronomy — повністю відкритий набір інструментів для астрономів-"
-#~ "аматорів та професіоналів."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Spin provides the Fedora KDE desktop enhanced with a complete "
-#~ "scientific Python environment and the AstrOmatic software for data "
-#~ "analysis. KStars was added to provide a full featured astrophotography "
-#~ "tool. As KStars uses the INDI library to control equipment, various "
-#~ "telescopes, cameras etc. are supported. Summarized, Fedora Astronomy "
-#~ "provides a complete set of software, from the observation planning to the "
-#~ "final results."
-#~ msgstr ""
-#~ "У цьому варіанті дистрибутива можливості середовища Fedora KDE розширено "
-#~ "повноцінним науковим середовищем Python та програмним забезпеченням "
-#~ "AstrOmatic, призначеним для аналізу даних. До набору пакунків додано "
-#~ "KStars, програму, у якій реалізовано повноцінні інструменти астрографії. "
-#~ "Оскільки у KStars використано бібліотеку INDI, ви зможете керувати "
-#~ "різноманітним астрономічним обладнанням, зокрема телескопами і "
-#~ "фотоапаратами, за допомогою комп’ютера. Загалом, Fedora Astronomy є "
-#~ "повноцінним набором астрономічного програмного забезпечення, за допомогою "
-#~ "якого можна виконувати повний спектр завдань, від планування "
-#~ "спостереження до аналізу результатів."
-
-#~ msgctxt "Release|"
-#~ msgid "design_suite"
-#~ msgstr "design_suite"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Design Suite"
-#~ msgstr "Дизайнерський комплекс Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Visual design, multimedia production, and publishing suite of free and "
-#~ "open source creative tools."
-#~ msgstr ""
-#~ "Наочне конструювання, створення мультимедійних даних та комплект програм "
-#~ "для приготування матеріалів для друку — усе це у наборі вільних "
-#~ "інструментів для творчості з відкритим кодом."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Looking for a ready-to-go desktop environment brimming with free and open "
-#~ "source multimedia production and publishing tools? Try the Design Suite, "
-#~ "a Fedora Spin created by designers, for designers."
-#~ msgstr ""
-#~ "Шукаєте робоче середовище з вільними програмами з відкритим кодом для "
-#~ "обробки і приготування до оприлюднення мультимедійних даних? Щоб все було "
-#~ "готове для реалізації ваших творчих задумів? Спробуйте «Дизайнерський "
-#~ "набір», варіант Fedora, створений дизайнерами для дизайнерів."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Design Suite includes the favorite tools of the Fedora Design Team. "
-#~ "These are the same programs we use to create all the artwork that you see "
-#~ "within the Fedora Project, from desktop backgrounds to CD sleeves, web "
-#~ "page designs, application interfaces, flyers, posters and more. From "
-#~ "document publication to vector and bitmap editing or 3D modeling to photo "
-#~ "management, the Design Suite has an application for you — and you can "
-#~ "install thousands more from the Fedora universe of packages."
-#~ msgstr ""
-#~ "До дизайнерського комплекту (Design Suite) включено вибрані Командою "
-#~ "дизайнерів Fedora інструменти. Це ті самі програми, якими ми користуємося "
-#~ "для створення усіх художніх елементів Проєкту Fedora, від фонових "
-#~ "зображень стільниці до обкладинок компакт-дисків, графічних елементів "
-#~ "вебсторінок, інтерфейсів програм, буклетів, плакатів тощо. Від друку "
-#~ "документів до редагування векторних і растрових зображень або "
-#~ "просторового моделювання та керування фотоальбомом, у Design Suite є усі "
-#~ "потрібні програми. Ви також можете встановити тисячі інших програм зі "
-#~ "всесвіту пакунків Fedora."
-
-#~ msgctxt "Release|"
-#~ msgid "games"
-#~ msgstr "ігри"
-
-#~ msgid "Fedora Games"
-#~ msgstr "Ігри Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "A collection and perfect show-case of the best games available in Fedora."
-#~ msgstr "Збірка найкращих ігор, якими можна погратися у Fedora."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Fedora Games spin offers a perfect showcase of the best games "
-#~ "available in Fedora. The included games span several genres, from first-"
-#~ "person shooters to real-time and turn-based strategy games to puzzle "
-#~ "games."
-#~ msgstr ""
-#~ "У ігровій збірці Fedora ви зможете скористатися чудовим набором з "
-#~ "найкращих ігор, які можна встановити зі сховищ Fedora Включені ігри "
-#~ "належать до декількох жанрів, від стрілялок від першої особи до "
-#~ "інтерактивних та покрокових стратегічних ігор і складанок."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Not all the games available in Fedora are included on this spin, but "
-#~ "trying out this spin will give you a fair impression of Fedora's ability "
-#~ "to run great games."
-#~ msgstr ""
-#~ "До цієї збірки включено не всі ігри Fedora, але за допомогою цієї збірки "
-#~ "ви зможете скласти враження щодо можливості грати у чудові ігри за "
-#~ "допомогою Fedora."
-
-#~ msgctxt "Release|"
-#~ msgid "python"
-#~ msgstr "python"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Python Classroom"
-#~ msgstr "Fedora — класна кімната Python"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "A classroom lab for teaching the Python programming language to students"
-#~ msgstr "Класна кімната для навчання студентів мови програмування Python"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "One of the benefits of Fedora for Python developers is the ease of "
-#~ "setting up Python development. The Fedora Python Classroom Lab makes it "
-#~ "even easier for teachers and instructors to use Fedora in their "
-#~ "classrooms or workshops. Ready to use operating system with important "
-#~ "stuff pre-installed - either with GNOME or as a headless environment for "
-#~ "Docker or Vagrant. Teach Python on Fedora, with Fedora, using the stuff "
-#~ "you love: IPython, Jupyter Notebook, multiple Pythons, virtualenvs, tox, "
-#~ "git and more"
-#~ msgstr ""
-#~ "Однією з переваг Fedora для розробників мовою Python є простота "
-#~ "налаштовування середовища для розробки мовою Python. Лабораторія Класної "
-#~ "кімнати Python Fedora спрощує використання Fedora у класних кімнатах і "
-#~ "майстернях для викладачів і лаборантів. Це готова до використання "
-#~ "операційна система із попередньо встановленими усіма важливими "
-#~ "компонентами, середовище GNOME або бездисплейне середовище для Docker або "
-#~ "Vagrant. Вивчайте Python у Fedora, за допомогою Fedora, із використанням "
-#~ "улюблених інструментів: IPython, Записника Jupyter, декількох Python-ів, "
-#~ "віртуальних середовищ, tox, git та інших засобів."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Fedora Python Classroom Lab comes in 3 variants. Either you can run "
-#~ "it in graphical mode with GNOME, or you can virtualize it with Vagrant or "
-#~ "run it in a Docker container. You choose what fits your teaching "
-#~ "environment the best."
-#~ msgstr ""
-#~ "Класна кімната Python Fedora постачається у 3 варіантах. Ви можете "
-#~ "працювати або у графічному режимі середовища GNOME, або у віртуальному "
-#~ "середовищі Vagrant, або у контейнері Docker. Виберіть той з варіантів, "
-#~ "який найліпше пасує до ваших потреб."
-
-#~ msgctxt "Release|"
-#~ msgid "robotics"
-#~ msgstr "робототехніка"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Robotics Suite"
-#~ msgstr "Робототехнічний комплекс Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "A wide variety of free and open robotics software packages for beginners "
-#~ "and experts in robotics."
-#~ msgstr ""
-#~ "Широкий діапазон робототехнічних пакунків вільного програмного "
-#~ "забезпечення з відкритим кодом для початківців та експертів у "
-#~ "робототехніці."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Fedora Robotics spin provides a wide variety of free and open "
-#~ "robotics software packages. These range from hardware accessory libraries "
-#~ "for the Hokuyo laser scanners or Katana robotic arm to software "
-#~ "frameworks like Fawkes or Player and simulation environments such as "
-#~ "Stage and RoboCup Soccer Simulation Server 2D/3D. It also provides a "
-#~ "ready to use development environment for robotics including useful "
-#~ "libraries such as OpenCV computer vision library, Festival text to speech "
-#~ "system and MRPT."
-#~ msgstr ""
-#~ "Збірку Fedora Robotics («Робототехніка») складено з широкого діапазону "
-#~ "вільних пакунків з відкритим кодом, пов’язаних з робототехнікою. Серед "
-#~ "цих пакунків бібліотеки доступу до лазерних сканерів Hokuyo та "
-#~ "роботизованої руки Katana, а також програмні системи, зокрема Fawkes та "
-#~ "Player. Крім того, включено середовища імітації, зокрема Stage та RoboCup "
-#~ "Soccer Simulation Server 2D/3D. Також передбачено готове до використання "
-#~ "середовище розробки для робототехніки, до якого зокрема включено корисні "
-#~ "бібліотеки, зокрема бібліотеку комп’ютеризованого зору OpenCV, систему "
-#~ "синтезу мовлення з тексту Festival та MRPT."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Robotics spin is targeted at people just discovering their interest "
-#~ "in robotics as well as experienced roboticists. For the former we provide "
-#~ "a readily usable simulation environment with an introductory hands-on "
-#~ "demonstration, and for the latter we provide a full development "
-#~ "environment, to be used immediately."
-#~ msgstr ""
-#~ "Збірку «Робототехніка» призначено для тих, хто виявляє інтерес до "
-#~ "робототехніки, а також для досвідчених фахівців з робототехніки. Для "
-#~ "перших передбачено просте у користуванні середовище імітації з "
-#~ "демонстраціями початкового рівня. Фахівці ж зможуть знайти у збірці "
-#~ "повноцінне середовище розробки, яким можна користуватися без будь-яких "
-#~ "додаткових маніпуляцій."
-
-#~ msgctxt "Release|"
-#~ msgid "scientific"
-#~ msgstr "наукові"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Scientific"
-#~ msgstr "Fedora Scientific"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "A bundle of open source scientific and numerical tools used in research."
-#~ msgstr ""
-#~ "Комплект наукових та обчислювальних дослідницьких інструментів із "
-#~ "відкритим кодом."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Wary of reinstalling all the essential tools for your scientific and "
-#~ "numerical work? The answer is here. Fedora Scientific Spin brings "
-#~ "together the most useful open source scientific and numerical tools atop "
-#~ "the goodness of the KDE desktop environment."
-#~ msgstr ""
-#~ "Втомилися перевстановлювати критично важливі інструменти для вашої "
-#~ "наукової та обчислювальної роботи? Ми маємо готове рішення. Збірка Fedora "
-#~ "Scientific поєднує у собі найкорисніші наукові та обчислювальні "
-#~ "інструменти із відкритим кодом на основі усіх переваг стільничного "
-#~ "середовища KDE."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "Fedora Scientific currently ships with numerous applications and "
-#~ "libraries. These range from libraries such as the GNU Scientific library, "
-#~ "the SciPy libraries, tools like Octave and xfig to typesetting tools like "
-#~ "Kile and graphics programs such as Inkscape. The current set of packages "
-#~ "include an IDE, tools and libraries for programming in C, C++, Python, "
-#~ "Java and R. Also included along with are libraries for parallel computing "
-#~ "such as the OpenMPI and OpenMP. Tools for typesetting, writing and "
-#~ "publishing are included."
-#~ msgstr ""
-#~ "Поточна версія Fedora Scientific постачається із численними програмами та "
-#~ "бібліотеками. Діапазон їх є значним: від бібліотек, подібних до "
-#~ "бібліотеки GNU Scientific, бібліотек SciPy, інструментів, подібних до "
-#~ "Octave та xfig, до програм для верстання, подібних до Kile, і програм для "
-#~ "роботи з графікою, подібних до Inkscape. До поточного набору пакунків "
-#~ "включено комплексні середовища для розробки, інструменти та бібліотеки "
-#~ "для програмування мовами C, C++, Python, Java та R. Також до дистрибутива "
-#~ "включено бібліотеки для паралельного обчислення, зокрема OpenMPI та "
-#~ "OpenMP. Частиною дистрибутива також є програми для верстання, написання "
-#~ "текстів та приготування текстів до друку."
-
-#~ msgctxt "Release|"
-#~ msgid "security"
-#~ msgstr "безпека"
-
-#~ msgctxt "Release|"
-#~ msgid "Fedora Security Lab"
-#~ msgstr "Лабораторія безпеки Fedora"
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "A safe test environment to work on security auditing, forensics, system "
-#~ "rescue and teaching security testing methodologies."
-#~ msgstr ""
-#~ "Безпечне тестове середовище для вивчення питань захисту даних, судової "
-#~ "експертизи, відновлення системи та навчання методології захисту даних."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The Fedora Security Lab provides a safe test environment to work on "
-#~ "security auditing, forensics, system rescue and teaching security testing "
-#~ "methodologies in universities and other organizations."
-#~ msgstr ""
-#~ "Fedora Security Lab — безпечне тестове середовище для вивчення питань "
-#~ "захисту даних, судової експертизи, відновлення системи та навчання "
-#~ "методології захисту даних у навчальних та інших закладах."
-
-#~ msgctxt "Release|"
-#~ msgid ""
-#~ "The spin is maintained by a community of security testers and developers. "
-#~ "It comes with the clean and fast Xfce Desktop Environment and a "
-#~ "customized menu that provides all the instruments needed to follow a "
-#~ "proper test path for security testing or to rescue a broken system. The "
-#~ "Live image has been crafted to make it possible to install software while "
-#~ "running, and if you are running it from a USB stick created with LiveUSB "
-#~ "Creator using the overlay feature, you can install and update software "
-#~ "and save your test results permanently."
-#~ msgstr ""
-#~ "Створенням і підтриманням у належному стані цієї збірки займається "
-#~ "спільнота тестерів і розробників програмного забезпечення для захисту "
-#~ "системи. Збірка постачається з простим і швидким стільничним середовищем "
-#~ "Xfce та придатним до налаштовування меню, у якому передбачено всі "
-#~ "інструменти для належного тестування захисту та відновлення пошкоджених "
-#~ "систем. Спільнотою збірки створено образ портативної системи, у якому "
-#~ "передбачено встановлення програмного забезпечення під час його роботи. "
-#~ "Якщо запустити цей образ з флеш-носія USB, створеного за допомогою "
-#~ "LiveUSB Creator з можливістю накладання змін, ви зможете встановлювати і "
-#~ "оновлювати програмне забезпечення, зберігаючи внесені зміни для наступних "
-#~ "запусків системи."
-
-#~ msgctxt "[1].category"
-#~ msgid "product"
-#~ msgstr "продукт"
-
-#~ msgctxt "[5].category"
-#~ msgid "spins"
-#~ msgstr "збірки"
-
-#~ msgctxt "[6].category"
-#~ msgid "spins"
-#~ msgstr "збірки"
-
-#~ msgctxt "[7].category"
-#~ msgid "spins"
-#~ msgstr "збірки"
-
-#~ msgid ""
-#~ "https://spins.fedoraproject.org/static/images/screenshots/screenshot-"
-#~ "cinnamon.jpg"
-#~ msgstr ""
-#~ "https://spins.fedoraproject.org/static/images/screenshots/screenshot-"
-#~ "cinnamon.jpg"
-
-#~ msgctxt "[8].category"
-#~ msgid "spins"
-#~ msgstr "збірки"
-
-#~ msgid ""
-#~ "https://spins.fedoraproject.org/static/images/screenshots/screenshot-"
-#~ "lxde.jpg"
-#~ msgstr ""
-#~ "https://spins.fedoraproject.org/static/images/screenshots/screenshot-"
-#~ "lxde.jpg"
-
-#~ msgctxt "[9].category"
-#~ msgid "spins"
-#~ msgstr "збірки"
-
-#~ msgctxt "[11].category"
-#~ msgid "labs"
-#~ msgstr "лабораторії"
-
-#~ msgctxt "[12].category"
-#~ msgid "labs"
-#~ msgstr "лабораторії"
-
-#~ msgctxt "[13].category"
-#~ msgid "labs"
-#~ msgstr "лабораторії"
-
-#~ msgctxt "[14].category"
-#~ msgid "labs"
-#~ msgstr "лабораторії"
-
-#~ msgctxt "[15].category"
-#~ msgid "labs"
-#~ msgstr "лабораторії"
-
-#~ msgctxt "[16].category"
-#~ msgid "labs"
-#~ msgstr "лабораторії"

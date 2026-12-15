@@ -31,7 +31,7 @@ class RestoreJob : public QObject
 {
     Q_OBJECT
 public:
-    explicit RestoreJob(const QString &where, QObject *parent);
+    RestoreJob(const QString &where, const QString &serial, quint64 size, QObject *parent);
 
 signals:
 
@@ -44,6 +44,9 @@ private:
 
     std::unique_ptr<WinDiskManagement> m_diskManagement;
     std::unique_ptr<WinDisk> m_disk;
+    QString m_expectedSerial;
+    quint64 m_expectedSize{0};
+    quint32 m_index{0};
 };
 
 #endif // RESTOREJOB_H

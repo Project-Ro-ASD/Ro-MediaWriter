@@ -38,7 +38,6 @@ QtObject {
     
     enum Page {
         MainPage,
-        VersionPage,
         DrivePage,
         DownloadPage,
         RestorePage
@@ -47,9 +46,6 @@ QtObject {
     enum Source {
         Product,
         Local,
-        Spins,
-        Labs,
-        Emerging,
         Other
     }
     
@@ -64,7 +60,8 @@ QtObject {
         Finished,
         Failed_Verification,
         Failed_Download,
-        Failed
+        Failed,
+        Paused
     }
     
     enum RestoreStatus {
@@ -73,12 +70,5 @@ QtObject {
         Restoring,
         Restore_Error,
         Restored
-    }
-
-    enum Status {
-        FINAL,
-        RELEASE_CANDIDATE,
-        BETA,
-        ALPHA
     }
 }

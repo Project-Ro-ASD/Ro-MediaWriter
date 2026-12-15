@@ -34,9 +34,60 @@ ApplicationWindow {
     maximumHeight: Math.max(480, units.gridUnit * 25)
 
     property int selectedPage: Units.Page.MainPage
-    property int selectedVersion: Units.Source.Product
     property int selectedOption: Units.MainSelect.Download
     property bool eraseVariant: false
+
+    // The window palette comes from roTheme: the Ro palette outside Ro-ASD (Qt Quick's Fusion
+    // style does not take the application palette), the system palette as is on Ro-ASD.
+    // Only the active and inactive groups: a plain `palette.role` binding sets all three
+    // groups and, evaluated after `palette.disabled.*`, would erase the disabled colours.
+    palette.active.window: roTheme.colors.window
+    palette.inactive.window: roTheme.colors.window
+    palette.active.windowText: roTheme.colors.windowText
+    palette.inactive.windowText: roTheme.colors.windowText
+    palette.active.base: roTheme.colors.base
+    palette.inactive.base: roTheme.colors.base
+    palette.active.alternateBase: roTheme.colors.alternateBase
+    palette.inactive.alternateBase: roTheme.colors.alternateBase
+    palette.active.text: roTheme.colors.text
+    palette.inactive.text: roTheme.colors.text
+    palette.active.button: roTheme.colors.button
+    palette.inactive.button: roTheme.colors.button
+    palette.active.buttonText: roTheme.colors.buttonText
+    palette.inactive.buttonText: roTheme.colors.buttonText
+    palette.active.brightText: roTheme.colors.brightText
+    palette.inactive.brightText: roTheme.colors.brightText
+    palette.active.placeholderText: roTheme.colors.placeholderText
+    palette.inactive.placeholderText: roTheme.colors.placeholderText
+    palette.active.toolTipBase: roTheme.colors.toolTipBase
+    palette.inactive.toolTipBase: roTheme.colors.toolTipBase
+    palette.active.toolTipText: roTheme.colors.toolTipText
+    palette.inactive.toolTipText: roTheme.colors.toolTipText
+    palette.active.highlight: roTheme.colors.highlight
+    palette.inactive.highlight: roTheme.colors.highlight
+    palette.active.highlightedText: roTheme.colors.highlightedText
+    palette.inactive.highlightedText: roTheme.colors.highlightedText
+    palette.active.accent: roTheme.colors.accent
+    palette.inactive.accent: roTheme.colors.accent
+    palette.active.link: roTheme.colors.link
+    palette.inactive.link: roTheme.colors.link
+    palette.active.linkVisited: roTheme.colors.linkVisited
+    palette.inactive.linkVisited: roTheme.colors.linkVisited
+    palette.active.light: roTheme.colors.light
+    palette.inactive.light: roTheme.colors.light
+    palette.active.midlight: roTheme.colors.midlight
+    palette.inactive.midlight: roTheme.colors.midlight
+    palette.active.mid: roTheme.colors.mid
+    palette.inactive.mid: roTheme.colors.mid
+    palette.active.dark: roTheme.colors.dark
+    palette.inactive.dark: roTheme.colors.dark
+    palette.active.shadow: roTheme.colors.shadow
+    palette.inactive.shadow: roTheme.colors.shadow
+    palette.disabled.windowText: roTheme.disabledColors.windowText
+    palette.disabled.text: roTheme.disabledColors.text
+    palette.disabled.buttonText: roTheme.disabledColors.buttonText
+    palette.disabled.placeholderText: roTheme.disabledColors.placeholderText
+    palette.disabled.highlight: roTheme.disabledColors.highlight
     
     StackView {
         id: stackView
@@ -87,26 +138,12 @@ ApplicationWindow {
 
                 StateChangeScript {
                     script: {
-                        //reset of source on versionPage
                         selectedOption = Units.MainSelect.Download
-                        releases.filterSource = 0
                         if (stackView.depth > 1)  {
                             while (stackView.depth != 1) {
                                 stackView.pop()
                             }
                         }
-                    }
-                }
-            },
-            State {
-                name: "versionPage"
-                when: selectedPage == Units.Page.VersionPage
-                PropertyChanges { target: mainWindow; title: qsTr("Ro-ASD releases") }
-                StateChangeScript {
-                    script: {
-                        //state was pushing same page when returing from drivePage
-                        if (stackView.depth <= 1)  
-                            stackView.push("VersionPage.qml")
                     }
                 }
             },
@@ -119,7 +156,13 @@ ApplicationWindow {
                 }
                 StateChangeScript { 
                     script: { 
-                        stackView.push("DrivePage.qml") 
+                        // coming back from the download page (retry after the drive was
+                        // removed): return to the drive page already on the stack
+                        const existing = stackView.find(function(item) { return item.objectName === "drivePage" })
+                        if (existing)
+                            stackView.pop(existing)
+                        else
+                            stackView.push("DrivePage.qml")
                         eraseVariant = false
                     }
                 }

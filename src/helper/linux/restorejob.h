@@ -27,7 +27,7 @@ class RestoreJob : public Job
 {
     Q_OBJECT
 public:
-    explicit RestoreJob(const QString &where);
+    RestoreJob(const QString &where, const QString &serial, quint64 size);
 
 public slots:
     void work() override;

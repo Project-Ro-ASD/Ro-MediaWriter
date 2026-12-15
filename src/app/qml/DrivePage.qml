@@ -25,46 +25,25 @@ import QtQuick.Layouts
 
 Page {
     id: drivePage
+    objectName: "drivePage"
     
     layoutSpacing: units.gridUnit
     text: qsTr("Write Options")
         
     ColumnLayout {
-        id: versionCol
+        id: releaseCol
         visible: selectedOption != Units.MainSelect.Write
 
         Heading {
-            text: qsTr("Version")
+            text: qsTr("Release")
         }
 
-        QQC2.ComboBox {
-            id: versionCombo
+        QQC2.Label {
             Layout.fillWidth: true
-            model: releases.selected.versions
-            textRole: "name"
-            onCurrentIndexChanged: releases.selected.versionIndex = currentIndex
-            Component.onCompleted: {
-                if (releases.selected.version.status != Units.Status.FINAL && releases.selected.versions.length > 1) {
-                    currentIndex++
-                }
-            }
-        }
-    }
-
-    ColumnLayout {
-        id: architectureCol
-        visible: selectedOption != Units.MainSelect.Write
-
-        Heading {
-            text: qsTr("Hardware Architecture")
-        }
-
-        QQC2.ComboBox {
-            id: hwArchCombo
-            Layout.fillWidth: true
-            model: releases.selected.version.variants
-            textRole: "name"
-            onCurrentIndexChanged: releases.selected.version.variantIndex = currentIndex
+            elide: Text.ElideRight
+            text: releases.selected && releases.selected.version
+                ? [releases.selected.version.title, releases.selected.version.channelName, releases.selected.version.dateText].filter(Boolean).join(" · ")
+                : ""
         }
     }
 
@@ -76,38 +55,83 @@ Page {
             text: qsTr("Selected file")
         }
 
-        RowLayout {
-            id: fileCol
+        // An image file can also be dropped here from the file manager (local files only,
+        // the same types as the file dialog).
+        DropArea {
+            id: fileDrop
+            Layout.fillWidth: true
+            Layout.preferredHeight: fileCol.implicitHeight + units.gridUnit
 
-            QQC2.Label {
-                text: releases.localFile.iso ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : ("<font color=\"gray\">" + qsTr("None") + "</font>")
-                Layout.fillWidth: true
-                elide: QQC2.Label.ElideRight
+            function imageUrl(drop) {
+                if (!drop.hasUrls || drop.urls.length !== 1)
+                    return ""
+                const url = drop.urls[0].toString()
+                return /^file:\/\/.+\.(iso|raw|xz)$/i.test(url) ? url : ""
             }
 
-            QQC2.Button {
-                id: selectFileButton
-                Layout.alignment: Qt.AlignRight
-                text: qsTr("Select...")
-                onClicked: {
-                    if (portalFileDialog.isAvailable)
-                        portalFileDialog.open()
-                    else
-                        fileDialog.open()
+            onEntered: function(drag) {
+                drag.accepted = imageUrl(drag) !== ""
+            }
+            onDropped: function(drop) {
+                const url = imageUrl(drop)
+                if (url !== "") {
+                    releases.selectLocalFile(url)
+                    drop.acceptProposedAction()
                 }
+            }
 
-                Connections {
-                    target: portalFileDialog
-                    function onFileSelected(fileName) {
-                        releases.selectLocalFile(fileName)
+            Rectangle {
+                anchors.fill: parent
+                radius: units.gridUnit / 3
+                color: "transparent"
+                border.width: fileDrop.containsDrag ? 2 : 0
+                border.color: palette.highlight
+            }
+
+            RowLayout {
+                id: fileCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: units.gridUnit / 2
+                anchors.rightMargin: units.gridUnit / 2
+                anchors.verticalCenter: parent.verticalCenter
+
+                QQC2.Label {
+                    text: {
+                        if (fileDrop.containsDrag)
+                            return qsTr("Drop to select this file")
+                        if (releases.localFile.iso)
+                            return (String)(releases.localFile.iso).split("/").slice(-1)[0]
+                        return "<font color=\"" + palette.placeholderText + "\">" + qsTr("None – select a file or drop it here") + "</font>"
                     }
+                    Layout.fillWidth: true
+                    elide: QQC2.Label.ElideRight
                 }
 
-                FileDialog {
-                    id: fileDialog
-                    nameFilters: [ qsTr("Image files") + " (*.iso *.raw *.xz)", qsTr("All files (*)")]
-                    onAccepted: {
-                        releases.selectLocalFile(currentFile)
+                QQC2.Button {
+                    id: selectFileButton
+                    Layout.alignment: Qt.AlignRight
+                    text: qsTr("Select...")
+                    onClicked: {
+                        if (portalFileDialog.isAvailable)
+                            portalFileDialog.open()
+                        else
+                            fileDialog.open()
+                    }
+
+                    Connections {
+                        target: portalFileDialog
+                        function onFileSelected(fileName) {
+                            releases.selectLocalFile(fileName)
+                        }
+                    }
+
+                    FileDialog {
+                        id: fileDialog
+                        nameFilters: [ qsTr("Image files") + " (*.iso *.raw *.xz)", qsTr("All files (*)")]
+                        onAccepted: {
+                            releases.selectLocalFile(currentFile)
+                        }
                     }
                 }
             }
@@ -123,8 +147,8 @@ Page {
             id: driveCombo
             Layout.fillWidth: true
             model: drives
-            enabled: !(currentIndex === -1 || !currentText)
-            displayText: currentIndex === -1 || !currentText ? qsTr("There are no portable drives connected") : currentText
+            enabled: count > 0
+            displayText: count === 0 ? qsTr("There are no portable drives connected") : (currentIndex === -1 ? qsTr("Select a drive") : currentText)
             textRole: "display"
 
             Binding on currentIndex {
@@ -153,7 +177,7 @@ Page {
         }
     }
     
-    nextButtonEnabled: selectedOption != Units.MainSelect.Write || releases.localFile.iso !== ""
+    nextButtonEnabled: (selectedOption != Units.MainSelect.Write || releases.localFile.iso !== "") && (!drives.length || !!drives.selected)
 
     nextButtonText: {
         if (selectedOption == Units.MainSelect.Write || downloadManager.isDownloaded(releases.selected.version.variant.url))
@@ -164,12 +188,7 @@ Page {
     }
 
     onPreviousButtonClicked: {
-        if (selectedOption == Units.MainSelect.Write)
-            selectedPage = Units.Page.MainPage
-        else {
-            selectedPage = Units.Page.VersionPage
-            stackView.pop()
-        }
+        selectedPage = Units.Page.MainPage
     }
 
     onNextButtonClicked: {

@@ -40,9 +40,12 @@ class Job : public QObject
 {
     Q_OBJECT
 public:
-    explicit Job(const QString &where);
-    Job(const QString &what, const QString &where);
+    Job(const QString &where, const QString &serial, quint64 size);
+    Job(const QString &what, const QString &where, const QString &serial, quint64 size);
 
+    // Refuses (and exits the helper) unless `where` still is the removable drive the
+    // user confirmed: same serial number and size, and nothing on it mounted as a system path.
+    bool verifyTarget();
     QDBusUnixFileDescriptor getDescriptor();
 
 public slots:
@@ -51,6 +54,8 @@ public slots:
 protected:
     QString what;
     QString where;
+    QString expectedSerial;
+    quint64 expectedSize{0};
     QTextStream out{stdout};
     QTextStream err{stderr};
     QDBusUnixFileDescriptor fd{-1};

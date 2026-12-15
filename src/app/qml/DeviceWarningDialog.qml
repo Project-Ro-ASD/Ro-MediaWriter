@@ -42,7 +42,7 @@ ModalDialog {
 
         QQC2.Label {
             Layout.fillWidth: true
-            text: targetDrive ? qsTr("%1 (%2) will be erased to write %3.").arg(targetDrive.name).arg(formatSize(targetDrive.size)).arg((selectedOption === Units.MainSelect.Write ? releases.variant.iso.split("/").pop() : releases.selected.version.name)) : qsTr("The selected drive was disconnected.")
+            text: targetDrive ? qsTr("%1 (%2) will be erased to write %3.").arg(targetDrive.name).arg(formatSize(targetDrive.size)).arg((selectedOption === Units.MainSelect.Write ? releases.variant.iso.split("/").pop() : releases.selected.version.title)) : qsTr("The selected drive was disconnected.")
             wrapMode: QQC2.Label.Wrap
         }
 
@@ -92,11 +92,11 @@ ModalDialog {
         const gb = mb * 1024;
 
         if (bytes >= gb) {
-            return (bytes / gb).toFixed(2) + " " + qsTr("GB");
+            return (bytes / gb).toLocaleString(Qt.locale(), "f", 2) + " " + qsTr("GB");
         } else if (bytes >= mb) {
-            return (bytes / mb).toFixed(2) + " " + qsTr("MB");
+            return (bytes / mb).toLocaleString(Qt.locale(), "f", 2) + " " + qsTr("MB");
         } else if (bytes >= kb) {
-            return (bytes / kb).toFixed(2) + " " + qsTr("KB");
+            return (bytes / kb).toLocaleString(Qt.locale(), "f", 2) + " " + qsTr("KB");
         } else {
             return bytes + " " + qsTr("Bytes");
         }

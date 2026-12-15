@@ -30,6 +30,23 @@ int main(int argc, char *argv[])
     if (!device.seek(0) || verifyWrittenIso(device.size() + 1, digest, buffer, sizeof(buffer), read, progress))
         qFatal("An unexpected end of data must fail verification");
 
+    // O_DIRECT devices: reads are rounded up to the alignment, only the image bytes are hashed
+    const auto aligned = [&device](char *data, qint64 size) {
+        return size % 4 == 0 ? device.read(data, size) : -1;
+    };
+    if (!device.seek(0) || !verifyDeviceHash(image.size(), digest, buffer, sizeof(buffer), 4, aligned, progress))
+        qFatal("Aligned read-back must verify an image whose size is not a multiple of the alignment");
+    if (!device.seek(0) || verifyDeviceHash(image.size(), digest, buffer, 6, 4, aligned, progress))
+        qFatal("A buffer that is not a multiple of the alignment must be rejected");
+    QByteArray changed = image + "previous USB contents";
+    changed[3] = 'X';
+    QBuffer damaged(&changed);
+    if (!damaged.open(QIODevice::ReadOnly)
+        || verifyDeviceHash(image.size(), digest, buffer, sizeof(buffer), 4, [&damaged](char *data, qint64 size) {
+               return damaged.read(data, size);
+           }, progress))
+        qFatal("A changed byte on the drive must fail verification");
+
     const QString directory = QString::fromLocal8Bit(argv[1]);
     QFile checksums(directory + "/SHA256SUMS");
     QFile signature(directory + "/SHA256SUMS.asc");

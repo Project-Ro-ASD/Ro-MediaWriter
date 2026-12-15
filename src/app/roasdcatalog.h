@@ -18,6 +18,8 @@ struct Image {
     QUrl iso;
     QUrl checksum;
     QUrl signature;
+    // Optional display name from the catalog ("Ro-ASD 1.0 Beta"); empty when not given.
+    QString name;
 };
 
 inline const QUrl catalogUrl(QStringLiteral("https://downloads.ro-asd.org/images/catalog-v1.json"));

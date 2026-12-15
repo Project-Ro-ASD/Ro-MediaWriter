@@ -20,6 +20,7 @@
 #include "releasemanager.h"
 #include "drivemanager.h"
 #include "roasdverification.h"
+#include "utilities.h"
 
 #include "isomd5/libcheckisomd5.h"
 
@@ -50,32 +51,24 @@ ReleaseManager::ReleaseManager(QObject *parent)
     QTimer::singleShot(0, this, SLOT(fetchReleases()));
 }
 
-bool ReleaseManager::filterAcceptsRow(int source_row, const QModelIndex &source_parent) const
-{
-    Q_UNUSED(source_parent)
-    auto r = get(source_row);
-
-    if (r->source() != m_filterSource) {
-        return false;
-    } else {
-        bool containsArch = false;
-        for (auto version : r->versionList()) {
-            for (auto variant : version->variantList()) {
-                if (variant->arch()->index() == m_filterArchitecture) {
-                    containsArch = true;
-                    break;
-                }
-            }
-            if (containsArch)
-                break;
-        }
-        return r->isLocal() || (containsArch && (r->name().contains(m_filterText, Qt::CaseInsensitive) || r->summary().contains(m_filterText, Qt::CaseInsensitive)));
-    }
-}
-
 Release *ReleaseManager::get(int index) const
 {
     return m_sourceModel->get(index);
+}
+
+Release *ReleaseManager::official() const
+{
+    return get(OfficialRow);
+}
+
+Release *ReleaseManager::testing() const
+{
+    return get(TestingRow);
+}
+
+bool ReleaseManager::teamTesting() const
+{
+    return options.teamTesting;
 }
 
 void ReleaseManager::fetchReleases()
@@ -87,7 +80,7 @@ void ReleaseManager::fetchReleases()
 
     RoAsd::fetchMetadata(m_catalogNetwork, RoAsd::catalogUrl, this, [this](const QByteArray &data) {
         auto images = RoAsd::parseCatalog(data);
-        auto *official = get(0);
+        auto *official = get(OfficialRow);
         if (images) {
             const auto oldVersions = official->versionList();
             for (auto *version : oldVersions)
@@ -95,7 +88,7 @@ void ReleaseManager::fetchReleases()
             for (qsizetype i = 0; i < images->size(); ++i)
                 official->addVersion(new ReleaseVersion(official, images->at(i), images->size() - i));
         }
-        m_catalogError = images ? QString() : tr("The Ro-ASD release catalog could not be loaded.");
+        m_catalogError = images ? QString() : tr("The list of Ro-ASD releases could not be loaded. Check your internet connection and try again.");
         m_beingUpdated = false;
         Q_EMIT catalogErrorChanged();
         Q_EMIT variantChanged();
@@ -116,13 +109,13 @@ void ReleaseManager::fetchTestImage()
     Q_EMIT beingUpdatedChanged();
     RoAsd::fetchMetadata(m_catalogNetwork, RoAsd::testImageUrl, this, [this](const QByteArray &data) {
         const auto image = RoAsd::parseTestImage(data);
-        auto *testing = get(2);
+        auto *testing = get(TestingRow);
         const auto oldVersions = testing->versionList();
         for (auto *version : oldVersions)
             testing->removeVersion(version);
         if (image)
             testing->addVersion(new ReleaseVersion(testing, *image, 1));
-        m_catalogError = image ? QString() : tr("The current Ro-ASD test image could not be loaded.");
+        m_catalogError = image ? QString() : tr("The team test image could not be loaded. Check your internet connection and try again.");
         m_beingUpdated = false;
         Q_EMIT catalogErrorChanged();
         Q_EMIT variantChanged();
@@ -140,62 +133,6 @@ void ReleaseManager::variantChangedFilter()
 bool ReleaseManager::beingUpdated() const
 {
     return m_beingUpdated;
-}
-
-bool ReleaseManager::frontPage() const
-{
-    return m_frontPage;
-}
-
-void ReleaseManager::setFrontPage(bool o)
-{
-    if (m_frontPage != o) {
-        beginFilterChange();
-        m_frontPage = o;
-        Q_EMIT frontPageChanged();
-        endFilterChange();
-    }
-}
-
-QString ReleaseManager::filterText() const
-{
-    return m_filterText;
-}
-
-void ReleaseManager::setFilterText(const QString &o)
-{
-    if (m_filterText != o) {
-        beginFilterChange();
-        m_filterText = o;
-        Q_EMIT filterTextChanged();
-        endFilterChange();
-    }
-}
-
-int ReleaseManager::filterSource() const
-{
-    return m_filterSource;
-}
-
-void ReleaseManager::setFilterSource(int source)
-{
-    if (m_filterSource != source) {
-        beginFilterChange();
-        m_filterSource = source;
-        Q_EMIT filterSourceChanged();
-        Q_EMIT firstSourceChanged();
-        endFilterChange();
-    }
-}
-
-int ReleaseManager::firstSource() const
-{
-    for (int i = 0; i < m_sourceModel->rowCount(); i++) {
-        Release *r = m_sourceModel->get(i);
-        if (r->source() == m_filterSource)
-            return i;
-    }
-    return 0;
 }
 
 void ReleaseManager::selectLocalFile(const QString &path)
@@ -221,34 +158,6 @@ ReleaseVariant *ReleaseManager::localFile() const
     }
 
     return nullptr;
-}
-
-int ReleaseManager::filterArchitecture() const
-{
-    return m_filterArchitecture;
-}
-
-void ReleaseManager::setFilterArchitecture(int o)
-{
-    if (m_filterArchitecture != o && m_filterArchitecture >= 0 && m_filterArchitecture < ReleaseArchitecture::_ARCHCOUNT) {
-        beginFilterChange();
-        m_filterArchitecture = o;
-        Q_EMIT filterArchitectureChanged();
-        for (int i = 0; i < m_sourceModel->rowCount(); i++) {
-            Release *r = get(i);
-            for (auto v : r->versionList()) {
-                int j = 0;
-                for (auto variant : v->variantList()) {
-                    if (variant->arch()->index() == o) {
-                        v->setSelectedVariantIndex(j);
-                        break;
-                    }
-                    j++;
-                }
-            }
-        }
-        endFilterChange();
-    }
 }
 
 Release *ReleaseManager::selected() const
@@ -281,11 +190,6 @@ ReleaseVariant *ReleaseManager::variant()
         }
     }
     return nullptr;
-}
-
-QStringList ReleaseManager::architectures() const
-{
-    return ReleaseArchitecture::listAllDescriptions();
 }
 
 QVariant ReleaseListModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -336,7 +240,7 @@ QVariant ReleaseListModel::data(const QModelIndex &index, int role) const
 ReleaseListModel::ReleaseListModel(ReleaseManager *parent)
     : QAbstractListModel(parent)
 {
-    m_releases.append(new Release(manager(), 0, QStringLiteral("Ro-ASD"), {}, {}, QStringLiteral("ro-asd"), Release::PRODUCT, QStringLiteral("qrc:/logos/placeholder"), {}));
+    m_releases.append(new Release(manager(), ReleaseManager::OfficialRow, QStringLiteral("Ro-ASD"), {}, {}, QStringLiteral("ro-asd"), Release::PRODUCT, QStringLiteral("qrc:/logos/placeholder")));
 
     Release *custom;
     custom = new Release(manager(),
@@ -346,14 +250,13 @@ ReleaseListModel::ReleaseListModel(ReleaseManager *parent)
                          {QT_TRANSLATE_NOOP("Release", "<p>Here you can choose a OS image from your hard drive to be written to your flash disk</p><p>Currently it is only supported to write raw disk images (.iso or .bin)</p>")},
                          "Other"_L1,
                          Release::LOCAL,
-                         "qrc:/logos/folder",
-                         {});
+                         "qrc:/logos/folder");
     m_releases.append(custom);
 
     ReleaseVersion *customVersion = new ReleaseVersion(custom, 0);
     custom->addVersion(customVersion);
     customVersion->addVariant(new ReleaseVariant(customVersion, QString(), QString(), 0, ReleaseArchitecture::fromId(ReleaseArchitecture::X86_64)));
-    m_releases.append(new Release(manager(), 2, tr("Ro-ASD test image"), {}, {}, QStringLiteral("ro-asd-testing"), Release::OTHER, QStringLiteral("qrc:/logos/placeholder"), {}));
+    m_releases.append(new Release(manager(), ReleaseManager::TestingRow, tr("Ro-ASD test image"), {}, {}, QStringLiteral("ro-asd-testing"), Release::OTHER, QStringLiteral("qrc:/logos/placeholder")));
 }
 
 ReleaseManager *ReleaseListModel::manager()
@@ -368,29 +271,12 @@ Release *ReleaseListModel::get(int index)
     return nullptr;
 }
 
-QString Release::sourceString()
-{
-    switch (m_source) {
-    case LOCAL:
-    case PRODUCT:
-        return QString();
-    case SPINS:
-        return tr("Fedora Spins");
-    case LABS:
-        return tr("Fedora Labs");
-    case EMERGING:
-        return tr("Fedora Atomic Desktops");
-    default:
-        return tr("Other");
-    }
-}
-
 int Release::index() const
 {
     return m_index;
 }
 
-Release::Release(ReleaseManager *parent, int index, const QString &name, const QString &summary, const QStringList &description, const QString &subvariant, Release::Source source, const QString &icon, const QStringList &screenshots)
+Release::Release(ReleaseManager *parent, int index, const QString &name, const QString &summary, const QStringList &description, const QString &subvariant, Release::Source source, const QString &icon)
     : QObject(parent)
     , m_index(index)
     , m_name(name)
@@ -399,7 +285,6 @@ Release::Release(ReleaseManager *parent, int index, const QString &name, const Q
     , m_subvariant(subvariant)
     , m_source(source)
     , m_icon(icon)
-    , m_screenshots(screenshots)
 {
     connect(this, SIGNAL(selectedVersionChanged()), parent, SLOT(variantChangedFilter()));
 }
@@ -472,18 +357,6 @@ QString Release::icon() const
     return m_icon;
 }
 
-QStringList Release::screenshots() const
-{
-    return m_screenshots;
-}
-
-QString Release::prerelease() const
-{
-    if (m_versions.empty() || m_versions.first()->status() == ReleaseVersion::FINAL)
-        return "";
-    return m_versions.first()->name();
-}
-
 QQmlListProperty<ReleaseVersion> Release::versions()
 {
     return QQmlListProperty<ReleaseVersion>(this, &m_versions);
@@ -550,7 +423,7 @@ int Release::selectedVersionIndex() const
 
 void Release::setSelectedVersionIndex(int o)
 {
-    if (m_selectedVersion != o && m_selectedVersion >= 0 && m_selectedVersion < m_versions.count()) {
+    if (m_selectedVersion != o && o >= 0 && o < m_versions.count()) {
         m_selectedVersion = o;
         Q_EMIT selectedVersionChanged();
     }
@@ -562,8 +435,6 @@ ReleaseVersion::ReleaseVersion(Release *parent, int number, ReleaseVersion::Stat
     , m_status(status)
     , m_releaseDate(releaseDate)
 {
-    if (status != FINAL)
-        Q_EMIT parent->prereleaseChanged();
     connect(this, SIGNAL(selectedVariantChanged()), parent->manager(), SLOT(variantChangedFilter()));
 }
 
@@ -592,12 +463,15 @@ int ReleaseVersion::number() const
 ReleaseVersion::ReleaseVersion(Release *parent, const RoAsd::Image &image, int order)
     : ReleaseVersion(parent, order, FINAL, QDateTime(image.date, QTime(0, 0)))
 {
-    if (image.channel == "testing")
-        m_displayName = tr("%1 · Test · %2").arg(image.version, image.date.toString(Qt::ISODate));
-    else if (image.channel == "beta")
-        m_displayName = tr("%1 · Beta · %2").arg(image.version, image.date.toString(Qt::ISODate));
+    m_channel = image.channel;
+    // The catalog may name the release; otherwise it is "Ro-ASD <version>".
+    if (!image.name.isEmpty())
+        m_title = image.name;
+    else if (image.channel == "testing")
+        m_title = image.version;
     else
-        m_displayName = tr("%1 · Stable · %2").arg(image.version, image.date.toString(Qt::ISODate));
+        m_title = tr("Ro-ASD %1").arg(image.version);
+    m_displayName = tr("%1 · %2 · %3").arg(m_title, channelName(), dateText());
 
     auto *variant = new ReleaseVariant(this, image.iso.toString(), {}, image.size, ReleaseArchitecture::fromId(ReleaseArchitecture::X86_64));
     variant->setRoAsdImage(image);
@@ -618,6 +492,32 @@ QString ReleaseVersion::name() const
     default:
         return QString("%1").arg(m_number);
     }
+}
+
+QString ReleaseVersion::title() const
+{
+    return m_title.isEmpty() ? name() : m_title;
+}
+
+QString ReleaseVersion::channel() const
+{
+    return m_channel;
+}
+
+QString ReleaseVersion::channelName() const
+{
+    if (m_channel == "stable")
+        return tr("Stable");
+    if (m_channel == "beta")
+        return tr("Beta");
+    if (m_channel == "testing")
+        return tr("Team test");
+    return QString();
+}
+
+QString ReleaseVersion::dateText() const
+{
+    return m_releaseDate.isValid() ? QLocale().toString(m_releaseDate.date(), QLocale::LongFormat) : QString();
 }
 
 ReleaseVariant *ReleaseVersion::selectedVariant() const
@@ -740,7 +640,7 @@ QString ReleaseVariant::fullName()
     if (release()->isLocal())
         return QFileInfo(iso()).fileName();
     else
-        return QString("%1 %2 %3").arg(release()->name()).arg(releaseVersion()->name()).arg(name());
+        return releaseVersion()->title();
 }
 
 QString ReleaseVariant::url() const
@@ -813,10 +713,13 @@ void ReleaseVariant::onFileDownloaded(const QString &path, const QString &hash)
     m_progress->setValue(0.0, 1.0);
 
     if ((m_roImage && (shaHash().isEmpty() || QFileInfo(path).size() != m_roImage->size)) || (!shaHash().isEmpty() && shaHash() != hash)) {
-        if (m_roImage && path.endsWith(".part"))
+        // The file is ours (Ro-ASD MediaWriter's download folder, catalog file name): remove it,
+        // also when it was already complete, so that Retry downloads it again instead of
+        // checking the same broken file forever.
+        if (m_roImage && QFileInfo(path).absolutePath() == QFileInfo(DownloadManager::dir()).absoluteFilePath())
             QFile::remove(path);
         mWarning() << "ISO failed integrity verification:" << path;
-        setErrorString(tr("The downloaded image failed verification. If the file was already downloaded, move it out of the Downloads folder and retry."));
+        setErrorString(tr("The downloaded image failed verification and was removed. Retry to download it again."));
         setStatus(FAILED_DOWNLOAD);
         return;
     }
@@ -890,6 +793,11 @@ void ReleaseVariant::download()
         return;
     }
     resetStatus();
+    beginDownload();
+}
+
+void ReleaseVariant::beginDownload()
+{
     setStatus(DOWNLOADING);
     if (!m_roImage) {
         startIsoDownload();
@@ -905,7 +813,7 @@ void ReleaseVariant::download()
         if (attempt != m_downloadAttempt || status() != DOWNLOADING)
             return;
         if (checksums.isEmpty()) {
-            onDownloadError(tr("The Ro-ASD checksum list is unavailable. Refresh the version list and try again."));
+            onDownloadError(tr("The Ro-ASD checksum list is unavailable. Go back to the release list and try again."));
             return;
         }
         RoAsd::fetchMetadata(m_metadataNetwork, m_roImage->signature, this, [this, checksums, attempt](const QByteArray &signature) {
@@ -920,6 +828,25 @@ void ReleaseVariant::download()
             startIsoDownload();
         });
     });
+}
+
+void ReleaseVariant::pause()
+{
+    if (status() != DOWNLOADING)
+        return;
+    // invalidates pending metadata callbacks of this attempt
+    ++m_downloadAttempt;
+    DownloadManager::instance()->cancel();
+    setStatus(PAUSED);
+}
+
+void ReleaseVariant::resume()
+{
+    if (status() != PAUSED)
+        return;
+    ++m_downloadAttempt;
+    setErrorString(QString());
+    beginDownload();
 }
 
 void ReleaseVariant::startIsoDownload()

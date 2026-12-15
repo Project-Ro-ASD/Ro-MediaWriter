@@ -1,155 +1,314 @@
-name: release
+name: Release
 
-on:
-  release:
-    types: [ created ]
+# Ro-ASD producer release for ro-mediawriter (Ro-ASD MediaWriter, fork of Fedora Media Writer).
+# Contract follows Project-Ro-ASD/Ro-Style/.github/workflows/release.yml.
+# Tag vX.Y.Z = VERSION = RPM Version. Package is ro-mediawriter-X.Y.Z-N.fc44.x86_64; it does not
+# touch Fedora's mediawriter and installs next to it. x86_64 only: the app lists x86_64 ISOs.
+
+"on":
+  push:
+    tags:
+      - "v*"
+    # Work branches get a dry run: the RPM is built and tested, nothing is published.
+    branches:
+      - "feat/**"
+      - "fix/**"
+  # Dry run: builds and tests the RPMs without creating a release.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 
 env:
-    QT_VERSION: '6.10.2'
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  SPEC: dist/fedora/ro-mediawriter.spec
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  Windows-MSVC:
-    runs-on: windows-latest
+  metadata:
+    name: Resolve Release Metadata
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      rpm_version: ${{ steps.meta.outputs.rpm_version }}
     steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 1
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - name: Set env
-        run: echo "TAG_NAME=$(bash ./dist/get-tag-name.sh)" >> $env:GITHUB_ENV
-
-      - name: Install dependencies
+      - name: Validate exact tag, component version and spec
+        id: meta
         shell: bash
         run: |
-          choco install nsis
-          choco install dos2unix
-          choco install cmake
-
-      - name: Set up CPM cache
-        id: cache-cpm
-        uses: actions/cache@v4
-        with:
-          path: ~/cpm-cache
-          key: ${{ runner.os }}-cpm-${{ hashFiles('CMakeLists.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-cpm-
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{env.QT_VERSION}}
-          arch: win64_msvc2022_64
-          cache: true
-          cache-key-prefix: ${{ github.job }}-qt
-
-      - name: Add msbuild to PATH
-        uses: microsoft/setup-msbuild@v2
-
-      - name: Build xz-utils
-        shell: bash
-        if: ${{ !steps.cache-qt.outputs.cache-hit }}
-        run: |
-          msvc_env="$(./dist/win/make-vs2022-env.bat)" || exit 1
-          eval "$msvc_env"
-          command -v cl.exe >/dev/null || exit 1
-          export CC=cl.exe CXX=cl.exe
-          git clone https://github.com/tukaani-project/xz.git
-          cd xz
-          git checkout v5.4.5
-          sed -i 's/#include "config.h"//' src/common/common_w32res.rc
-          sed -i 's/PACKAGE_NAME/"liblzma"/' src/common/common_w32res.rc
-          sed -i 's/PACKAGE_URL/"https:\/\/tukaani.org\/xz\/"/' src/common/common_w32res.rc
-          mkdir build
-          cd build
-          export CPM_SOURCE_CACHE=~/cpm-cache
-          export CMAKE_PREFIX_PATH="$QT_ROOT_DIR"/lib/cmake
-          "/c/Program Files/CMake/bin/cmake.exe" .. -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$QT_ROOT_DIR" -DBUILD_SHARED_LIBS=ON
-          "/c/Program Files/CMake/bin/cmake.exe" --build . --config Release
-          "/c/Program Files/CMake/bin/cmake.exe" --install . --config Release
-
-      - name: Build MediaWriter
-        shell: bash
-        run: |
-          msvc_env="$(./dist/win/make-vs2022-env.bat)" || exit 1
-          eval "$msvc_env"
-          command -v cl.exe >/dev/null || exit 1
-          export CC=cl.exe CXX=cl.exe
-          mkdir build
-          cd build
-          export CPM_SOURCE_CACHE=~/cpm-cache
-          export CMAKE_PREFIX_PATH="$QT_ROOT_DIR"/lib/cmake
-          "/c/Program Files/CMake/bin/cmake.exe" .. -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$QT_ROOT_DIR"
-          "/c/Program Files/CMake/bin/cmake.exe" --build . --config Release
-          "/c/Program Files/CMake/bin/cmake.exe" --install . --config Release
-
-      - name: Windeployqt
-        shell: bash
-        run: |
-          mkdir -p build/app/release
-          cd build/app/release
-          mv ../../src/app/helper.exe .
-          mv ../../src/app/mediawriter.exe .
-          cp $QT_ROOT_DIR/bin/liblzma.dll .
-          $QT_ROOT_DIR/bin/windeployqt.exe mediawriter.exe helper.exe liblzma.dll --verbose 2 --qmldir ../../.. --compiler-runtime --release
-          find . -type d -not -path '*/\.*' | sed 's/^\.\///g' | sed 's@\/@\\@g' | grep -v "^.$" > uninstall.log
-          find . -type f -not -path '*/\.*' | sed 's/^\.\///g' | sed 's@\/@\\@g' | sort >> uninstall.log
-
-      - name: Installer
-        shell: bash
-        run: |
-          VERSION_STRIPPED=$(sed "s/-.*//" <<< "${{ env.TAG_NAME }}")
-          if [[ "$VERSION_STRIPPED" == "" ]]; then
-              VERSION_STRIPPED=5.2.50
+          set -euo pipefail
+          COMPONENT_VERSION="$(tr -d '[:space:]' < VERSION)"
+          [[ "${COMPONENT_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            [[ "${TAG}" == "v${COMPONENT_VERSION}" ]]
+          else
+            TAG="dry-run"
           fi
-          VERSION_MAJOR=$(cut -d. -f1 <<< "${VERSION_STRIPPED}")
-          VERSION_MINOR=$(cut -d. -f2 <<< "${VERSION_STRIPPED}")
-          VERSION_BUILD=$(cut -d. -f3 <<< "${VERSION_STRIPPED}")
-          INSTALLED_SIZE=$(du -k -d0 "build/app/release" | cut -f1)
+          [[ "$(git rev-parse HEAD)" == "${GITHUB_SHA}" ]]
 
-          cp "dist/win/mediawriter_native.nsi" "dist/win/mediawriter_native.tmp.nsi"
+          [[ "$(awk '/^Name:/ { print $2; exit }' "${SPEC}")" == "ro-mediawriter" ]]
+          RPM_VERSION="$(awk '/^Version:/ { print $2; exit }' "${SPEC}")"
+          [[ "${RPM_VERSION}" == "${COMPONENT_VERSION}" ]]
+          # never take over Fedora's own package name
+          ! grep -qE '^(Provides|Obsoletes):.*\bmediawriter\b' "${SPEC}" || exit 1
 
-          sed -i "s/#!define VERSIONMAJOR/!define VERSIONMAJOR ${VERSION_MAJOR}/" "dist/win/mediawriter_native.tmp.nsi"
-          sed -i "s/#!define VERSIONMINOR/!define VERSIONMINOR ${VERSION_MINOR}/" "dist/win/mediawriter_native.tmp.nsi"
-          sed -i "s/#!define VERSIONBUILD/!define VERSIONBUILD ${VERSION_BUILD}/" "dist/win/mediawriter_native.tmp.nsi"
-          sed -i "s/#!define INSTALLSIZE/!define INSTALLSIZE ${INSTALLED_SIZE}/" "dist/win/mediawriter_native.tmp.nsi"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "rpm_version=${RPM_VERSION}" >> "${GITHUB_OUTPUT}"
 
-          unix2dos < "LICENSE.GPL-2" > "build/app/release/LICENSE.GPL-2.txt"
-          unix2dos < "LICENSE.LGPL-2" > "build/app/release/LICENSE.LGPL-2.txt"
+  rpm:
+    name: Build Fedora 44 ro-mediawriter RPM (x86_64)
+    needs: metadata
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:44
+    timeout-minutes: 90
+    steps:
+      # git first: without it actions/checkout downloads a tarball and `git archive` has no repository
+      - name: Install tools
+        run: |
+          dnf install -y git rpm-build rpmdevtools rpmlint 'dnf5-command(builddep)' tar gzip binutils
 
-          echo "LICENSE.GPL-2.txt" >> build/app/release/uninstall.log
-          echo "LICENSE.LGPL-2.txt" >> build/app/release/uninstall.log
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-          mkdir -p dist/win/plugins
-          curl -L -o NScurl.zip "https://github.com/negrutiu/nsis-nscurl/releases/download/v25.11.11.274/NScurl.zip"
-          unzip -o NScurl.zip -d NScurl_temp
-          cp NScurl_temp/Plugins/x86-unicode/NScurl.dll "dist/win/plugins/"
-          rm -rf NScurl.zip NScurl_temp
-
-          "/c/Program Files (x86)/NSIS/makensis.exe" -DCERTPATH="" -DCERTPASS="" dist/win/mediawriter_native.tmp.nsi
-          mv dist/win/FMW-setup.exe ./"FedoraMediaWriter-win64-${{ env.TAG_NAME }}.exe"
-
-      - name: Portable
+      - name: Prepare sources
+        env:
+          RPM_VERSION: ${{ needs.metadata.outputs.rpm_version }}
         shell: bash
         run: |
-          # Remove uninstall.log as it's only needed for the installer
-          rm -f build/app/release/uninstall.log
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          TOPDIR="$HOME/rpmbuild"
+          mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+          cp "${SPEC}" "$TOPDIR/SPECS/ro-mediawriter.spec"
+          git archive --format=tar.gz --prefix="ro-mediawriter-${RPM_VERSION}/" \
+            -o "$TOPDIR/SOURCES/ro-mediawriter-${RPM_VERSION}.tar.gz" HEAD
+          dnf builddep -y "$TOPDIR/SPECS/ro-mediawriter.spec"
 
-          mkdir -p FedoraMediaWriter-portable
-          cp -r build/app/release/* FedoraMediaWriter-portable/
-
-          7z a -tzip "FedoraMediaWriter-win64-portable-${{ env.TAG_NAME }}.zip" ./FedoraMediaWriter-portable/*
-
-      - name: Upload Portable to GitHub (release)
+      - name: Build RPM and SRPM
+        shell: bash
         run: |
-          bash dist/upload-to-github.sh github_api_token=${{ secrets.GITHUB_TOKEN }} tag="${{ env.TAG_NAME }}" filename="FedoraMediaWriter-win64-portable-${{ env.TAG_NAME }}.zip"
+          set -euo pipefail
+          rpmbuild -ba --define "_topdir $HOME/rpmbuild" --define "dist .fc44" \
+            "$HOME/rpmbuild/SPECS/ro-mediawriter.spec"
 
-      - name: Upload to GitHub (release)
+      - name: Collect and validate the exact package set
+        env:
+          RPM_VERSION: ${{ needs.metadata.outputs.rpm_version }}
+        shell: bash
         run: |
-          bash dist/upload-to-github.sh github_api_token=${{ secrets.GITHUB_TOKEN }} tag="${{ env.TAG_NAME }}" filename="FedoraMediaWriter-win64-${{ env.TAG_NAME }}.exe"
+          set -euo pipefail
+          TOPDIR="$HOME/rpmbuild"
+          mkdir -p release-rpms
+          # debuginfo/debugsource stay out of Ro-Repo
+          f="$(find "$TOPDIR/RPMS/x86_64" -maxdepth 1 -name "ro-mediawriter-${RPM_VERSION}-*.x86_64.rpm" -print -quit)"
+          test -n "$f"
+          [[ "$(rpm -qp --qf '%{NAME}' "$f")" == "ro-mediawriter" ]]
+          cp "$f" release-rpms/
+          cp "$TOPDIR"/SRPMS/ro-mediawriter-"${RPM_VERSION}"-*.src.rpm release-rpms/
 
-      - name: Publish to WinGet
-        uses: vedantmgoyal9/winget-releaser@main
+          for f in release-rpms/*.rpm; do
+            if [[ "$f" == *.src.rpm ]]; then
+              [[ "$(basename "$f")" == "$(rpm -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}.src.rpm' "$f")" ]]
+            else
+              [[ "$(basename "$f")" == "$(rpm -qp --qf '%{NVRA}.rpm' "$f")" ]]
+            fi
+            [[ "$(rpm -qp --qf '%{VERSION}' "$f")" == "${RPM_VERSION}" ]]
+            [[ "$(rpm -qp --qf '%{RELEASE}' "$f")" =~ ^[0-9]+\.fc44$ ]]
+          done
+          # a Qt private API dependency would break on the next Fedora Qt update
+          ! rpm -qp --requires release-rpms/ro-mediawriter-*.x86_64.rpm | grep -q '_PRIVATE_API' || exit 1
+          ls -l release-rpms
+
+      - name: rpmlint (advisory, same as Ro-Repo acceptance)
+        shell: bash
+        run: |
+          rpmlint release-rpms/*.rpm || echo "::warning::rpmlint reported issues (advisory)"
+
+      - name: Install and smoke test
+        shell: bash
+        run: |
+          set -euxo pipefail
+          dnf install -y release-rpms/ro-mediawriter-[0-9]*.x86_64.rpm
+          rpm -q ro-mediawriter
+          ldd -r /usr/bin/ro-mediawriter > /dev/null
+          ldd -r /usr/libexec/ro-mediawriter/helper > /dev/null
+          test -x /usr/bin/gpgv
+          [[ "$(rpm -qf /usr/bin/ro-mediawriter --qf '%{NAME}')" == "ro-mediawriter" ]]
+          test -f /usr/share/applications/org.roasd.MediaWriter.desktop
+          # the app reads the Ro-ASD image catalog
+          # (QStringLiteral is stored as UTF-16)
+          strings -e l /usr/bin/ro-mediawriter | grep -x 'https://downloads.ro-asd.org/images/catalog-v1.json' > /dev/null
+          # Fedora's mediawriter installs next to it and owns none of its files
+          dnf install -y --setopt=install_weak_deps=False mediawriter
+          [[ "$(rpm -qf /usr/bin/ro-mediawriter --qf '%{NAME}')" == "ro-mediawriter" ]]
+          [[ "$(rpm -qf /usr/bin/mediawriter --qf '%{NAME}')" == "mediawriter" ]]
+
+      - name: Upload RPM bundle
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          identifier: Fedora.FedoraMediaWriter
-          version: ${{ env.TAG_NAME }}
-          token: ${{ secrets.WINGET_TOKEN }}
+          name: release-rpms-x86_64
+          path: release-rpms/*.rpm
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish V2 Contract Release
+    needs: [metadata, rpm]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.metadata.outputs.tag }}
+
+    steps:
+      - name: Checkout trusted workflow source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Download RPM bundle
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          pattern: release-rpms-*
+          path: bundle
+          merge-multiple: true
+
+      - name: Install RPM query tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm jq
+
+      - name: Validate exact RPM set
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t RPMS < <(find bundle -maxdepth 1 -type f -name '*.rpm' -printf '%f\n' | sort)
+          printf '%s\n' "${RPMS[@]}"
+          [[ "${#RPMS[@]}" -eq 2 ]]
+          [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.x86_64\.rpm$')" -eq 1 ]]
+          [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.src\.rpm$')" -eq 1 ]]
+          ! printf '%s\n' "${RPMS[@]}" | grep -qE 'debuginfo|debugsource' || exit 1
+          ! find bundle -maxdepth 1 -type f -name '*.rpm' | grep -qE '/.*(fc4[0-3]|fc45).*\.rpm$' || exit 1
+
+      - name: Create or recover draft release
+        id: draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          EXISTING="$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate --jq ".[] | select(.tag_name == \"${TAG}\") | [.id,.draft,.target_commitish] | @tsv" | head -n1 || true)"
+          if [[ -n "$EXISTING" ]]; then
+            IFS=$'\t' read -r EXISTING_ID IS_DRAFT TARGET <<< "$EXISTING"
+            if [[ "$IS_DRAFT" != "true" ]]; then
+              echo "A published release already exists for ${TAG}; refusing reuse." >&2
+              exit 1
+            fi
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${EXISTING_ID}"
+          fi
+
+          RELEASE_JSON="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
+            -f tag_name="${TAG}" \
+            -f target_commitish="${GITHUB_SHA}" \
+            -f name="${TAG}" \
+            -F draft=true \
+            -F generate_release_notes=true)"
+          RELEASE_ID="$(jq -r '.id' <<<"${RELEASE_JSON}")"
+          [[ "${RELEASE_ID}" =~ ^[0-9]+$ ]]
+          echo "release_id=${RELEASE_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate strict checksums and component manifest
+        env:
+          RELEASE_ID: ${{ steps.draft.outputs.release_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd bundle
+          mapfile -t RPMS < <(find . -maxdepth 1 -type f -name '*.rpm' -printf '%f\n' | sort)
+          sha256sum "${RPMS[@]}" > SHA256SUMS
+
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+
+          root = pathlib.Path('.')
+          artifacts = []
+          query = '%{NAME}\t%{EPOCHNUM}\t%{VERSION}\t%{RELEASE}\t%{ARCH}\t%{SOURCERPM}\t%|SOURCEPACKAGE?{true}:{false}|'
+          for path in sorted(root.glob('*.rpm')):
+              values = subprocess.check_output(['rpm','-qp','--qf',query,str(path)], text=True).split('\t')
+              if len(values) != 7:
+                  raise SystemExit(f'Unexpected RPM header for {path}')
+              name, epoch, version, release, arch, source_rpm, is_source = values
+              if is_source == 'true':
+                  arch = 'src'
+                  source_rpm = None
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              artifacts.append({
+                  'filename': path.name,
+                  'name': name,
+                  'epoch': int(epoch or 0),
+                  'version': version,
+                  'release': release,
+                  'architecture': arch,
+                  'source_rpm': source_rpm,
+                  'producer_artifact_sha256': digest,
+              })
+
+          manifest = {
+              'schema_version': 1,
+              'component': 'ro-mediawriter',
+              'source_repository': os.environ['GITHUB_REPOSITORY'],
+              'source_commit': os.environ['GITHUB_SHA'],
+              'release_tag': os.environ['TAG'],
+              'release_id': int(os.environ['RELEASE_ID']),
+              'workflow_run': int(os.environ['GITHUB_RUN_ID']),
+              'fedora_release': 44,
+              'artifacts': artifacts,
+              'provenance': {'provider': 'github', 'subject_digest': 'sha256'},
+              'attestation': {'provider': 'github', 'verification': 'gh attestation verify'},
+          }
+          pathlib.Path('component-artifact-manifest-v1.json').write_text(
+              json.dumps(manifest, indent=2, sort_keys=True) + '\n', encoding='utf-8'
+          )
+          PY
+
+          sha256sum -c SHA256SUMS
+
+      - name: Attest exact release bundle
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            bundle/*.rpm
+            bundle/SHA256SUMS
+            bundle/component-artifact-manifest-v1.json
+
+      - name: Upload complete bundle to draft release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" \
+            bundle/*.rpm \
+            bundle/SHA256SUMS \
+            bundle/component-artifact-manifest-v1.json
+
+      - name: Verify draft assets and publish
+        env:
+          RELEASE_ID: ${{ steps.draft.outputs.release_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t EXPECTED < <(
+            { find bundle -maxdepth 1 -type f -name '*.rpm' -printf '%f\n'; printf '%s\n' SHA256SUMS component-artifact-manifest-v1.json; } | sort
+          )
+          mapfile -t ACTUAL < <(gh api "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets" --paginate --jq '.[].name' | sort)
+          [[ "${#EXPECTED[@]}" -eq 4 ]]
+          diff -u <(printf '%s\n' "${EXPECTED[@]}") <(printf '%s\n' "${ACTUAL[@]}")
+
+          gh release edit "$TAG" --draft=false

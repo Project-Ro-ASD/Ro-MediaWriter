@@ -48,6 +48,16 @@ int main()
     check(result && result->size() == 2, "Both official releases must appear");
     check(result->first().channel == "stable", "Stable should be recommended ahead of beta");
     check(result->first().size == 3526602752LL, "ISO size must retain 64-bit precision");
+    check(result->first().name.isEmpty(), "A release without a name has no display name");
+
+    auto named = beta;
+    named["name"] = "  Ro-ASD 2.1   Beta ";
+    auto unnamed = stable;
+    unnamed["name"] = QString(81, 'x');
+    const auto names = RoAsd::parseCatalog(catalog({named, unnamed}));
+    check(names && names->size() == 2, "Display names never reject a release");
+    check(names->at(1).name == "Ro-ASD 2.1 Beta", "A display name is trimmed and kept");
+    check(names->at(0).name.isEmpty(), "An overlong display name is ignored");
 
     auto foreign = stable;
     foreign["signature"] = "https://example.com/SHA256SUMS.asc";

@@ -1,85 +1,44 @@
 # Ro-ASD MediaWriter
 
-Ro-ASD MediaWriter downloads approved Ro-ASD ISO releases and writes them to USB drives. The version screen also offers the current team test image on request. You can write a local disk image or restore a USB drive to normal storage.
+Ro-ASD MediaWriter downloads approved Ro-ASD ISO releases and writes them to USB drives in one step. It can also write a disk image from your computer or restore a USB drive to normal storage.
 
-For downloads, Linux needs `/usr/bin/gpgv`. Windows pilot testers need GnuPG installed in its default location via [Gpg4win](https://gnupg.org/download/). The app checks the signed checksum manifest with its bundled Ro-ASD metadata public key and compares the written bytes to the same SHA-256 digest on Linux and Windows.
+The app runs on Linux and Windows. Ro-ASD ships it as the `ro-mediawriter` package; Windows users get an installer and a portable build.
 
 This project is based on [Fedora Media Writer](https://github.com/FedoraQt/MediaWriter).
 
-## Table of Contents
-
-- [Building](#building)
-- [Translation](#translation)
-- [Troubleshooting](#troubleshooting)
-- [Security & Privacy](#security--privacy)
-
 ## Building
 
-You can build Fedora Media Writer using the standard Qt `cmake` build system. For a detailed look at how releases are composed, see the [GitHub Actions configuration](https://github.com/FedoraQt/MediaWriter/blob/main/.github/workflows/pr-check.yml).
-
-### Requirements
-
-| Platform | Dependencies |
-|----------|-------------|
-| **All**  | Qt (>=6.10.2) |
-| Linux    | `udisks2` or `storaged`, `xz-libs` |
-| Windows  | `xz-libs` |
-| macOS    | `xz-libs` |
-
-### Linux
-
-Specify the install prefix using the `-DCMAKE_INSTALL_PREFIX` cmake option (default is `/usr/local`):
+Requirements: Qt 6.10.2 or newer (Core, DBus, Gui, Network, Svg, Qml, Quick, QuickControls2, Widgets), `xz` (liblzma). On Linux the app talks to `udisks2` and checks signatures with `gpgv`.
 
 ```
-cmake [OPTIONS] .
+cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+ctest --test-dir build
 ```
 
-The main binary `mediawriter` will be installed to `$PREFIX/bin` and the helper binary to `$PREFIX/libexec/mediawriter/helper`.
+On Linux the main program is installed as `$PREFIX/bin/ro-mediawriter` and its helper as `$PREFIX/libexec/ro-mediawriter/helper`. The Fedora 44 RPM is built from [`dist/fedora/ro-mediawriter.spec`](dist/fedora/ro-mediawriter.spec); see [WINDOWS.md](WINDOWS.md) for Windows.
 
-### Windows
+## Appearance
 
-Building on Windows is a matter of running `cmake` and `make`, as long as all dependencies are in your include path.
+On Ro-ASD the app follows the system: Ro-Style draws the controls and the Ro colour scheme gives the colours. On Windows and other desktops it uses Qt's Fusion style with the Ro palette, light or dark as the system prefers. That palette is a copy of the Ro-Theme colour tokens in [`src/app/data/theme/ro-colors.json`](src/app/data/theme/ro-colors.json); update it with `tools/sync-ro-colors.py --theme <Ro-Theme checkout>` (pull requests check that it is in sync). `RO_MEDIAWRITER_THEME=ro` or `=system` forces one of the two for testing.
 
-To create a standalone package, use the `windeployqt` tool included with your Qt installation. You will likely need to bundle some additional DLLs manually.
+The app icon and logo are the Ro-ASD logo from Ro-Theme (CC-BY-SA-4.0).
 
-It is also possible to cross-compile using the `MinGW` compiler suite on Fedora and some other distributions.
+## Releases
 
-### macOS
-
-Run `cmake` and `make` as usual. To create a standalone package, use the `macdeployqt` tool included with your Qt installation.
-
-## Translation
-
-If you want to help translate Fedora Media Writer, please visit our [Weblate project page](https://translate.fedoraproject.org/projects/fedora-media-writer/mediawriter/).
-
-Information about the individual Fedora flavors is retrieved from the Fedora websites and translated as a separate project.
+`VERSION` holds the version. A `vX.Y.Z` tag on `main` runs [`release.yml`](.github/workflows/release.yml), which publishes the Fedora 44 RPM, its SRPM, `SHA256SUMS`, the component manifest and attestations for the Ro-ASD package repository. The Windows installer is built by the manual [`windows.yml`](.github/workflows/windows.yml) workflow.
 
 ## Troubleshooting
 
-If you experience any problem with the application, such as crashes or errors when writing to your drive, please open an issue here on GitHub.
+If something goes wrong, please open an issue and attach the log: start the app with `ro-mediawriter --logging` (Linux) or `ro-mediawriter.exe --logging` (Windows), then take `RoASDMediaWriter.log` from your Documents folder. It contains no personal data, only information about your system and the events of the session.
 
-Please attach the `FedoraMediaWriter.log` file from your Documents folder (`$HOME/Documents` on Linux and macOS, `%USERPROFILE%\Documents` on Windows). It contains some non-sensitive information about your system and a log of all events during the session.
+### My USB drive stopped working after writing
 
-### My flash drive stopped working after writing
+The app writes the image to the drive in order and then reads it all back to verify it, much like copying one large file. It cannot damage the flash memory itself.
 
-We understand how frustrating this can be, especially if it was a drive you relied on. We'd like to help explain what may have happened.
+- **The write was interrupted.** The drive's partition table may be left in a state the system does not recognize. Use the app's **Restore** option, or reformat the drive with Disk Management (Windows) or KDE Partition Manager (Linux).
+- **The drive is low quality or worn out.** Cheap drives may not handle a long full-speed write followed by a full read. A drive that shows up as read-only or empty has usually reached the end of its life.
 
-Fedora Media Writer writes the Fedora image sequentially to your drive and then reads it back in full to verify the result — much like a large file copy, just at the raw device level. From the hardware's perspective, there is nothing unusual about this. There are no special commands involved that could instruct a drive to misbehave, and the application has no ability to damage the physical flash memory.
+## Security and privacy
 
-Flash drives do have a limited number of write cycles before the memory naturally wears out, but that limit is typically in the tens of thousands for standard hardware. A single write-and-verify pass uses a tiny fraction of that budget, so ordinary use of Fedora Media Writer will not meaningfully shorten the life of a healthy drive.
-
-If your drive is no longer recognized, here are the most likely explanations:
-
-- **The drive is in an inconsistent state.** If the write process was interrupted, the drive's partition layout may be left in a state the operating system cannot recognize. This is recoverable — try using Fedora Media Writer's own **Restore** feature, or use *Disk Management* on Windows / `fdisk` or `gparted` on Linux to reformat it manually.
-- **The drive uses low-quality components.** Very cheap USB drives are often built with flash memory and controllers that cannot sustain the heat generated by continuous high-speed writing. Fedora Media Writer writes at full speed and then immediately reads the entire drive back to verify — this sustained workload can push such drives beyond what they were designed to handle.
-- **The drive was already near end of life.** Flash memory can fail suddenly once it reaches its limit. If the failure coincided with writing a Fedora image, it is very likely the drive would have failed just the same had you been copying any other large file at the time.
-
-If the drive shows up as read-only or containing no media, the flash memory controller has most likely detected an internal failure. This is a sign that the drive has reached the end of its life and will need to be replaced.
-
-For a more in-depth explanation of how flash drives fail and how to detect a faulty drive, the [Rufus FAQ](https://github.com/pbatard/rufus/wiki/FAQ) covers this topic in great detail.
-
-## Security & Privacy
-
-For details about cryptography, see [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md).
-
-For brief privacy information regarding User-Agent strings, see [PRIVACY.md](PRIVACY.md).
+See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) and [PRIVACY.md](PRIVACY.md).

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component type="desktop-application">
+	<!-- Based on Fedora Media Writer metadata, Copyright 2016 Jiri Eischmann <eischmann@redhat.com> -->
+	<id>org.roasd.MediaWriter</id>
+	<launchable type="desktop-id">org.roasd.MediaWriter.desktop</launchable>
+	<project_license>GPL-2.0-or-later</project_license>
+	<metadata_license>CC0-1.0</metadata_license>
+	<name>Ro-ASD MediaWriter</name>
+	<name xml:lang="tr">Ro-ASD MediaWriter</name>
+	<summary>Create a Ro-ASD USB drive</summary>
+	<summary xml:lang="tr">Ro-ASD USB belleği hazırlayın</summary>
+	<branding>
+		<color type="primary" scheme_preference="light">#3059A6</color>
+		<color type="primary" scheme_preference="dark">#7DA2E8</color>
+	</branding>
+	<description>
+		<p>Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed checksums and writes them to a USB drive in one step.</p>
+		<p xml:lang="tr">Ro-ASD MediaWriter onaylı Ro-ASD sürümlerini indirir, imzalı sağlama toplamlarını doğrular ve tek adımda USB belleğe yazar.</p>
+		<p>It can also write a disk image from your computer or restore a USB drive to normal storage.</p>
+		<p xml:lang="tr">Bilgisayarınızdaki bir disk kalıbını da yazabilir ya da USB belleği normal depolamaya geri döndürebilir.</p>
+	</description>
+	<keywords>
+		<keyword>iso</keyword>
+		<keyword xml:lang="ar">iso</keyword>
+		<keyword xml:lang="be">iso</keyword>
+		<keyword xml:lang="bn">iso</keyword>
+		<keyword xml:lang="ca">iso</keyword>
+		<keyword xml:lang="cs">iso</keyword>
+		<keyword xml:lang="de">iso</keyword>
+		<keyword xml:lang="el">iso</keyword>
+		<keyword xml:lang="es">iso</keyword>
+		<keyword xml:lang="et">iso</keyword>
+		<keyword xml:lang="fi">iso</keyword>
+		<keyword xml:lang="fr">iso</keyword>
+		<keyword xml:lang="he">iso</keyword>
+		<keyword xml:lang="hu">iso</keyword>
+		<keyword xml:lang="id">iso</keyword>
+		<keyword xml:lang="it">iso</keyword>
+		<keyword xml:lang="ka">iso</keyword>
+		<keyword xml:lang="kab">iso</keyword>
+		<keyword xml:lang="kk">iso</keyword>
+		<keyword xml:lang="ko">iso</keyword>
+		<keyword xml:lang="lt">iso</keyword>
+		<keyword xml:lang="lv">iso</keyword>
+		<keyword xml:lang="nn">iso</keyword>
+		<keyword xml:lang="pa">iso</keyword>
+		<keyword xml:lang="pl">iso</keyword>
+		<keyword xml:lang="pt-br">iso</keyword>
+		<keyword xml:lang="ro">iso</keyword>
+		<keyword xml:lang="ru">iso</keyword>
+		<keyword xml:lang="sl">iso</keyword>
+		<keyword xml:lang="sr">исо</keyword>
+		<keyword xml:lang="sv">iso</keyword>
+		<keyword xml:lang="th">iso</keyword>
+		<keyword xml:lang="tr">iso</keyword>
+		<keyword xml:lang="uk">iso</keyword>
+		<keyword xml:lang="vi">iso</keyword>
+		<keyword xml:lang="yo">àwòrán ìgbékálẹ̀</keyword>
+		<keyword xml:lang="zh-cn">iso</keyword>
+		<keyword xml:lang="zh-tw">iso</keyword>
+		<keyword>usb</keyword>
+		<keyword xml:lang="ar">usb</keyword>
+		<keyword xml:lang="be">usb</keyword>
+		<keyword xml:lang="bn">ইউএসবি</keyword>
+		<keyword xml:lang="ca">usb</keyword>
+		<keyword xml:lang="cs">usb</keyword>
+		<keyword xml:lang="de">usb</keyword>
+		<keyword xml:lang="el">usb</keyword>
+		<keyword xml:lang="es">usb</keyword>
+		<keyword xml:lang="et">usb</keyword>
+		<keyword xml:lang="fi">usb</keyword>
+		<keyword xml:lang="fr">usb</keyword>
+		<keyword xml:lang="he">usb</keyword>
+		<keyword xml:lang="hu">usb</keyword>
+		<keyword xml:lang="id">usb</keyword>
+		<keyword xml:lang="it">usb</keyword>
+		<keyword xml:lang="ka">usb</keyword>
+		<keyword xml:lang="kab">usb</keyword>
+		<keyword xml:lang="kk">usb</keyword>
+		<keyword xml:lang="ko">usb</keyword>
+		<keyword xml:lang="lt">usb</keyword>
+		<keyword xml:lang="lv">usb</keyword>
+		<keyword xml:lang="nn">usb</keyword>
+		<keyword xml:lang="pa">usb</keyword>
+		<keyword xml:lang="pl">usb</keyword>
+		<keyword xml:lang="pt-br">usb</keyword>
+		<keyword xml:lang="ro">usb</keyword>
+		<keyword xml:lang="ru">usb</keyword>
+		<keyword xml:lang="sl">usb</keyword>
+		<keyword xml:lang="sr">усб</keyword>
+		<keyword xml:lang="sv">usb</keyword>
+		<keyword xml:lang="th">usb</keyword>
+		<keyword xml:lang="tr">usb</keyword>
+		<keyword xml:lang="uk">usb</keyword>
+		<keyword xml:lang="vi">usb</keyword>
+		<keyword xml:lang="yo">Ẹ̀rọ usb</keyword>
+		<keyword xml:lang="zh-cn">usb</keyword>
+		<keyword xml:lang="zh-tw">usb</keyword>
+		<keyword>writer</keyword>
+		<keyword xml:lang="ar">كاتب</keyword>
+		<keyword xml:lang="be">writer</keyword>
+		<keyword xml:lang="bn">লেখক</keyword>
+		<keyword xml:lang="ca">escriptor</keyword>
+		<keyword xml:lang="cs">nástroj pro zapsání</keyword>
+		<keyword xml:lang="de">schreiber</keyword>
+		<keyword xml:lang="el">εγγραφή</keyword>
+		<keyword xml:lang="es">grabador</keyword>
+		<keyword xml:lang="et">kirjutaja</keyword>
+		<keyword xml:lang="fi">writer</keyword>
+		<keyword xml:lang="fr">écrire</keyword>
+		<keyword xml:lang="hu">író</keyword>
+		<keyword xml:lang="ia">scriptor</keyword>
+		<keyword xml:lang="id">writer</keyword>
+		<keyword xml:lang="it">scrivi</keyword>
+		<keyword xml:lang="ka">ჩამწერი</keyword>
+		<keyword xml:lang="kk">writer</keyword>
+		<keyword xml:lang="ko">작성</keyword>
+		<keyword xml:lang="lt">diegiklis</keyword>
+		<keyword xml:lang="lv">ierakstītājs</keyword>
+		<keyword xml:lang="nn">writer</keyword>
+		<keyword xml:lang="pa">ਰਾਈਟਰ</keyword>
+		<keyword xml:lang="pl">writer</keyword>
+		<keyword xml:lang="pt-br">gravador</keyword>
+		<keyword xml:lang="ro">scriere</keyword>
+		<keyword xml:lang="ru">записывающее устройство</keyword>
+		<keyword xml:lang="sl">writer</keyword>
+		<keyword xml:lang="sr">писач</keyword>
+		<keyword xml:lang="sv">skrivare</keyword>
+		<keyword xml:lang="th">writer</keyword>
+		<keyword xml:lang="tr">yazıcı</keyword>
+		<keyword xml:lang="uk">записувач</keyword>
+		<keyword xml:lang="vi">tác giả</keyword>
+		<keyword xml:lang="yo">Olùgbéwòránkálẹ̀</keyword>
+		<keyword xml:lang="zh-cn">写入器</keyword>
+		<keyword xml:lang="zh-tw">寫入</keyword>
+		<keyword>live</keyword>
+		<keyword xml:lang="ar">حي</keyword>
+		<keyword xml:lang="be">live</keyword>
+		<keyword xml:lang="bn">সরাসরি</keyword>
+		<keyword xml:lang="ca">autònom</keyword>
+		<keyword xml:lang="cs">live</keyword>
+		<keyword xml:lang="de">live</keyword>
+		<keyword xml:lang="el">live</keyword>
+		<keyword xml:lang="es">vivo</keyword>
+		<keyword xml:lang="et">live</keyword>
+		<keyword xml:lang="fi">live</keyword>
+		<keyword xml:lang="fr">live</keyword>
+		<keyword xml:lang="he">התקנה חיה</keyword>
+		<keyword xml:lang="hu">élő</keyword>
+		<keyword xml:lang="id">live</keyword>
+		<keyword xml:lang="it">live</keyword>
+		<keyword xml:lang="ka">ცოცხალი</keyword>
+		<keyword xml:lang="kk">live</keyword>
+		<keyword xml:lang="ko">라이브</keyword>
+		<keyword xml:lang="lt">live</keyword>
+		<keyword xml:lang="lv">live</keyword>
+		<keyword xml:lang="nn">live</keyword>
+		<keyword xml:lang="pa">ਲਾਈਵ</keyword>
+		<keyword xml:lang="pl">live</keyword>
+		<keyword xml:lang="pt-br">live</keyword>
+		<keyword xml:lang="ro">live</keyword>
+		<keyword xml:lang="ru">интерактивный</keyword>
+		<keyword xml:lang="sl">live</keyword>
+		<keyword xml:lang="sr">живо</keyword>
+		<keyword xml:lang="sv">live</keyword>
+		<keyword xml:lang="th">live</keyword>
+		<keyword xml:lang="tr">canlı</keyword>
+		<keyword xml:lang="uk">портативна</keyword>
+		<keyword xml:lang="vi">live</keyword>
+		<keyword xml:lang="yo">Ètò-àmẹ̀rọṣẹ́ alágbéká</keyword>
+		<keyword xml:lang="zh-cn">Live</keyword>
+		<keyword xml:lang="zh-tw">Live</keyword>
+		<keyword>ro-asd</keyword>
+		<keyword xml:lang="tr">ro-asd</keyword>
+	</keywords>
+	<url type="homepage">https://github.com/Project-Ro-ASD/Ro-MediaWriter</url>
+	<url type="bugtracker">https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues</url>
+	<developer id="org.roasd">
+		<name>Ro-ASD</name>
+		<name xml:lang="tr">Ro-ASD</name>
+	</developer>
+	<content_rating type="oars-1.1"/>
+	<releases>
+		<release version="1.0.0" date="2026-12-24"/>
+	</releases>
+</component>

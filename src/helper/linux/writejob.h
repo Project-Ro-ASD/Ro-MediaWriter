@@ -23,6 +23,7 @@
 
 #include "job.h"
 
+#include <QCryptographicHash>
 #include <QFile>
 #include <QFileSystemWatcher>
 #include <QProcess>
@@ -36,7 +37,7 @@ class WriteJob : public Job
 {
     Q_OBJECT
 public:
-    explicit WriteJob(const QString &what, const QString &where, const QByteArray &expectedHash);
+    WriteJob(const QString &what, const QString &where, const QString &serial, quint64 size, const QByteArray &expectedHash);
 
     static int staticOnMediaCheckAdvanced(void *data, long long offset, long long total);
     int onMediaCheckAdvanced(long long offset, long long total);
@@ -51,7 +52,13 @@ public slots:
     void onFileChanged(const QString &path);
 
 private:
+    bool writeAndCheck(int fd);
+    void sourceWritten(const char *data, qint64 bytes);
+
     QByteArray m_expectedHash;
+    // SHA-256 and length of the bytes sent to the drive (decompressed for .xz images)
+    QCryptographicHash m_sourceHash{QCryptographicHash::Sha256};
+    qint64 m_written{0};
     QFileSystemWatcher watcher{};
 };
 

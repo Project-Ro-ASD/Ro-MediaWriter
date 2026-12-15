@@ -1,15 +1,20 @@
 cmake_minimum_required(VERSION 3.17)
 
 if(APPLE)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum OS X deployment version")
+    message(FATAL_ERROR "Ro-ASD MediaWriter is built for Linux and Windows only")
 endif()
 
-project(MediaWriter)
+project(RoMediaWriter)
 
-set(MEDIAWRITER_MAJOR_VERSION "5")
-set(MEDIAWRITER_MINOR_VERSION "3")
+# Ro-ASD component version: VERSION = release tag vX.Y.Z = RPM Version.
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" RO_ASD_VERSION LIMIT_COUNT 1)
+if (NOT RO_ASD_VERSION MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
+    message(FATAL_ERROR "VERSION must be X.Y.Z, got '${RO_ASD_VERSION}'")
+endif()
+set(MEDIAWRITER_MAJOR_VERSION "${CMAKE_MATCH_1}")
+set(MEDIAWRITER_MINOR_VERSION "${CMAKE_MATCH_2}")
 # MICRO_VERSION >= 50 means a development version
-set(MEDIAWRITER_MICRO_VERSION "50")
+set(MEDIAWRITER_MICRO_VERSION "${CMAKE_MATCH_3}")
 set(MEDIAWRITER_VERSION "${MEDIAWRITER_MAJOR_VERSION}.${MEDIAWRITER_MINOR_VERSION}.${MEDIAWRITER_MICRO_VERSION}")
 
 set(QT_MIN_VERSION "6.10.2")
@@ -32,9 +37,9 @@ else()
     add_definitions(-DMEDIAWRITER_VERSION="${MEDIAWRITER_VERSION}")
 endif()
 
-if (UNIX AND NOT APPLE)
+if (UNIX)
     # FIXME: this is not ideal
-    add_definitions(-DLIBEXECDIR="${CMAKE_INSTALL_FULL_LIBEXECDIR}/mediawriter")
+    add_definitions(-DLIBEXECDIR="${CMAKE_INSTALL_FULL_LIBEXECDIR}/ro-mediawriter")
 endif()
 
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED Core DBus Gui Network Svg Qml Quick QuickControls2 Widgets)

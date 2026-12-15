@@ -33,7 +33,14 @@ std::optional<Image> parseImage(const QJsonObject &row, bool test)
         QUrl(row["iso"].toString(), QUrl::StrictMode),
         QUrl(row[test ? "checksums" : "checksum"].toString(), QUrl::StrictMode),
         QUrl(row["signature"].toString(), QUrl::StrictMode),
+        {},
     };
+    // The display name is optional and only shown, never used for paths: keep it short and printable.
+    const QString name = row["name"].toString().simplified();
+    if (!name.isEmpty() && name.size() <= 80 && std::none_of(name.cbegin(), name.cend(), [](QChar c) {
+            return c.category() == QChar::Other_Control || c.category() == QChar::Other_Format;
+        }))
+        image.name = name;
     if (!versionPattern.match(image.version).hasMatch() || row["arch"].toString() != "x86_64" || image.size <= 0)
         return std::nullopt;
 

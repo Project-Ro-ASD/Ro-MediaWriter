@@ -22,6 +22,7 @@
 #define DRIVEMANAGER_H
 
 #include <QAbstractListModel>
+#include <QPointer>
 #include <QProcess>
 
 #include "releasemanager.h"
@@ -104,7 +105,9 @@ private:
     static DriveManager *_self;
     QList<Drive *> m_drives{};
     QList<Drive *> m_restoreableDrives{};
-    int m_selectedIndex{0};
+    // The selection follows the drive itself, never a row number: rows shift when drives
+    // come and go, and a shifted row must not turn into a different write target.
+    QPointer<Drive> m_selected;
     DriveProvider *m_provider{nullptr};
     QString m_errorString{};
 };

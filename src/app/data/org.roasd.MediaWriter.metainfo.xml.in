@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+	<!-- Based on Fedora Media Writer metadata, Copyright 2016 Jiri Eischmann <eischmann@redhat.com> -->
+	<id>org.roasd.MediaWriter</id>
+	<launchable type="desktop-id">org.roasd.MediaWriter.desktop</launchable>
+	<project_license>GPL-2.0-or-later</project_license>
+	<metadata_license>CC0-1.0</metadata_license>
+	<name>Ro-ASD MediaWriter</name>
+	<summary>Create a Ro-ASD USB drive</summary>
+	<branding>
+		<color type="primary" scheme_preference="light">#3059A6</color>
+		<color type="primary" scheme_preference="dark">#7DA2E8</color>
+	</branding>
+	<description>
+		<p>Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed checksums and writes them to a USB drive in one step.</p>
+		<p>It can also write a disk image from your computer or restore a USB drive to normal storage.</p>
+	</description>
+	<keywords>
+		<keyword>iso</keyword>
+		<keyword>usb</keyword>
+		<keyword>writer</keyword>
+		<keyword>live</keyword>
+		<keyword>ro-asd</keyword>
+	</keywords>
+	<url type="homepage">https://github.com/Project-Ro-ASD/Ro-MediaWriter</url>
+	<url type="bugtracker">https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues</url>
+	<developer id="org.roasd">
+		<name>Ro-ASD</name>
+	</developer>
+	<content_rating type="oars-1.1"/>
+	<releases>
+		<release version="1.0.0" date="2026-12-24"/>
+	</releases>
+</component>

@@ -30,24 +30,12 @@
 void Notifications::notify(const QString &title, const QString &body)
 {
     QDBusInterface notifications("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", QDBusConnection::sessionBus());
-    auto reply = notifications.call("Notify", "Fedora Media Writer", 0U, "org.fedoraproject.MediaWriter", title, body, QStringList{}, QVariantMap{}, -1);
+    auto reply = notifications.call("Notify", "Ro-ASD MediaWriter", 0U, "org.roasd.MediaWriter", title, body, QStringList{}, QVariantMap{}, -1);
     if (reply.type() == QDBusMessage::ErrorMessage)
         mWarning() << "Couldn't send a notification:" << reply.errorName() << "-" << reply.errorMessage();
 }
 
 #endif // __linux
-
-#ifdef __APPLE__
-
-void Notifications::notify(const QString &title, const QString &body)
-{
-    static QSystemTrayIcon *icon = new QSystemTrayIcon();
-    if (!icon->isVisible())
-        icon->show();
-    icon->showMessage(title, body);
-}
-
-#endif // APPLE
 
 #ifdef _WIN32
 

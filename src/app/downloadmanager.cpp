@@ -59,7 +59,9 @@ QString DownloadManager::userAgent()
 }
 
 /*
- * TODO explain how this works
+ * Downloads `url` into `folder` as <name>.part and returns that path; an existing <name> is
+ * returned as is. A .part left by an earlier attempt is hashed again and continued with a
+ * Range request. The receiver gets onFileDownloaded() with the SHA-256 or onDownloadError().
  */
 QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &url, const QString &folder, Progress *progress)
 {
@@ -90,27 +92,6 @@ QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &ur
     });
 
     return bareFileName + ".part";
-}
-
-void DownloadManager::fetchPageAsync(DownloadReceiver *receiver, const QString &url)
-{
-    QNetworkRequest request;
-    request.setUrl(QUrl(url));
-    // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-
-    if (!options.noUserAgent)
-        request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
-
-    auto reply = m_manager.get(request);
-    auto download = new Download(this, receiver, QString());
-    download->handleNewReply(reply);
-    Q_UNUSED(download)
-}
-
-QString DownloadManager::fetchPage(const QString &url)
-{
-    Q_UNUSED(url)
-    return QString();
 }
 
 QNetworkReply *DownloadManager::tryAnotherMirror()
@@ -148,59 +129,6 @@ bool DownloadManager::isDownloaded(const QUrl &url) const
     const QString filePath = QString("%1/%2").arg(DownloadManager::dir()).arg(url.fileName());
 
     return QFile::exists(filePath);
-}
-
-void DownloadManager::onStringDownloaded(const QString &text)
-{
-    if (!m_current)
-        return;
-
-    mDebug() << this->metaObject()->className() << "Received a list of mirrors";
-
-    QStringList mirrors;
-    for (const QString &i : text.split("\n")) {
-        if (!i.trimmed().startsWith("#") && !i.trimmed().isEmpty()) {
-            mirrors.append(i.trimmed());
-            if (mirrors.count() == 8)
-                break;
-        }
-    }
-    if (!mirrors.isEmpty())
-        m_mirrorCache = mirrors;
-
-    if (!m_current->hasCatchedUp())
-        return;
-
-    QNetworkRequest request;
-    // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-    request.setUrl(m_mirrorCache.first());
-
-    request.setRawHeader("Range", QString("bytes=%1-").arg(m_current->bytesDownloaded()).toLocal8Bit());
-    if (!options.noUserAgent)
-        request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
-
-    m_mirrorCache.removeFirst();
-    m_current->handleNewReply(m_manager.get(request));
-}
-
-void DownloadManager::onDownloadError(const QString &message)
-{
-    mWarning() << "Unable to get the mirror list:" << message;
-
-    if (m_mirrorCache.isEmpty()) {
-        m_current->handleNewReply(nullptr);
-        return;
-    }
-
-    QNetworkRequest request;
-    // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-    request.setUrl(m_mirrorCache.first());
-    request.setRawHeader("Range", QString("bytes=%1-").arg(m_current->bytesDownloaded()).toLocal8Bit());
-    if (!options.noUserAgent)
-        request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
-
-    m_mirrorCache.removeFirst();
-    m_current->handleNewReply(m_manager.get(request));
 }
 
 DownloadManager::DownloadManager()
@@ -343,18 +271,18 @@ void Download::onReadyRead()
         }
     }
 
-    QByteArray buf = m_reply->read(1024 * 64);
-    if (m_reply->error() == QNetworkReply::NoError && buf.size() > 0) {
+    // Take what has arrived in large pieces (a 64 KB read per event loop pass kept a core
+    // busy), and update the progress bar a few times per second instead of per piece.
+    constexpr qint64 chunk = 1024 * 1024;
+    qint64 budget = 32 * chunk;
+    bool received = false;
+    while (budget > 0 && m_reply->bytesAvailable() > 0 && m_reply->error() == QNetworkReply::NoError) {
+        const QByteArray buf = m_reply->read(chunk);
+        if (buf.isEmpty())
+            break;
+        budget -= buf.size();
+        received = true;
         m_bytesDownloaded += buf.size();
-
-        if (m_progress && m_reply->header(QNetworkRequest::ContentLengthHeader).isValid())
-            m_progress->setTo(m_reply->header(QNetworkRequest::ContentLengthHeader).toULongLong() + m_previousSize);
-
-        if (m_progress)
-            m_progress->setValue(m_bytesDownloaded);
-
-        if (m_timer.isActive())
-            m_timer.start(15000);
 
         if (m_file) {
             if (m_file->exists() && m_file->isOpen() && m_file->isWritable() && m_file->write(buf) == buf.size()) {
@@ -365,12 +293,30 @@ void Download::onReadyRead()
                     m_receiver->onDownloadError(tr("You ran out of space in your Downloads folder."));
                 else
                     m_receiver->onDownloadError(tr("The download file is not writable."));
+                m_timer.stop();
+                m_reply->disconnect(this);
+                m_reply->abort();
+                m_downloadFailed = true;
                 deleteLater();
+                return;
             }
         } else {
             m_buf.append(buf);
         }
     }
+
+    if (received) {
+        if (m_timer.isActive())
+            m_timer.start(15000);
+
+        if (m_progress && (!m_progressClock.isValid() || m_progressClock.hasExpired(100))) {
+            m_progressClock.start();
+            if (m_reply->header(QNetworkRequest::ContentLengthHeader).isValid())
+                m_progress->setTo(m_reply->header(QNetworkRequest::ContentLengthHeader).toULongLong() + m_previousSize);
+            m_progress->setValue(m_bytesDownloaded);
+        }
+    }
+
     if (m_reply->bytesAvailable() > 0) {
         QTimer::singleShot(0, this, SLOT(onReadyRead()));
     }

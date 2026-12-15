@@ -26,10 +26,6 @@
 #include "linuxdrivemanager.h"
 #endif // __linux__
 
-#ifdef __APPLE__
-#include "macdrivemanager.h"
-#endif // __APPLE__
-
 #ifdef _WIN32
 #include "windrivemanager.h"
 #endif // _WIN32
@@ -127,21 +123,18 @@ QVariant DriveManager::data(const QModelIndex &index, int role) const
 
 Drive *DriveManager::selected() const
 {
-    if (m_selectedIndex >= 0 && m_selectedIndex < m_drives.count()) {
-        return m_drives[m_selectedIndex];
-    }
-    return nullptr;
+    return m_selected && m_drives.contains(m_selected) ? m_selected.data() : nullptr;
 }
 
 int DriveManager::selectedIndex() const
 {
-    return m_selectedIndex;
+    return m_selected ? m_drives.indexOf(m_selected) : -1;
 }
 
 void DriveManager::setSelectedIndex(int index)
 {
-    if (m_selectedIndex != index && index < m_drives.count() && index >= 0) {
-        m_selectedIndex = index;
+    if (index >= 0 && index < m_drives.count() && m_drives[index] != m_selected) {
+        m_selected = m_drives[index];
         Q_EMIT selectedChanged();
     }
 }
@@ -199,17 +192,10 @@ void DriveManager::onDriveConnected(Drive *drive)
     endInsertRows();
     Q_EMIT drivesChanged();
 
-    if (selected() && selected()->isBusy()) {
-        return;
-    }
-
-    if (m_provider->initialized()) {
-        m_selectedIndex = position;
-        Q_EMIT selectedChanged();
-    } else {
-        m_selectedIndex = 0;
-        Q_EMIT selectedChanged();
-    }
+    // A new drive is selected only when none is; an existing selection never moves.
+    if (!selected())
+        m_selected = drive;
+    Q_EMIT selectedChanged();
 
     connect(drive, &Drive::restoreStatusChanged, this, [=]() {
         if (drive->restoreStatus() == Drive::CONTAINS_LIVE) {
@@ -233,9 +219,9 @@ void DriveManager::onDriveRemoved(Drive *drive)
         endRemoveRows();
         Q_EMIT drivesChanged();
 
-        if (i == m_selectedIndex) {
-            m_selectedIndex = 0;
-        }
+        // The removed drive stays unselected: the user picks the next one again.
+        if (drive == m_selected)
+            m_selected = nullptr;
         Q_EMIT selectedChanged();
 
         removeRestoreableDrive(drive);
@@ -250,10 +236,6 @@ void DriveManager::onBackendBroken(const QString &message)
 
 DriveProvider *DriveProvider::create(DriveManager *parent)
 {
-#ifdef __APPLE__
-    return new MacDriveProvider(parent);
-#endif // APPLE
-
 #ifdef _WIN32
     return new WinDriveProvider(parent);
 #endif // _WIN32
@@ -375,11 +357,6 @@ static QString helperPath()
         return qApp->applicationDirPath() + "/helper";
     if (QFile::exists(QString("%1/%2").arg(LIBEXECDIR).arg("helper")))
         return QString("%1/%2").arg(LIBEXECDIR).arg("helper");
-#elif defined(__APPLE__)
-    if (QFile::exists(qApp->applicationDirPath() + "/../../../../helper/mac/helper.app/Contents/MacOS/helper"))
-        return qApp->applicationDirPath() + "/../../../../helper/mac/helper.app/Contents/MacOS/helper";
-    if (QFile::exists(qApp->applicationDirPath() + "/helper"))
-        return qApp->applicationDirPath() + "/helper";
 #elif defined(_WIN32)
     if (QFile::exists(qApp->applicationDirPath() + "/helper.exe"))
         return qApp->applicationDirPath() + "/helper.exe";
@@ -402,7 +379,8 @@ bool Drive::write(ReleaseVariant *data)
     if (data->isRoAsdImage() && (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING)) {
         disconnect(m_waitForImage);
         m_waitForImage = connect(data, &ReleaseVariant::statusChanged, this, [this, data] {
-            if (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING)
+            // a paused download still ends in a write once it is resumed and verified
+            if (data->status() == ReleaseVariant::DOWNLOADING || data->status() == ReleaseVariant::DOWNLOAD_VERIFYING || data->status() == ReleaseVariant::PAUSED)
                 return;
             disconnect(m_waitForImage);
             if (data->status() == ReleaseVariant::READY)
@@ -438,11 +416,10 @@ bool Drive::write(ReleaseVariant *data)
         args << data->iso();
     else
         args << data->temporaryPath();
-    args << m_deviceIdentifier;
-#if !defined(__APPLE__)
+    // the helper refuses to touch the device unless it still is this drive
+    args << m_deviceIdentifier << m_serialNumber << QString::number(m_size);
     if (data->isRoAsdImage())
         args << data->shaHash();
-#endif
 
     m_process.reset(new QProcess());
     m_process->setProgram(path);
@@ -464,12 +441,12 @@ void Drive::cancel()
     m_error = QString();
 
     if (m_process && m_image) {
-        if (m_image->status() == ReleaseVariant::WRITE_VERIFYING && !m_image->isRoAsdImage()) {
-            m_image->setStatus(ReleaseVariant::FINISHED);
-        } else {
+        // Skipping the read-back check is allowed, but it is never reported as a success.
+        if (m_image->status() == ReleaseVariant::WRITE_VERIFYING)
+            m_image->setErrorString(tr("The image was written, but the check was stopped. The drive may not work."));
+        else
             m_image->setErrorString(tr("Stopped before writing has finished."));
-            m_image->setStatus(ReleaseVariant::FAILED);
-        }
+        m_image->setStatus(ReleaseVariant::FAILED);
         setRestoreStatus(CONTAINS_LIVE);
     } else {
         setRestoreStatus(CLEAN);
@@ -494,7 +471,7 @@ void Drive::restore()
     setRestoreStatus(RESTORING);
 
     QStringList args;
-    args << "restore" << m_deviceIdentifier;
+    args << "restore" << m_deviceIdentifier << m_serialNumber << QString::number(m_size);
 
     m_process.reset(new QProcess());
     m_process->setProgram(path);
@@ -557,24 +534,25 @@ void Drive::onWriteReadyRead()
 
 void Drive::onWriteFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
-    Q_UNUSED(exitStatus)
-
     if (!m_process) {
         return;
     }
 
-    mDebug() << this->metaObject()->className() << "Helper process finished with exit code" << exitCode;
+    mDebug() << this->metaObject()->className() << "Helper process finished with exit code" << exitCode << exitStatus;
 
-    if (exitCode == 0) {
-        if (m_image->status() != ReleaseVariant::FINISHED) {
-            Notifications::notify(tr("Finished!"), tr("Writing %1 was successful").arg(m_image->fullName()));
-            m_image->setStatus(ReleaseVariant::FINISHED);
-        }
+    // Success only when the helper exited normally after it reported a passed read-back
+    // check ("DONE" sets FINISHED). A crash or a silent exit is a failure.
+    const bool verified = m_image->status() == ReleaseVariant::FINISHED;
+    if (exitStatus == QProcess::NormalExit && exitCode == 0 && verified) {
+        // already reported by onWriteReadyRead()
     } else {
-        const QString errorMessage = m_process->readAllStandardError().trimmed();
+        QString errorMessage = m_process->readAllStandardError().trimmed();
+        if (errorMessage.isEmpty() || errorMessage == "OK")
+            errorMessage = tr("The written data could not be checked. The drive may not work.");
         mWarning() << "Writing failed:" << errorMessage;
-        Notifications::notify(tr("Error"), tr("Writing %1 failed").arg(m_image->fullName()));
-        if (m_image->status() == ReleaseVariant::WRITING) {
+        // a failed download already explains itself; the helper only gave up waiting for it
+        if (m_image->status() != ReleaseVariant::FAILED_DOWNLOAD && m_image->status() != ReleaseVariant::FAILED) {
+            Notifications::notify(tr("Error"), tr("Writing %1 failed").arg(m_image->fullName()));
             m_image->setErrorString(errorMessage);
             m_image->setStatus(ReleaseVariant::FAILED);
         }

@@ -29,11 +29,9 @@
 #include <lzma.h>
 
 #include "isoimagehash.h"
-#include "isomd5/libcheckisomd5.h"
-#include <QFileInfo>
 
-WriteJob::WriteJob(const QString &what, const QString &where, const QByteArray &expectedHash)
-    : Job(what, where)
+WriteJob::WriteJob(const QString &what, const QString &where, const QString &serial, quint64 size, const QByteArray &expectedHash)
+    : Job(what, where, serial, size)
     , m_expectedHash(expectedHash)
 {
     connect(&watcher, &QFileSystemWatcher::fileChanged, this, &WriteJob::onFileChanged);
@@ -51,6 +49,31 @@ int WriteJob::onMediaCheckAdvanced(long long offset, long long total)
     out << offset << "\n";
     out.flush();
     return 0;
+}
+
+void WriteJob::sourceWritten(const char *data, qint64 bytes)
+{
+    m_sourceHash.addData(QByteArrayView(data, bytes));
+    m_written += bytes;
+}
+
+bool WriteJob::writeAndCheck(int fd)
+{
+    if (!write(fd)) {
+        // every failure path prints its reason; make sure the helper ends with an error
+        err.flush();
+        qApp->exit(4);
+        return false;
+    }
+
+    // A Ro-ASD image must match its signed checksum byte for byte, before anything else.
+    if (!m_expectedHash.isEmpty() && m_sourceHash.result().toHex() != m_expectedHash) {
+        err << tr("The image does not match its signed checksum. Download it again.") << "\n";
+        err.flush();
+        qApp->exit(1);
+        return false;
+    }
+    return check(fd);
 }
 
 bool WriteJob::write(int fd)
@@ -114,6 +137,7 @@ bool WriteJob::writeCompressed(int fd)
                 qApp->exit(3);
                 return false;
             }
+            sourceWritten(outBuffer, len);
             return true;
         }
         if (ret != LZMA_OK) {
@@ -144,6 +168,7 @@ bool WriteJob::writeCompressed(int fd)
                 qApp->exit(3);
                 return false;
             }
+            sourceWritten(outBuffer, len);
             strm.next_out = reinterpret_cast<uint8_t *>(outBuffer);
             strm.avail_out = bufferSize;
         }
@@ -181,6 +206,7 @@ bool WriteJob::writePlain(int fd)
             qApp->exit(3);
             return false;
         }
+        sourceWritten(buffer, len);
         total += len;
         out << total << '\n';
         out.flush();
@@ -196,45 +222,37 @@ bool WriteJob::check(int fd)
 {
     out << "CHECK\n";
     out.flush();
-    int result;
-    if (m_expectedHash.isEmpty()) {
-        result = mediaCheckFD(fd, &WriteJob::staticOnMediaCheckAdvanced, this);
-    } else {
-        auto [owner, buffer, capacity] = pageAlignedBuffer();
-        const bool verified = ::lseek(fd, 0, SEEK_SET) == 0
-            && verifyWrittenIso(
-                                  QFileInfo(what).size(),
-                                  m_expectedHash,
-                                  buffer,
-                                  capacity,
-                                  [fd](char *data, qint64 bytes) {
-                                      return ::read(fd, data, bytes);
-                                  },
-                                  [this](qint64 offset, qint64 total) {
-                                      onMediaCheckAdvanced(offset, total);
-                                  });
-        result = verified ? ISOMD5SUM_CHECK_PASSED : ISOMD5SUM_CHECK_FAILED;
-    }
-    switch (result) {
-    case ISOMD5SUM_CHECK_NOT_FOUND:
-    case ISOMD5SUM_CHECK_PASSED:
-        out << "DONE\n";
-        out.flush();
-        err << "OK\n";
-        err.flush();
-        qApp->exit(0);
-        return false;
-    case ISOMD5SUM_CHECK_FAILED:
-        err << tr("Your drive is probably damaged.") << "\n";
-        err.flush();
-        qApp->exit(1);
-        return false;
-    default:
-        err << tr("Unexpected error occurred during media check.") << "\n";
+
+    // Read every written byte back from the drive (O_DIRECT, so not from the page cache)
+    // and compare it to the signed checksum, or to what was written for a local image.
+    // Success is never reported without this comparison.
+    const QByteArray expected = m_expectedHash.isEmpty() ? m_sourceHash.result().toHex() : m_expectedHash;
+    auto [owner, buffer, capacity] = pageAlignedBuffer();
+    const bool verified = m_written > 0 && ::lseek(fd, 0, SEEK_SET) == 0
+        && verifyDeviceHash(
+                              m_written,
+                              expected,
+                              buffer,
+                              capacity,
+                              qint64(getpagesize()),
+                              [fd](char *data, qint64 bytes) {
+                                  return ::read(fd, data, bytes);
+                              },
+                              [this](qint64 offset, qint64 total) {
+                                  onMediaCheckAdvanced(offset, total);
+                              });
+    if (!verified) {
+        err << tr("The data read back from the drive does not match the image. Your drive is probably damaged.") << "\n";
         err.flush();
         qApp->exit(1);
         return false;
     }
+
+    out << "DONE\n";
+    out.flush();
+    err << "OK\n";
+    err.flush();
+    qApp->exit(0);
     return true;
 }
 
@@ -255,10 +273,7 @@ void WriteJob::work()
             qApp->exit(4);
         }
     } else {
-        if (!write(fd.fileDescriptor()))
-            return;
-
-        check(fd.fileDescriptor());
+        writeAndCheck(fd.fileDescriptor());
     }
 }
 
@@ -281,12 +296,7 @@ void WriteJob::onFileChanged(const QString &path)
     out << "1\n";
     out.flush();
 
-    if (!write(fd.fileDescriptor())) {
-        qApp->exit(4);
-        return;
-    }
-
-    check(fd.fileDescriptor());
+    writeAndCheck(fd.fileDescriptor());
 }
 
 std::tuple<std::unique_ptr<char[]>, char *, std::size_t> pageAlignedBuffer(std::size_t pages)
