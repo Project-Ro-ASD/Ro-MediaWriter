@@ -813,7 +813,7 @@ void ReleaseVariant::beginDownload()
         if (attempt != m_downloadAttempt || status() != DOWNLOADING)
             return;
         if (checksums.isEmpty()) {
-            onDownloadError(tr("The Ro-ASD checksum list is unavailable. Refresh the version list and try again."));
+            onDownloadError(tr("The Ro-ASD checksum list is unavailable. Go back to the release list and try again."));
             return;
         }
         RoAsd::fetchMetadata(m_metadataNetwork, m_roImage->signature, this, [this, checksums, attempt](const QByteArray &signature) {

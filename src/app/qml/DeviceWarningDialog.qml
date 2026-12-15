@@ -92,11 +92,11 @@ ModalDialog {
         const gb = mb * 1024;
 
         if (bytes >= gb) {
-            return (bytes / gb).toFixed(2) + " " + qsTr("GB");
+            return (bytes / gb).toLocaleString(Qt.locale(), "f", 2) + " " + qsTr("GB");
         } else if (bytes >= mb) {
-            return (bytes / mb).toFixed(2) + " " + qsTr("MB");
+            return (bytes / mb).toLocaleString(Qt.locale(), "f", 2) + " " + qsTr("MB");
         } else if (bytes >= kb) {
-            return (bytes / kb).toFixed(2) + " " + qsTr("KB");
+            return (bytes / kb).toLocaleString(Qt.locale(), "f", 2) + " " + qsTr("KB");
         } else {
             return bytes + " " + qsTr("Bytes");
         }

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-24 15:36+0100\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2025-02-10 09:32+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Bulgarian <https://translate.fedoraproject.org/projects/"
@@ -16,49 +16,49 @@ msgstr ""
 "X-Generator: Weblate 5.9.2\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/app/qml/AboutDialog.qml:48
+#: ../src/app/qml/AboutDialog.qml:40
 msgctxt "AboutDialog|"
-msgid "About Fedora Media Writer"
-msgstr "Относно Fedora Media Writer"
+msgid "About Ro-ASD MediaWriter"
+msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:57
+#: ../src/app/qml/AboutDialog.qml:49
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Version %1"
 msgstr "Версия %1"
 
-#: ../src/app/qml/AboutDialog.qml:64
+#: ../src/app/qml/AboutDialog.qml:56
 msgctxt "AboutDialog|"
-msgid "Fedora Media Writer is now checking for new releases"
-msgstr "Fedora Media Writer проверява за нови издания"
+msgid "Ro-ASD MediaWriter is checking for new releases"
+msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:70
+#: ../src/app/qml/AboutDialog.qml:62
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Please report bugs or your suggestions on %1"
 msgstr "Моля, докладвайте грешките и вашите предложения на %1"
 
-#: ../src/app/qml/AboutDialog.qml:93
+#: ../src/app/qml/AboutDialog.qml:84
 msgctxt "AboutDialog|"
 msgid "Close"
 msgstr "Затваряне"
 
-#: ../src/app/qml/CancelDialog.qml:65
+#: ../src/app/qml/CancelDialog.qml:48
 msgctxt "CancelDialog|"
 msgid "Cancel Download?"
 msgstr "Отмяна на изтеглянето?"
 
-#: ../src/app/qml/CancelDialog.qml:67
+#: ../src/app/qml/CancelDialog.qml:50
 msgctxt "CancelDialog|"
 msgid "Cancel Writing?"
 msgstr "Отмяна на записването?"
 
-#: ../src/app/qml/CancelDialog.qml:69
+#: ../src/app/qml/CancelDialog.qml:52
 msgctxt "CancelDialog|"
 msgid "Cancel Verification?"
 msgstr "Отмяна на проверката?"
 
-#: ../src/app/qml/CancelDialog.qml:76
+#: ../src/app/qml/CancelDialog.qml:59
 msgctxt "CancelDialog|"
 msgid ""
 "Download and media writing will be aborted. This process can be resumed any "
@@ -67,7 +67,7 @@ msgstr ""
 "Изтеглянето и записването на мултимедия ще бъдат прекратени. Този процес "
 "може да бъде възобновен по всяко време по-късно."
 
-#: ../src/app/qml/CancelDialog.qml:78
+#: ../src/app/qml/CancelDialog.qml:61
 msgctxt "CancelDialog|"
 msgid ""
 "Writing process will be aborted and your drive will have to be restored "
@@ -76,247 +76,239 @@ msgstr ""
 "Процесът на записване ще бъде прекратен и вашето устройство ще трябва да "
 "бъде възстановено след това."
 
-#: ../src/app/qml/CancelDialog.qml:80
+#: ../src/app/qml/CancelDialog.qml:63
 msgctxt "CancelDialog|"
 msgid "This operation is safe to be cancelled."
 msgstr "Тази операция е безопасна за отменяне."
 
-#: ../src/app/qml/CancelDialog.qml:97
+#: ../src/app/qml/CancelDialog.qml:80
 msgctxt "CancelDialog|"
 msgid "Continue"
 msgstr "Продължаване"
 
-#: ../src/app/qml/CancelDialog.qml:118
+#: ../src/app/qml/CancelDialog.qml:101
 msgctxt "CancelDialog|"
 msgid "Cancel Download"
 msgstr "Отмяна на изтеглянето"
 
-#: ../src/app/qml/CancelDialog.qml:120
+#: ../src/app/qml/CancelDialog.qml:103
 msgctxt "CancelDialog|"
 msgid "Cancel Writing"
 msgstr "Отмяна на записването"
 
-#: ../src/app/qml/CancelDialog.qml:122
+#: ../src/app/qml/CancelDialog.qml:105
 msgctxt "CancelDialog|"
 msgid "Cancel Verification"
 msgstr "Отмяна на проверката"
 
-#: ../src/app/qml/CancelDialog.qml:124
+#: ../src/app/qml/CancelDialog.qml:107
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Cancel"
 msgctxt "CancelDialog|"
 msgid "Cancel"
 msgstr "Отказ"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:52
+#: ../src/app/qml/DeviceWarningDialog.qml:40
 msgctxt "DeviceWarningDialog|"
 msgid "Erase confirmation"
 msgstr ""
 
-#: ../src/app/qml/DeviceWarningDialog.qml:57
+#: ../src/app/qml/DeviceWarningDialog.qml:45
 #, qt-format
 msgctxt "DeviceWarningDialog|"
-msgid ""
-"The entire device (all of %1) will be erased and the selected image will be "
-"written to it. Do you want to continue?"
+msgid "%1 (%2) will be erased to write %3."
 msgstr ""
 
-#: ../src/app/qml/DeviceWarningDialog.qml:72
+#: ../src/app/qml/DeviceWarningDialog.qml:45
+msgctxt "DeviceWarningDialog|"
+msgid "The selected drive was disconnected."
+msgstr ""
+
+#: ../src/app/qml/DeviceWarningDialog.qml:60
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Cancel"
 msgctxt "DeviceWarningDialog|"
 msgid "Cancel"
 msgstr "Отказ"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:88
+#: ../src/app/qml/DeviceWarningDialog.qml:80
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Write"
 msgctxt "DeviceWarningDialog|"
 msgid "Write"
 msgstr "Записване"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:90
+#: ../src/app/qml/DeviceWarningDialog.qml:82
+msgctxt "DeviceWarningDialog|"
+msgid "Download"
+msgstr ""
+
+#: ../src/app/qml/DeviceWarningDialog.qml:83
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Download && Write"
 msgctxt "DeviceWarningDialog|"
 msgid "Download && Write"
 msgstr "Изтегляне && Записване"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:91
-#, fuzzy
-#| msgctxt "main|"
-#| msgid "Download & Write"
-msgctxt "DeviceWarningDialog|"
-msgid "Download & Write"
-msgstr "Изтегляне и записване"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:103
+#: ../src/app/qml/DeviceWarningDialog.qml:95
 msgctxt "DeviceWarningDialog|"
 msgid "GB"
 msgstr ""
 
-#: ../src/app/qml/DeviceWarningDialog.qml:105
+#: ../src/app/qml/DeviceWarningDialog.qml:97
 msgctxt "DeviceWarningDialog|"
 msgid "MB"
 msgstr ""
 
-#: ../src/app/qml/DeviceWarningDialog.qml:107
+#: ../src/app/qml/DeviceWarningDialog.qml:99
 msgctxt "DeviceWarningDialog|"
 msgid "KB"
 msgstr ""
 
-#: ../src/app/qml/DeviceWarningDialog.qml:109
+#: ../src/app/qml/DeviceWarningDialog.qml:101
 msgctxt "DeviceWarningDialog|"
 msgid "Bytes"
 msgstr ""
 
-#: ../src/app/downloadmanager.cpp:235
+#: ../src/app/downloadmanager.cpp:241
 msgctxt "Download|"
 msgid "Unable to fetch the requested image."
 msgstr "Не може да бъде получен искания образ."
 
 #: ../src/app/downloadmanager.cpp:335
 msgctxt "Download|"
+msgid "The server returned an invalid download range."
+msgstr ""
+
+#: ../src/app/downloadmanager.cpp:365
+msgctxt "Download|"
 msgid "You ran out of space in your Downloads folder."
 msgstr "Свърши ви мястото в папката \"Изтегляния\"."
 
-#: ../src/app/downloadmanager.cpp:337
+#: ../src/app/downloadmanager.cpp:367
 msgctxt "Download|"
 msgid "The download file is not writable."
 msgstr "Файлът за изтегляне не може да се записва."
 
-#: ../src/app/downloadmanager.cpp:425
+#: ../src/app/downloadmanager.cpp:475
 msgctxt "Download|"
 msgid "Connection timed out"
 msgstr "Времето за връзка изтече"
 
-#: ../src/app/qml/DownloadPage.qml:36
+#: ../src/app/qml/DownloadPage.qml:37
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "%1 Successfully Written"
 msgstr "Успешно записване на %1"
 
-#: ../src/app/qml/DownloadPage.qml:38
+#: ../src/app/qml/DownloadPage.qml:39
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Writing %1"
 msgstr "Записване на %1"
 
-#: ../src/app/qml/DownloadPage.qml:40
+#: ../src/app/qml/DownloadPage.qml:41
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Downloading %1"
 msgstr "Изтегляне на %1"
 
-#: ../src/app/qml/DownloadPage.qml:42
+#: ../src/app/qml/DownloadPage.qml:43
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Download of %1 paused"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:45
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Preparing %1"
 msgstr "Подготвне на %1"
 
-#: ../src/app/qml/DownloadPage.qml:44
+#: ../src/app/qml/DownloadPage.qml:47
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Ready to write %1"
 msgstr "Готовност за записване на %1"
 
-#: ../src/app/qml/DownloadPage.qml:46
+#: ../src/app/qml/DownloadPage.qml:49
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Failed to download %1"
 msgstr "Неуспешно изтегляне на %1"
 
-#: ../src/app/qml/DownloadPage.qml:54
+#: ../src/app/qml/DownloadPage.qml:57
 msgctxt "DownloadPage|"
 msgid " B left)"
 msgstr " B още)"
 
-#: ../src/app/qml/DownloadPage.qml:55
+#: ../src/app/qml/DownloadPage.qml:58
 msgctxt "DownloadPage|"
 msgid " KB left)"
 msgstr " KB още)"
 
-#: ../src/app/qml/DownloadPage.qml:56
+#: ../src/app/qml/DownloadPage.qml:59
 msgctxt "DownloadPage|"
 msgid " MB left)"
 msgstr " MB още)"
 
-#: ../src/app/qml/DownloadPage.qml:57
+#: ../src/app/qml/DownloadPage.qml:60
 msgctxt "DownloadPage|"
 msgid " GB left)"
 msgstr " GB още)"
 
-#: ../src/app/qml/DownloadPage.qml:60 ../src/app/qml/DownloadPage.qml:61
-#: ../src/app/qml/DownloadPage.qml:62 ../src/app/qml/DownloadPage.qml:63
+#: ../src/app/qml/DownloadPage.qml:63 ../src/app/qml/DownloadPage.qml:64
+#: ../src/app/qml/DownloadPage.qml:65 ../src/app/qml/DownloadPage.qml:66
 #, qt-format
 msgctxt "DownloadPage|"
 msgid " (%1"
 msgstr " (%1"
 
-#: ../src/app/qml/DownloadPage.qml:73
+#: ../src/app/qml/DownloadPage.qml:76
 msgctxt "DownloadPage|"
 msgid "Your drive was unplugged during the process"
 msgstr "Вашето устройство бе изключено по време на процеса"
 
-#: ../src/app/qml/DownloadPage.qml:106
+#: ../src/app/qml/DownloadPage.qml:111
+msgctxt "DownloadPage|"
+msgid "The downloaded part is kept. Resume continues where it stopped."
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:112
 msgctxt "DownloadPage|"
 msgid "Downloads are saved to the downloads folder."
 msgstr "Изтеглянията се записват в папката за изтегляне."
 
-#: ../src/app/qml/DownloadPage.qml:116
+#: ../src/app/qml/DownloadPage.qml:122
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "By writing, you will lose all of the data on %1."
 msgstr "При записване, ще се загубят всички данни на %1."
 
-#: ../src/app/qml/DownloadPage.qml:124
+#: ../src/app/qml/DownloadPage.qml:130
 msgctxt "DownloadPage|"
-msgid "Please insert an USB drive."
-msgstr "Моля, предоставете USB устройство."
+msgid "Please insert a USB drive."
+msgstr ""
 
-#: ../src/app/qml/DownloadPage.qml:133
-#, fuzzy
-#| msgctxt "DownloadPage|"
-#| msgid ""
-#| "Your drive will be resized to a smaller capacity. You may resize it back "
-#| "to normal by using Fedora Media Writer. This will remove installation "
-#| "media from your drive."
+#: ../src/app/qml/DownloadPage.qml:139
 msgctxt "DownloadPage|"
 msgid ""
 "Your drive is being resized to a smaller capacity. You may resize it back to "
-"normal by running Fedora Media Writer again and selecting the Restore option."
+"normal by running Ro-ASD MediaWriter again and selecting the Restore option."
 msgstr ""
-"Вашето устройство ще бъде преоразмерено до по-малък капацитет. Можете да го "
-"преоразмерите обратно към нормалното, като използвате Fedora Media Writer. "
-"Това ще премахне инсталационния носител от устройството."
 
-#: ../src/app/qml/DownloadPage.qml:141
+#: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
 msgid "Selected:"
 msgstr "Избран файл:"
 
-#: ../src/app/qml/DownloadPage.qml:141
+#: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
 msgid "None"
 msgstr "Нищо"
 
-#: ../src/app/qml/DownloadPage.qml:149
-#, qt-format
+#: ../src/app/qml/DownloadPage.qml:155
 msgctxt "DownloadPage|"
-msgid ""
-"Your board or device is not supported by Fedora Media Writer yet. Please "
-"check <a href=%1>this page</a> for more information about its compatibility "
-"with Fedora and how to create bootable media for it."
+msgid "This image may be incompatible with your hardware."
 msgstr ""
-"Вашето устройство все още не се поддържа от Fedora Media Writer. Моля, "
-"проверете <a href=%1>тази страница</a> за повече информация относно "
-"съвместимостта му с Fedora и как да създадете стартиращ носител за него."
 
-#: ../src/app/qml/DownloadPage.qml:160
+#: ../src/app/qml/DownloadPage.qml:166
 #, qt-format
 msgctxt "DownloadPage|"
 msgid ""
@@ -326,242 +318,266 @@ msgstr ""
 "Размерът на избраното устройство е %1. Възможно ли е случайно да сте избрали "
 "външно устройство!"
 
-#: ../src/app/qml/DownloadPage.qml:168
+#: ../src/app/qml/DownloadPage.qml:174
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Restart and boot from %1 to start using %2."
 msgstr "Рестартирайте и заредете %1, за да започнете да използвате %2."
 
-#: ../src/app/qml/DownloadPage.qml:235
+#: ../src/app/qml/DownloadPage.qml:249
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Cancel"
 msgctxt "DownloadPage|"
 msgid "Cancel"
 msgstr "Отказ"
 
-#: ../src/app/qml/DownloadPage.qml:262
+#: ../src/app/qml/DownloadPage.qml:280
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Write"
 msgctxt "DownloadPage|"
 msgid "Write"
 msgstr "Записване"
 
-#: ../src/app/qml/DownloadPage.qml:264
+#: ../src/app/qml/DownloadPage.qml:282
 #, fuzzy
-#| msgctxt "ReleaseVariant|"
-#| msgid "Finished!"
 msgctxt "DownloadPage|"
 msgid "Finish"
 msgstr "Готово!"
 
-#: ../src/app/qml/DownloadPage.qml:266
+#: ../src/app/qml/DownloadPage.qml:284
+msgctxt "DownloadPage|"
+msgid "Pause"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:286
+msgctxt "DownloadPage|"
+msgid "Resume"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:288
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Retry"
 msgctxt "DownloadPage|"
 msgid "Retry"
 msgstr "Отново"
 
-#: ../src/app/drivemanager.cpp:288
+#: ../src/app/drivemanager.cpp:272
 #, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "The drive was removed while it was written to."
 msgctxt "Drive|"
 msgid "The drive was removed while it was written to."
 msgstr "Дискът беше премахнат в процес на писане."
 
-#: ../src/app/drivemanager.cpp:391
+#: ../src/app/drivemanager.cpp:398
 msgctxt "Drive|"
 msgid "This drive is not large enough."
 msgstr "Това устройство няма достатъчен капацитет."
 
-#: ../src/app/drivemanager.cpp:397
+#: ../src/app/drivemanager.cpp:406
 #, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Could not find the helper binary. Check your installation."
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
 msgstr ""
 "Не мога да намеря изпълнимия файл на помощника. Проверете инсталацията."
 
-#: ../src/app/drivemanager.cpp:435
+#: ../src/app/drivemanager.cpp:447
+msgctxt "Drive|"
+msgid ""
+"The image was written, but the check was stopped. The drive may not work."
+msgstr ""
+
+#: ../src/app/drivemanager.cpp:449
 #, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Stopped before writing has finished."
 msgctxt "Drive|"
 msgid "Stopped before writing has finished."
 msgstr "Спиране преди писането да е довършено."
 
-#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#: ../src/app/drivemanager.cpp:521
 #, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Finished!"
 msgctxt "Drive|"
 msgid "Finished!"
 msgstr "Готово!"
 
-#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#: ../src/app/drivemanager.cpp:521
 #, fuzzy, qt-format
-#| msgctxt "LinuxDrive|"
-#| msgid "Writing %1 was successful"
 msgctxt "Drive|"
 msgid "Writing %1 was successful"
 msgstr "Записването на %1 беше успешно"
 
-#: ../src/app/drivemanager.cpp:536
+#: ../src/app/drivemanager.cpp:552
+msgctxt "Drive|"
+msgid "The written data could not be checked. The drive may not work."
+msgstr ""
+
+#: ../src/app/drivemanager.cpp:556
 #, fuzzy
-#| msgctxt "LinuxDrive|"
-#| msgid "Error"
 msgctxt "Drive|"
 msgid "Error"
 msgstr "Грешка"
 
-#: ../src/app/drivemanager.cpp:536
+#: ../src/app/drivemanager.cpp:556
 #, fuzzy, qt-format
-#| msgctxt "LinuxDrive|"
-#| msgid "Writing %1 failed"
 msgctxt "Drive|"
 msgid "Writing %1 failed"
 msgstr "Записването на %1 не се осъществи"
 
-#: ../src/app/qml/DrivePage.qml:30
+#: ../src/app/qml/DrivePage.qml:31
 msgctxt "DrivePage|"
 msgid "Write Options"
 msgstr "Възможности за записване"
 
-#: ../src/app/qml/DrivePage.qml:37
+#: ../src/app/qml/DrivePage.qml:38
 msgctxt "DrivePage|"
-msgid "Version"
-msgstr "Версия"
+msgid "Release"
+msgstr ""
 
-#: ../src/app/qml/DrivePage.qml:59
-msgctxt "DrivePage|"
-msgid "Hardware Architecture"
-msgstr "Хардуерна архитектура"
-
-#: ../src/app/qml/DrivePage.qml:76
+#: ../src/app/qml/DrivePage.qml:55
 msgctxt "DrivePage|"
 msgid "Selected file"
 msgstr "Избран файл"
 
-#: ../src/app/qml/DrivePage.qml:83
+#: ../src/app/qml/DrivePage.qml:102
 msgctxt "DrivePage|"
-msgid "None"
-msgstr "Нищо"
+msgid "Drop to select this file"
+msgstr ""
 
-#: ../src/app/qml/DrivePage.qml:91
+#: ../src/app/qml/DrivePage.qml:105
+msgctxt "DrivePage|"
+msgid "None – select a file or drop it here"
+msgstr ""
+
+#: ../src/app/qml/DrivePage.qml:114
 msgctxt "DrivePage|"
 msgid "Select..."
 msgstr "Избор..."
 
-#: ../src/app/qml/DrivePage.qml:108
+#: ../src/app/qml/DrivePage.qml:131
 msgctxt "DrivePage|"
 msgid "Image files"
 msgstr "Файлове за запис"
 
-#: ../src/app/qml/DrivePage.qml:108
+#: ../src/app/qml/DrivePage.qml:131
 msgctxt "DrivePage|"
 msgid "All files (*)"
 msgstr "Всички файлове (*)"
 
-#: ../src/app/qml/DrivePage.qml:119
+#: ../src/app/qml/DrivePage.qml:143
 msgctxt "DrivePage|"
 msgid "USB Drive"
 msgstr "USB устройство"
 
-#: ../src/app/qml/DrivePage.qml:127
+#: ../src/app/qml/DrivePage.qml:151
 msgctxt "DrivePage|"
 msgid "There are no portable drives connected"
 msgstr "Няма свързани преносими дискове"
 
-#: ../src/app/qml/DrivePage.qml:146
+#: ../src/app/qml/DrivePage.qml:151
+msgctxt "DrivePage|"
+msgid "Select a drive"
+msgstr ""
+
+#: ../src/app/qml/DrivePage.qml:170 ../src/app/qml/DrivePage.qml:186
 msgctxt "DrivePage|"
 msgid "Download"
 msgstr "Изтегляне"
 
-#: ../src/app/qml/DrivePage.qml:151
+#: ../src/app/qml/DrivePage.qml:175
 msgctxt "DrivePage|"
 msgid "Delete download after writing"
 msgstr "Изтриване на свалените файлове след запис"
 
-#: ../src/app/qml/DrivePage.qml:160
+#: ../src/app/qml/DrivePage.qml:184
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Write"
 msgctxt "DrivePage|"
 msgid "Write"
 msgstr "Записване"
 
-#: ../src/app/qml/DrivePage.qml:162
+#: ../src/app/qml/DrivePage.qml:187
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Download && Write"
 msgctxt "DrivePage|"
 msgid "Download && Write"
 msgstr "Изтегляне && Записване"
 
-#: ../src/app/qml/DrivePage.qml:163
-#, fuzzy
-#| msgctxt "main|"
-#| msgid "Download & Write"
-msgctxt "DrivePage|"
-msgid "Download & Write"
-msgstr "Изтегляне и записване"
+#: ../src/helper/linux/job.cpp:50
+msgctxt "Job|"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
 
-#: ../src/app/linuxdrivemanager.cpp:137
+#: ../src/app/linuxdrivemanager.cpp:168
 msgctxt "LinuxDriveProvider|"
 msgid "UDisks2 seems to be unavailable or unaccessible on your system."
 msgstr "UDisks2 изглежда неналичен или недостъпен във вашата система."
 
-#: ../src/app/qml/MainPage.qml:29
+#: ../src/app/qml/MainPage.qml:30
 msgctxt "MainPage|"
-msgid "Select Image Source"
-msgstr "Изберете източник на файла"
-
-#: ../src/app/qml/MainPage.qml:33
-msgctxt "MainPage|"
-msgid "Download automatically"
-msgstr "Автоматично изтегляне от Интернет"
-
-#: ../src/app/qml/MainPage.qml:40
-msgctxt "MainPage|"
-msgid "Select .iso file"
-msgstr "Избор на .iso файл от вашата система"
-
-#: ../src/app/qml/MainPage.qml:50
-#, qt-format
-msgctxt "MainPage|"
-msgid "Restore <b>%1</b>"
-msgstr "Възстановяване от <b>%1</b>"
-
-#: ../src/app/qml/MainPage.qml:50
-#, qt-format
-msgctxt "MainPage|"
-msgid "Restore a USB drive (%1 available)"
+msgid "Choose a Ro-ASD release"
 msgstr ""
 
-#: ../src/app/qml/MainPage.qml:62
+#: ../src/app/qml/MainPage.qml:43
+#, qt-format
+msgctxt "MainPage|"
+msgid "%1 GB"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:44
+#, qt-format
+msgctxt "MainPage|"
+msgid "%1 MB"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:120
+msgctxt "MainPage|"
+msgid "Loading Ro-ASD releases…"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:124
+msgctxt "MainPage|"
+msgid "There is no team test image at the moment."
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:125
+msgctxt "MainPage|"
+msgid "No Ro-ASD release has been published yet. Try again later."
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:132
+msgctxt "MainPage|"
+msgid "Try again"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:140
+msgctxt "MainPage|"
+msgid "Show the current team test image"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:159
+msgctxt "MainPage|"
+msgid "Write an image file…"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:175
+#, qt-format
+msgctxt "MainPage|"
+msgid "Restore %1"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:175
+msgctxt "MainPage|"
+msgid "Restore a USB drive"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:183
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "About"
 msgctxt "MainPage|"
 msgid "About"
 msgstr "Относно"
 
-#: ../src/app/qml/Page.qml:99
+#: ../src/app/qml/Page.qml:100
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Previous"
 msgctxt "Page|"
 msgid "Previous"
 msgstr "Предишна стъпка"
 
-#: ../src/app/qml/Page.qml:109
+#: ../src/app/qml/Page.qml:110
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Next"
 msgctxt "Page|"
 msgid "Next"
 msgstr "Следваща стъпка"
@@ -581,42 +597,42 @@ msgctxt "PortalFileDialog|"
 msgid "Open File"
 msgstr "Отваряне"
 
-#: ../src/helper/win/writejob.cpp:360
+#: ../src/helper/win/writejob.cpp:404
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 TB"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:362
+#: ../src/helper/win/writejob.cpp:406
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 GB"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:364
+#: ../src/helper/win/writejob.cpp:408
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 MB"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:366
+#: ../src/helper/win/writejob.cpp:410
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 KB"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:369
+#: ../src/helper/win/writejob.cpp:413
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 byte(s)"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:422
+#: ../src/app/releasemanager.cpp:249
 msgctxt "Release|"
 msgid "Pick a file from your drive(s)"
 msgstr "Изберете файл от вашето устройство(а)"
 
-#: ../src/app/releasemanager.cpp:423
+#: ../src/app/releasemanager.cpp:250
 msgctxt "Release|"
 msgid ""
 "<p>Here you can choose a OS image from your hard drive to be written to your "
@@ -627,260 +643,304 @@ msgstr ""
 "записан на флашката Ви</p><p>Към момента могат да се записват само raw disk "
 "образи (.iso или .bin)</p>"
 
-#: ../src/app/releasemanager.cpp:454
-msgctxt "Release|"
-msgid "Fedora Spins"
-msgstr "Fedora компилации"
-
-#: ../src/app/releasemanager.cpp:456
-msgctxt "Release|"
-msgid "Fedora Labs"
-msgstr "Fedora Labs"
-
-#: ../src/app/releasemanager.cpp:458
-#, fuzzy
-#| msgctxt "Release|"
-#| msgid "Fedora Labs"
-msgctxt "Release|"
-msgid "Fedora Atomic Desktops"
-msgstr "Fedora Labs"
-
-#: ../src/app/releasemanager.cpp:460
-msgctxt "Release|"
-msgid "Other"
-msgstr "Друг"
-
-#: ../src/app/releasemanager.cpp:1106
+#: ../src/app/releasemanager.cpp:935
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 64bit"
 msgstr "Intel/AMD 64bit"
 
-#: ../src/app/releasemanager.cpp:1106
+#: ../src/app/releasemanager.cpp:935
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (64-bit)"
 msgstr "ISO образ за Intel, AMD и други съвместими PC-та (64-bit)"
 
-#: ../src/app/releasemanager.cpp:1107
+#: ../src/app/releasemanager.cpp:936
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 32bit"
 msgstr "Intel/AMD 32bit"
 
-#: ../src/app/releasemanager.cpp:1107
+#: ../src/app/releasemanager.cpp:936
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (32-bit)"
 msgstr "ISO образ за Intel, AMD и други съвместими PC-та (32-bit)"
 
-#: ../src/app/releasemanager.cpp:1108
+#: ../src/app/releasemanager.cpp:937
 msgctxt "ReleaseArchitecture|"
 msgid "ARM v7"
 msgstr "ARM v7"
 
-#: ../src/app/releasemanager.cpp:1108
+#: ../src/app/releasemanager.cpp:937
 msgctxt "ReleaseArchitecture|"
 msgid ""
 "LZMA-compressed raw image for ARM v7-A machines like the Raspberry Pi 2 and 3"
 msgstr ""
 "LZMA-компресиран суров образ за ARM v7-A устройства като Raspberry Pi 2 и 3"
 
-#: ../src/app/releasemanager.cpp:1109
+#: ../src/app/releasemanager.cpp:938
 msgctxt "ReleaseArchitecture|"
 msgid "AArch64"
 msgstr "AArch64"
 
-#: ../src/app/releasemanager.cpp:1109
+#: ../src/app/releasemanager.cpp:938
 msgctxt "ReleaseArchitecture|"
 msgid "LZMA-compressed raw image for AArch64 machines"
 msgstr "LZMA-компресиран образ за AArch64 машини"
 
-#: ../src/app/releasemanager.cpp:421
+#: ../src/app/releasemanager.cpp:248
 msgctxt "ReleaseListModel|"
 msgid "Custom image"
 msgstr "Друг образ"
 
-#: ../src/app/releasemanager.cpp:965 ../src/app/releasemanager.cpp:977
+#: ../src/app/releasemanager.cpp:259
+msgctxt "ReleaseListModel|"
+msgid "Ro-ASD test image"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:91
+msgctxt "ReleaseManager|"
+msgid ""
+"The list of Ro-ASD releases could not be loaded. Check your internet "
+"connection and try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:118
+msgctxt "ReleaseManager|"
+msgid ""
+"The team test image could not be loaded. Check your internet connection and "
+"try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:722
+msgctxt "ReleaseVariant|"
+msgid ""
+"The downloaded image failed verification and was removed. Retry to download "
+"it again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:732
 msgctxt "ReleaseVariant|"
 msgid "The downloaded image is corrupted"
 msgstr "Сваленият образ е повреден"
 
-#: ../src/app/releasemanager.cpp:981
+#: ../src/app/releasemanager.cpp:736
 msgctxt "ReleaseVariant|"
 msgid "The downloaded file is not readable."
 msgstr "Сваленият файл е недостъпен."
 
-#: ../src/app/releasemanager.cpp:992
+#: ../src/app/releasemanager.cpp:746
 msgctxt "ReleaseVariant|"
 msgid "Unable to rename the temporary file."
 msgstr "Временният файл не може да се преименова."
 
-#: ../src/app/releasemanager.h:378
+#: ../src/app/releasemanager.cpp:816
+msgctxt "ReleaseVariant|"
+msgid ""
+"The Ro-ASD checksum list is unavailable. Go back to the release list and try "
+"again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:824
+msgctxt "ReleaseVariant|"
+msgid ""
+"The Ro-ASD signature could not be verified. Make sure the GnuPG verifier is "
+"installed."
+msgstr ""
+
+#: ../src/app/releasemanager.h:350
 msgctxt "ReleaseVariant|"
 msgid "Preparing"
 msgstr "Подготовка"
 
-#: ../src/app/releasemanager.h:379
+#: ../src/app/releasemanager.h:351
 msgctxt "ReleaseVariant|"
 msgid "Downloading"
 msgstr "Изтегляне"
 
-#: ../src/app/releasemanager.h:380
+#: ../src/app/releasemanager.h:352
 msgctxt "ReleaseVariant|"
 msgid "Checking the download"
 msgstr "Проверка на изтегленото"
 
-#: ../src/app/releasemanager.h:381
+#: ../src/app/releasemanager.h:353
 msgctxt "ReleaseVariant|"
 msgid "Ready to write"
 msgstr "Готово за запис"
 
-#: ../src/app/releasemanager.h:382
+#: ../src/app/releasemanager.h:354
 msgctxt "ReleaseVariant|"
 msgid "Image file was saved to your downloads folder. Writing is not possible"
 msgstr ""
 "Файлът с образа е записан във вашата папка за изтегляне. Записването не е "
 "възможно"
 
-#: ../src/app/releasemanager.h:383
+#: ../src/app/releasemanager.h:355
 msgctxt "ReleaseVariant|"
 msgid "Writing"
 msgstr "Записване"
 
-#: ../src/app/releasemanager.h:384
+#: ../src/app/releasemanager.h:356
 msgctxt "ReleaseVariant|"
 msgid "Checking the written data"
 msgstr "Проверка на записаните данни"
 
-#: ../src/app/releasemanager.h:385
+#: ../src/app/releasemanager.h:357
 msgctxt "ReleaseVariant|"
 msgid "Finished!"
 msgstr "Готово!"
 
-#: ../src/app/releasemanager.h:386
+#: ../src/app/releasemanager.h:358
 msgctxt "ReleaseVariant|"
 msgid "The written data is corrupted"
 msgstr "Записаните данни са повредени"
 
-#: ../src/app/releasemanager.h:387
+#: ../src/app/releasemanager.h:359
 msgctxt "ReleaseVariant|"
 msgid "Download failed"
 msgstr "Изтеглянето е неуспешно"
 
-#: ../src/app/releasemanager.h:388
+#: ../src/app/releasemanager.h:360
 msgctxt "ReleaseVariant|"
 msgid "Error"
 msgstr "Грешка"
 
-#: ../src/app/releasemanager.cpp:738
+#: ../src/app/releasemanager.h:361
+msgctxt "ReleaseVariant|"
+msgid "Download paused"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:473
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "Ro-ASD %1"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:474
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "%1 · %2 · %3"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:487
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Alpha"
 msgstr "%1 Alpha"
 
-#: ../src/app/releasemanager.cpp:740
+#: ../src/app/releasemanager.cpp:489
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Beta"
 msgstr "%1 Beta"
 
-#: ../src/app/releasemanager.cpp:742
+#: ../src/app/releasemanager.cpp:491
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Release Candidate"
 msgstr "%1 Release Candidate"
 
-#: ../src/helper/linux/restorejob.cpp:73
+#: ../src/app/releasemanager.cpp:510
+msgctxt "ReleaseVersion|"
+msgid "Stable"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:512
+msgctxt "ReleaseVersion|"
+msgid "Beta"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:514
+msgctxt "ReleaseVersion|"
+msgid "Team test"
+msgstr ""
+
+#: ../src/helper/linux/restorejob.cpp:76
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for writing"
 msgctxt "RestoreJob|"
 msgid "Failed to open device for writing"
 msgstr "Не мога да отворя устройството за запис"
 
-#: ../src/helper/linux/restorejob.cpp:88 ../src/helper/linux/restorejob.cpp:123
+#: ../src/helper/linux/restorejob.cpp:91 ../src/helper/linux/restorejob.cpp:126
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Destination drive is not writable"
 msgctxt "RestoreJob|"
 msgid "Destination drive is not writable"
 msgstr "На назначеното устройство не може да се записва"
 
-#: ../src/helper/linux/restorejob.cpp:100
+#: ../src/helper/linux/restorejob.cpp:103
 #, fuzzy
-#| msgctxt "ReleaseVariant|"
-#| msgid "Unable to rename the temporary file."
 msgctxt "RestoreJob|"
 msgid "Failed to get file size"
 msgstr "Временният файл не може да се преименова."
 
-#: ../src/helper/linux/restorejob.cpp:107
+#: ../src/helper/linux/restorejob.cpp:110
 msgctxt "RestoreJob|"
 msgid "File size is smaller than 128 blocks"
 msgstr ""
 
-#: ../src/helper/linux/restorejob.cpp:114
+#: ../src/helper/linux/restorejob.cpp:117
 msgctxt "RestoreJob|"
 msgid "Failed to move file pointer to the end region"
 msgstr ""
 
-#: ../src/helper/linux/restorejob.cpp:131
+#: ../src/helper/linux/restorejob.cpp:134
 msgctxt "RestoreJob|"
 msgid "Failed to sync data to disk"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:64
+#: ../src/helper/win/restorejob.cpp:48
+msgctxt "RestoreJob|"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
+
+#: ../src/helper/win/restorejob.cpp:78
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't remove the drive %1:"
 msgctxt "RestoreJob|"
 msgid "Couldn't remove drive mountpoints"
 msgstr "Не мога да премахна устройство %1:"
 
-#: ../src/helper/win/restorejob.cpp:78
+#: ../src/helper/win/restorejob.cpp:92
 msgctxt "RestoreJob|"
 msgid "Failed to remove partitions from the drive"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:87
+#: ../src/helper/win/restorejob.cpp:101
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for writing"
 msgctxt "RestoreJob|"
 msgid "Failed to open the drive for formatting"
 msgstr "Не мога да отворя устройството за запис"
 
-#: ../src/helper/win/restorejob.cpp:102
+#: ../src/helper/win/restorejob.cpp:116
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't lock the drive"
 msgctxt "RestoreJob|"
 msgid "Couldn't lock the drive"
 msgstr "Не мога да заключа устройството"
 
-#: ../src/helper/win/restorejob.cpp:124
+#: ../src/helper/win/restorejob.cpp:138
 msgctxt "RestoreJob|"
 msgid "Failed to clear the partition table on the drive"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:138
+#: ../src/helper/win/restorejob.cpp:152
 msgctxt "RestoreJob|"
 msgid "Failed to set the drive to RAW partition style"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:152
+#: ../src/helper/win/restorejob.cpp:166
 msgctxt "RestoreJob|"
 msgid "Failed to create a GPT partition on the drive"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:171
+#: ../src/helper/win/restorejob.cpp:185
 msgctxt "RestoreJob|"
 msgid "Failed to get GUID volume path on the drive"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:189
+#: ../src/helper/win/restorejob.cpp:203
 msgctxt "RestoreJob|"
 msgid "Failed to mount the new partition"
 msgstr ""
 
-#: ../src/helper/win/restorejob.cpp:200
+#: ../src/helper/win/restorejob.cpp:214
 msgctxt "RestoreJob|"
 msgid "Failed to format the partition to exFAT"
 msgstr ""
@@ -893,8 +953,6 @@ msgstr "Диск за възстановяване <b>%1</b>"
 
 #: ../src/app/qml/RestorePage.qml:39
 #, fuzzy
-#| msgctxt "RestorePage|"
-#| msgid "Restore Drive <b>%1</b>"
 msgctxt "RestorePage|"
 msgid "Restore Drive"
 msgstr "Диск за възстановяване <b>%1</b>"
@@ -906,14 +964,6 @@ msgstr ""
 
 #: ../src/app/qml/RestorePage.qml:70
 #, fuzzy
-#| msgctxt "RestorePage|"
-#| msgid ""
-#| "<p align=\"justify\"> To reclaim all space available on the drive, it has "
-#| "to be restored to its factory settings. The live system and all saved "
-#| "data will be deleted. </p> <p align=\"justify\"> You don't need to "
-#| "restore the drive if you want to write another live system to it. \n"
-#| "                </p> <p align=\"justify\"> Do you want to restore it to "
-#| "factory settings? </p>"
 msgctxt "RestorePage|"
 msgid ""
 "<p align=\"justify\"> To reclaim all space available on the drive, it has to "
@@ -933,11 +983,9 @@ msgstr ""
 #: ../src/app/qml/RestorePage.qml:87
 msgctxt "RestorePage|"
 msgid ""
-"<p align=\"justify\">Please wait while Fedora Media Writer restores your "
+"<p align=\"justify\">Please wait while Ro-ASD MediaWriter restores your "
 "portable drive.</p>"
 msgstr ""
-"<p align=\"justify\">Моля изчакайте, докато Fedora Media Writer възстановява "
-"преносимото ви устройство.</p>"
 
 #: ../src/app/qml/RestorePage.qml:103
 msgctxt "RestorePage|"
@@ -960,323 +1008,274 @@ msgstr "Успешно възстановяване"
 
 #: ../src/app/qml/RestorePage.qml:139
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Finish"
 msgctxt "RestorePage|"
 msgid "Finish"
 msgstr "Край"
 
 #: ../src/app/qml/RestorePage.qml:139
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Restore"
 msgctxt "RestorePage|"
 msgid "Restore"
 msgstr "Възстанови"
 
-#: ../src/app/qml/VersionPage.qml:29
-msgctxt "VersionPage|"
-msgid "Select Fedora Release"
-msgstr "Избор на версия на Fedora"
+#: ../src/helper/linux/writejob.cpp:71 ../src/helper/win/writejob.cpp:520
+msgctxt "WriteJob|"
+msgid "The image does not match its signed checksum. Download it again."
+msgstr ""
 
-#: ../src/app/qml/VersionPage.qml:32
-msgctxt "VersionPage|"
-msgid "Select from:"
-msgstr "Избор от:"
-
-#: ../src/app/qml/VersionPage.qml:37
-msgctxt "VersionPage|"
-msgid "Official Editions"
-msgstr "Официални издания"
-
-#: ../src/app/qml/VersionPage.qml:42
-#, fuzzy
-#| msgctxt "Release|"
-#| msgid "Fedora Labs"
-msgctxt "VersionPage|"
-msgid "Atomic Desktops"
-msgstr "Fedora Labs"
-
-#: ../src/app/qml/VersionPage.qml:47
-msgctxt "VersionPage|"
-msgid "Spins"
-msgstr "Компилации"
-
-#: ../src/app/qml/VersionPage.qml:52
-msgctxt "VersionPage|"
-msgid "Labs"
-msgstr "Тестови издания"
-
-#: ../src/helper/linux/writejob.cpp:77 ../src/helper/linux/writejob.cpp:154
-#: ../src/helper/linux/writejob.cpp:169 ../src/helper/win/writejob.cpp:217
-#: ../src/helper/win/writejob.cpp:382
+#: ../src/helper/linux/writejob.cpp:103 ../src/helper/linux/writejob.cpp:182
+#: ../src/helper/linux/writejob.cpp:197 ../src/helper/win/writejob.cpp:259
+#: ../src/helper/win/writejob.cpp:426
 msgctxt "WriteJob|"
 msgid "Source image is not readable"
 msgstr "Образът-източник е нечетим"
 
-#: ../src/helper/linux/writejob.cpp:85 ../src/helper/mac/writejob.cpp:225
-#: ../src/helper/win/writejob.cpp:257
+#: ../src/helper/linux/writejob.cpp:111 ../src/helper/win/writejob.cpp:299
 msgctxt "WriteJob|"
 msgid "Failed to start decompressing."
 msgstr "Неуспешно стартиране на декомпресирането."
 
-#: ../src/helper/linux/writejob.cpp:110 ../src/helper/linux/writejob.cpp:140
-#: ../src/helper/linux/writejob.cpp:176 ../src/helper/mac/writejob.cpp:185
-#: ../src/helper/mac/writejob.cpp:250 ../src/helper/mac/writejob.cpp:280
-#: ../src/helper/win/writejob.cpp:289 ../src/helper/win/writejob.cpp:332
-#: ../src/helper/win/writejob.cpp:427
+#: ../src/helper/linux/writejob.cpp:136 ../src/helper/linux/writejob.cpp:167
+#: ../src/helper/linux/writejob.cpp:204 ../src/helper/win/writejob.cpp:333
+#: ../src/helper/win/writejob.cpp:375 ../src/helper/win/writejob.cpp:471
 msgctxt "WriteJob|"
 msgid "Destination drive is not writable"
 msgstr "На назначеното устройство не може да се записва"
 
-#: ../src/helper/linux/writejob.cpp:119 ../src/helper/mac/writejob.cpp:259
-#: ../src/helper/win/writejob.cpp:307
+#: ../src/helper/linux/writejob.cpp:146 ../src/helper/win/writejob.cpp:351
 msgctxt "WriteJob|"
 msgid "There is not enough memory to decompress the file."
 msgstr "Няма достатъчно памет за декомпресиране на файла."
 
-#: ../src/helper/linux/writejob.cpp:124 ../src/helper/mac/writejob.cpp:264
-#: ../src/helper/win/writejob.cpp:312
+#: ../src/helper/linux/writejob.cpp:151 ../src/helper/win/writejob.cpp:356
 msgctxt "WriteJob|"
 msgid "The downloaded compressed file is corrupted."
 msgstr "Изтегленият компресиран файл е повреден."
 
-#: ../src/helper/linux/writejob.cpp:127 ../src/helper/mac/writejob.cpp:267
-#: ../src/helper/win/writejob.cpp:315
+#: ../src/helper/linux/writejob.cpp:154 ../src/helper/win/writejob.cpp:359
 msgctxt "WriteJob|"
 msgid "Unsupported compression options."
 msgstr "Неподдържани опции за компресиране."
 
-#: ../src/helper/linux/writejob.cpp:130 ../src/helper/mac/writejob.cpp:270
-#: ../src/helper/win/writejob.cpp:318
+#: ../src/helper/linux/writejob.cpp:157 ../src/helper/win/writejob.cpp:362
 msgctxt "WriteJob|"
 msgid "Unknown decompression error."
 msgstr "Непозната грешка при декомпресирането."
 
-#: ../src/helper/linux/writejob.cpp:206 ../src/helper/mac/writejob.cpp:304
-#: ../src/helper/win/writejob.cpp:497
+#: ../src/helper/linux/writejob.cpp:245 ../src/helper/win/writejob.cpp:559
 msgctxt "WriteJob|"
-msgid "Your drive is probably damaged."
-msgstr "Устройството Ви вероятно е повредено."
+msgid ""
+"The data read back from the drive does not match the image. Your drive is "
+"probably damaged."
+msgstr ""
 
-#: ../src/helper/linux/writejob.cpp:211 ../src/helper/mac/writejob.cpp:309
-#: ../src/helper/win/writejob.cpp:502
+#: ../src/helper/linux/writejob.cpp:271 ../src/helper/win/writejob.cpp:66
 msgctxt "WriteJob|"
-msgid "Unexpected error occurred during media check."
-msgstr "Възникна неочаквана грешка при проверка на медията."
+msgid "Unable to watch the downloaded image."
+msgstr ""
 
-#: ../src/helper/mac/writejob.cpp:86
+#: ../src/helper/win/writejob.cpp:102
 msgctxt "WriteJob|"
-msgid "Unable to allocate socket pair"
-msgstr "Невъзможност за намиране на връзка"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
 
-#: ../src/helper/mac/writejob.cpp:131
-msgctxt "WriteJob|"
-msgid "Unable to open destination for writing"
-msgstr "Не мога да отворя устройството за запис"
-
-#: ../src/helper/win/writejob.cpp:148
+#: ../src/helper/win/writejob.cpp:190
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't remove the drive %1:"
 msgctxt "WriteJob|"
 msgid "Couldn't remove drive mountpoints"
 msgstr "Не мога да премахна устройство %1:"
 
-#: ../src/helper/win/writejob.cpp:155
+#: ../src/helper/win/writejob.cpp:197
 msgctxt "WriteJob|"
 msgid "Failed to remove partitions from the drive"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:164
+#: ../src/helper/win/writejob.cpp:206
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for writing"
 msgctxt "WriteJob|"
 msgid "Failed to open the drive for formatting"
 msgstr "Не мога да отворя устройството за запис"
 
-#: ../src/helper/win/writejob.cpp:170
+#: ../src/helper/win/writejob.cpp:212
 msgctxt "WriteJob|"
 msgid "Couldn't lock the drive"
 msgstr "Не мога да заключа устройството"
 
-#: ../src/helper/win/writejob.cpp:183
+#: ../src/helper/win/writejob.cpp:225
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for writing"
 msgctxt "WriteJob|"
 msgid "Couldn't open the logical handle"
 msgstr "Не мога да отворя устройството за запис"
 
-#: ../src/helper/win/writejob.cpp:189
+#: ../src/helper/win/writejob.cpp:231
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't lock the drive"
 msgctxt "WriteJob|"
 msgid "Couldn't lock the logical drive"
 msgstr "Не мога да заключа устройството"
 
-#: ../src/helper/win/writejob.cpp:196
+#: ../src/helper/win/writejob.cpp:238
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't unlock the drive"
 msgctxt "WriteJob|"
 msgid "Couldn't unmount drive"
 msgstr "Не мога да отключа устройството"
 
-#: ../src/helper/win/writejob.cpp:230 ../src/helper/win/writejob.cpp:396
+#: ../src/helper/win/writejob.cpp:272 ../src/helper/win/writejob.cpp:440
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Unable to allocate socket pair"
 msgctxt "WriteJob|"
 msgid "Failed to allocate the buffer"
 msgstr "Невъзможност за намиране на връзка"
 
-#: ../src/helper/win/writejob.cpp:296 ../src/helper/win/writejob.cpp:339
-#: ../src/helper/win/writejob.cpp:435
+#: ../src/helper/win/writejob.cpp:340 ../src/helper/win/writejob.cpp:382
+#: ../src/helper/win/writejob.cpp:479
 msgctxt "WriteJob|"
 msgid "The last block was not fully written"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:428
+#: ../src/helper/win/writejob.cpp:472
 #, qt-format
 msgctxt "WriteJob|"
 msgid "Wrote %1 out of %2"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:454
+#: ../src/helper/win/writejob.cpp:499
 #, fuzzy
-#| msgctxt "ReleaseVariant|"
-#| msgid "Unable to rename the temporary file."
 msgctxt "WriteJob|"
 msgid "Failed to read the image file: "
 msgstr "Временният файл не може да се преименова."
 
-#: ../src/helper/win/writejob.cpp:460
+#: ../src/helper/win/writejob.cpp:505
 #, qt-format
 msgctxt "WriteJob|"
 msgid "Failed to write entire image. Total written: %1 out of %2"
 msgstr ""
 
-#: ../src/helper/win/writejob.cpp:480
+#: ../src/helper/win/writejob.cpp:533
 #, fuzzy
-#| msgctxt "WriteJob|"
-#| msgid "Couldn't open the drive for writing"
 msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr "Не мога да отворя устройството за запис"
 
-#: ../src/app/qml/main.qml:80 ../src/app/qml/main.qml:127
+#: ../src/app/qml/main.qml:136 ../src/app/qml/main.qml:175
 msgctxt "main|"
-msgid "Fedora Media Writer"
-msgstr "Fedora Media Writer"
+msgid "Ro-ASD MediaWriter"
+msgstr ""
 
-#: ../src/app/qml/main.qml:99
-msgctxt "main|"
-msgid "Select Fedora Version"
-msgstr "Избор на версия на Fedora"
-
-#: ../src/app/qml/main.qml:113
+#: ../src/app/qml/main.qml:155
 msgctxt "main|"
 msgid "Select Drive"
 msgstr "Избор на диск"
 
-#: ../src/app/qml/main.qml:138
+#: ../src/app/qml/main.qml:186
 msgctxt "main|"
 msgid "Restore"
 msgstr "Възстанови"
 
+#. (itstool) path: component/id
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:4
+msgid "org.roasd.MediaWriter"
+msgstr ""
+
+#. (itstool) path: component/launchable
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:5
+msgid "org.roasd.MediaWriter.desktop"
+msgstr ""
+
+#. (itstool) path: component/project_license
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:6
+msgid "GPL-2.0-or-later"
+msgstr ""
+
+#. (itstool) path: component/metadata_license
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:7
+msgid "CC0-1.0"
+msgstr ""
+
 #. #-#-#-#-#  appstream.pot (PACKAGE VERSION)  #-#-#-#-#
 #. (itstool) path: component/name
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:9
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:3
-msgid "Fedora Media Writer"
-msgstr "Fedora Media Writer"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:8
+#: ../src/app/data/org.roasd.MediaWriter.desktop:3
+msgid "Ro-ASD MediaWriter"
+msgstr ""
 
 #. (itstool) path: component/summary
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
-msgid "Create a Fedora live USB drive"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:9
+msgid "Create a Ro-ASD USB drive"
+msgstr ""
+
+#. (itstool) path: branding/color
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:11
+msgid "#3059A6"
+msgstr ""
+
+#. (itstool) path: branding/color
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:12
+msgid "#7DA2E8"
 msgstr ""
 
 #. (itstool) path: description/p
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:16
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:15
 msgid ""
-"A tool to create a bootable live USB drive with an edition of Fedora. Not "
-"only can Fedora Media Writer write an image to your flash drive, it can also "
-"download it for you. It offers official editions (Server, Workstation), "
-"Fedora spins (KDE Plasma Desktop, Xfce Desktop, Cinnamon Desktop,...), and "
-"Fedora Labs (Design Suite, Security Lab,...). It provides basic information "
-"about each of them to help you make the right choice."
+"Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed "
+"checksums and writes them to a USB drive in one step."
 msgstr ""
-"Инструмент за създаване на зареждащо живо USB устройство с Fedora. Fedora "
-"Media Writer записва образ на Вашия флаш диск, но също може и да го свали "
-"вместо Вас. Той предлага основните предназначения (Server, Workstation), "
-"Fedora компилации (KDE Plasma Desktop, Xfce Desktop, Cinnamon Desktop,...) и "
-"Fedora Labs (Design Suite, Security Lab,...). Програмата предоставя основна "
-"информация за всяка от версиите, за да Ви помогне да направите правилния "
-"избор."
 
 #. (itstool) path: description/p
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:17
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:16
 msgid ""
-"Fedora Media Writer can also write other bootable ISOs loaded from your "
-"local disk, but keep in mind that it's only tested with Fedora images."
+"It can also write a disk image from your computer or restore a USB drive to "
+"normal storage."
 msgstr ""
-"Fedora Media Writer също може да записва други зареждащи ISO образи, "
-"заредени от твърдия Ви диск, но имайте предвид, че това е тествано само с "
-"образи на Fedora."
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:20
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:19
 msgid "iso"
 msgstr ""
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:21
-msgid "fedora"
-msgstr ""
-
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:22
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:20
 msgid "usb"
 msgstr ""
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:21
 #, fuzzy
-#| msgctxt "main|"
-#| msgid "Write"
 msgid "writer"
 msgstr "Записване"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:22
 msgid "live"
 msgstr ""
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
-msgid "spin"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:23
+msgid "ro-asd"
 msgstr ""
 
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
-msgid "creator"
+#. (itstool) path: component/url
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:25
+msgid "https://github.com/Project-Ro-ASD/Ro-MediaWriter"
 msgstr ""
 
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
-msgid "media"
+#. (itstool) path: component/url
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:26
+msgid "https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues"
 msgstr ""
 
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:48
-msgid "Write Fedora images to your portable drives"
-msgstr "Записва образи на Fedora на преносими устройства"
+#. (itstool) path: developer/name
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:28
+msgid "Ro-ASD"
+msgstr ""
 
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:98
-msgid "fmw;usb;iso;bootable;"
-msgstr "fmw;usb;iso;bootable;"
+#: ../src/app/data/org.roasd.MediaWriter.desktop:5
+msgid "Write Ro-ASD images to USB drives"
+msgstr ""
+
+#: ../src/app/data/org.roasd.MediaWriter.desktop:11
+msgid "usb;iso;bootable;ro-asd;"
+msgstr ""
 
 #: NSIS:AdminRightsRequired
 msgctxt "NSIS:AdminRightsRequired"
@@ -1333,253 +1332,3 @@ msgid ""
 "You can download it manually from:\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
 msgstr ""
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Could not find the helper binary. Check your installation."
-#~ msgstr ""
-#~ "Не мога да намеря изпълнимия файл на помощника. Проверете инсталацията."
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Error"
-#~ msgstr "Грешка"
-
-#, qt-format
-#~ msgctxt "MacDrive|"
-#~ msgid "Writing %1 failed"
-#~ msgstr "Записването на %1 не се осъществи"
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Finished!"
-#~ msgstr "Готово!"
-
-#, qt-format
-#~ msgctxt "MacDrive|"
-#~ msgid "Writing %1 was successful"
-#~ msgstr "Записването на %1 беше успешно"
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Could not find the helper binary. Check your installation."
-#~ msgstr ""
-#~ "Не мога да намеря изпълнимия файл на помощника. Проверете инсталацията."
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Finished!"
-#~ msgstr "Готово!"
-
-#, qt-format
-#~ msgctxt "WinDrive|"
-#~ msgid "Writing %1 was successful"
-#~ msgstr "Записването на %1 беше успешно"
-
-#, fuzzy
-#~| msgctxt "LinuxDrive|"
-#~| msgid "Writing %1 failed"
-#~ msgctxt "WinDrive|"
-#~ msgid "Writing has been cancelled"
-#~ msgstr "Записването на %1 не се осъществи"
-
-#~ msgid "A tool to create a live USB drive with an edition of Fedora"
-#~ msgstr "Инструмент за създаване на USB устройство с живо издание на Fedora"
-
-#~ msgctxt "main|"
-#~ msgid "Cancel"
-#~ msgstr "Отказ"
-
-#~ msgctxt "Release|"
-#~ msgid "Emerging Fedora Editions"
-#~ msgstr "Нововъзникнали издания на Fedora"
-
-#~ msgctxt "VersionPage|"
-#~ msgid "Emerging Editions"
-#~ msgstr "Нововъзникнали издания"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "Checking the written data"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verifying written data"
-#~ msgstr "Проверявам записаните данни"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "The downloaded image is corrupted"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verifying downloaded image"
-#~ msgstr "Сваленият образ е повреден"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "Writing"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Writing"
-#~ msgstr "Записвам"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "Download failed"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Download failed"
-#~ msgstr "Свалянето се провали"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "Downloading"
-#~ msgctxt "main|"
-#~ msgid "Downloading"
-#~ msgstr "Сваляне"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "Writing"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Write verifying"
-#~ msgstr "Записвам"
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "Write the image immediately when the download is finished"
-#~ msgstr "Запиши образа веднага след като бъде свален"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid ""
-#~ "Fedora %1 was released! Check it out!<br>If you want a stable, finished "
-#~ "system, it's better to stay at version %2."
-#~ msgstr ""
-#~ "Излезе Fedora %1! Пробвайте я!<br>Ако желаете стабилна, завършена "
-#~ "система, по-добре останете на версия %2."
-
-#~ msgctxt "ImageDetails|"
-#~ msgid ", released on %1"
-#~ msgstr ", излязла на %1"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "Other variants..."
-#~ msgstr "Други варианти..."
-
-#~ msgctxt "ImageList|"
-#~ msgid "Find an operating system image"
-#~ msgstr "Намерете образ на операционната система"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Checking for new releases"
-#~ msgstr "Проверка за нови издания"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Version %1"
-#~ msgstr "Версия %1"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Display additional Fedora flavors"
-#~ msgstr "Покажи допълнителни предназначения на Fedora"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Cancel"
-#~ msgstr "Отказ"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Restore"
-#~ msgstr "Възстанови"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Close"
-#~ msgstr "Затвори"
-
-#~ msgctxt "main|"
-#~ msgid ""
-#~ "You inserted <b>%1</b> that already contains a live system.<br>Do you "
-#~ "want to restore it to factory settings?"
-#~ msgstr ""
-#~ "Поставили сте <b>%1</b>, което вече съдържа жива система.<br>Искате ли "
-#~ "връщане до фабричното състояние?"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Server"
-#~ msgstr "Fedora Media Writer"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "silverblue"
-#~ msgstr "Fedora Разновидности"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Silverblue"
-#~ msgstr "Fedora Разновидности"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora LXQt Desktop"
-#~ msgstr "Fedora Labs"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Cinnamon Desktop"
-#~ msgstr "Fedora Labs"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora LXDE Desktop"
-#~ msgstr "Fedora Labs"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora SoaS Desktop"
-#~ msgstr "Fedora Labs"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "design_suite"
-#~ msgstr "Fedora Media Writer"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Design Suite"
-#~ msgstr "Fedora Media Writer"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgid "Fedora Games"
-#~ msgstr "Fedora Labs"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Robotics Suite"
-#~ msgstr "Fedora Media Writer"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "scientific"
-#~ msgstr "Fedora Разновидности"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Scientific"
-#~ msgstr "Fedora Разновидности"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Security Lab"
-#~ msgstr "Fedora Labs"

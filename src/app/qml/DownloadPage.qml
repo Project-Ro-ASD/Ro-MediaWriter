@@ -61,9 +61,9 @@ Page {
 
     property string leftStr: leftSize <= 0 ? "" :
                                                 (leftSize < 1024) ? qsTr(" (%1").arg(leftSize) :
-                                                                    (leftSize < (1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024).toFixed(1)) :
-                                                                                                (leftSize < (1024 * 1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024 / 1024).toFixed(1)) :
-                                                                                                                                    qsTr(" (%1").arg((leftSize / 1024 / 1024 / 1024).toFixed(1))
+                                                                    (leftSize < (1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024).toLocaleString(Qt.locale(), "f", 1)) :
+                                                                                                (leftSize < (1024 * 1024 * 1024)) ? qsTr(" (%1").arg((leftSize / 1024 / 1024).toLocaleString(Qt.locale(), "f", 1)) :
+                                                                                                                                    qsTr(" (%1").arg((leftSize / 1024 / 1024 / 1024).toLocaleString(Qt.locale(), "f", 1))
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
         spacing: 0
@@ -127,7 +127,7 @@ Page {
         QQC2.Label {
             id: messageInsertDrive
             visible: currentStatus === Units.DownloadStatus.Ready && !availableDrives
-            text: qsTr("Please insert an USB drive.")
+            text: qsTr("Please insert a USB drive.")
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }

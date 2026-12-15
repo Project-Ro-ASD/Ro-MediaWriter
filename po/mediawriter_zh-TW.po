@@ -15,7 +15,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-24 15:36+0100\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-11-24 06:18+0000\n"
 "Last-Translator: hsu zangmen <chzang55@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.fedoraproject.org/"
@@ -28,282 +28,291 @@ msgstr ""
 "X-Generator: Weblate 2026.11.2\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/app/qml/AboutDialog.qml:48
+#: ../src/app/qml/AboutDialog.qml:40
 msgctxt "AboutDialog|"
-msgid "About Fedora Media Writer"
-msgstr "關於 Fedora 媒體寫入器"
+msgid "About Ro-ASD MediaWriter"
+msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:57
+#: ../src/app/qml/AboutDialog.qml:49
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Version %1"
 msgstr "版本 %1"
 
-#: ../src/app/qml/AboutDialog.qml:64
+#: ../src/app/qml/AboutDialog.qml:56
 msgctxt "AboutDialog|"
-msgid "Fedora Media Writer is now checking for new releases"
-msgstr "Fedora 媒體寫入器正在檢查是否有新的發行版"
+msgid "Ro-ASD MediaWriter is checking for new releases"
+msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:70
+#: ../src/app/qml/AboutDialog.qml:62
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Please report bugs or your suggestions on %1"
 msgstr "若要回報臭蟲或給予建議，請前往 %1"
 
-#: ../src/app/qml/AboutDialog.qml:93
+#: ../src/app/qml/AboutDialog.qml:84
 msgctxt "AboutDialog|"
 msgid "Close"
 msgstr "關閉"
 
-#: ../src/app/qml/CancelDialog.qml:65
+#: ../src/app/qml/CancelDialog.qml:48
 msgctxt "CancelDialog|"
 msgid "Cancel Download?"
 msgstr "是否取消下載程序？"
 
-#: ../src/app/qml/CancelDialog.qml:67
+#: ../src/app/qml/CancelDialog.qml:50
 msgctxt "CancelDialog|"
 msgid "Cancel Writing?"
 msgstr "是否取消寫入程序？"
 
-#: ../src/app/qml/CancelDialog.qml:69
+#: ../src/app/qml/CancelDialog.qml:52
 msgctxt "CancelDialog|"
 msgid "Cancel Verification?"
 msgstr "是否取消驗證程序？"
 
-#: ../src/app/qml/CancelDialog.qml:76
+#: ../src/app/qml/CancelDialog.qml:59
 msgctxt "CancelDialog|"
 msgid ""
 "Download and media writing will be aborted. This process can be resumed any "
 "time later."
 msgstr "將取消下載及媒體寫入程序。事後仍可隨時繼續本程序。"
 
-#: ../src/app/qml/CancelDialog.qml:78
+#: ../src/app/qml/CancelDialog.qml:61
 msgctxt "CancelDialog|"
 msgid ""
 "Writing process will be aborted and your drive will have to be restored "
 "afterwards."
 msgstr "寫入程序將會終止，且您的磁碟機之後會需要還原。"
 
-#: ../src/app/qml/CancelDialog.qml:80
+#: ../src/app/qml/CancelDialog.qml:63
 msgctxt "CancelDialog|"
 msgid "This operation is safe to be cancelled."
 msgstr "本動作可安全取消。"
 
-#: ../src/app/qml/CancelDialog.qml:97
+#: ../src/app/qml/CancelDialog.qml:80
 msgctxt "CancelDialog|"
 msgid "Continue"
 msgstr "繼續"
 
-#: ../src/app/qml/CancelDialog.qml:118
+#: ../src/app/qml/CancelDialog.qml:101
 msgctxt "CancelDialog|"
 msgid "Cancel Download"
 msgstr "取消下載"
 
-#: ../src/app/qml/CancelDialog.qml:120
+#: ../src/app/qml/CancelDialog.qml:103
 msgctxt "CancelDialog|"
 msgid "Cancel Writing"
 msgstr "取消寫入"
 
-#: ../src/app/qml/CancelDialog.qml:122
+#: ../src/app/qml/CancelDialog.qml:105
 msgctxt "CancelDialog|"
 msgid "Cancel Verification"
 msgstr "取消驗證"
 
-#: ../src/app/qml/CancelDialog.qml:124
+#: ../src/app/qml/CancelDialog.qml:107
 msgctxt "CancelDialog|"
 msgid "Cancel"
 msgstr "取消"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:52
+#: ../src/app/qml/DeviceWarningDialog.qml:40
 msgctxt "DeviceWarningDialog|"
 msgid "Erase confirmation"
 msgstr "清除確認"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:57
+#: ../src/app/qml/DeviceWarningDialog.qml:45
 #, qt-format
 msgctxt "DeviceWarningDialog|"
-msgid ""
-"The entire device (all of %1) will be erased and the selected image will be "
-"written to it. Do you want to continue?"
+msgid "%1 (%2) will be erased to write %3."
 msgstr ""
-"整個裝置 (%1 的所有內容) 將會被清除，而選取的映像檔將會寫入其中。 您要繼續"
-"嗎？"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:72
+#: ../src/app/qml/DeviceWarningDialog.qml:45
+msgctxt "DeviceWarningDialog|"
+msgid "The selected drive was disconnected."
+msgstr ""
+
+#: ../src/app/qml/DeviceWarningDialog.qml:60
 msgctxt "DeviceWarningDialog|"
 msgid "Cancel"
 msgstr "取消"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:88
+#: ../src/app/qml/DeviceWarningDialog.qml:80
 msgctxt "DeviceWarningDialog|"
 msgid "Write"
 msgstr "寫入"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:90
+#: ../src/app/qml/DeviceWarningDialog.qml:82
+msgctxt "DeviceWarningDialog|"
+msgid "Download"
+msgstr ""
+
+#: ../src/app/qml/DeviceWarningDialog.qml:83
 msgctxt "DeviceWarningDialog|"
 msgid "Download && Write"
 msgstr "下載並寫入"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:91
-msgctxt "DeviceWarningDialog|"
-msgid "Download & Write"
-msgstr "下載並寫入"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:103
+#: ../src/app/qml/DeviceWarningDialog.qml:95
 msgctxt "DeviceWarningDialog|"
 msgid "GB"
 msgstr "GB"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:105
+#: ../src/app/qml/DeviceWarningDialog.qml:97
 msgctxt "DeviceWarningDialog|"
 msgid "MB"
 msgstr "MB"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:107
+#: ../src/app/qml/DeviceWarningDialog.qml:99
 msgctxt "DeviceWarningDialog|"
 msgid "KB"
 msgstr "KB"
 
-#: ../src/app/qml/DeviceWarningDialog.qml:109
+#: ../src/app/qml/DeviceWarningDialog.qml:101
 msgctxt "DeviceWarningDialog|"
 msgid "Bytes"
 msgstr "位元組"
 
-#: ../src/app/downloadmanager.cpp:235
+#: ../src/app/downloadmanager.cpp:241
 msgctxt "Download|"
 msgid "Unable to fetch the requested image."
 msgstr "無法取得請求映像檔。"
 
 #: ../src/app/downloadmanager.cpp:335
 msgctxt "Download|"
+msgid "The server returned an invalid download range."
+msgstr ""
+
+#: ../src/app/downloadmanager.cpp:365
+msgctxt "Download|"
 msgid "You ran out of space in your Downloads folder."
 msgstr "您的「下載」資料夾空間已經用盡。"
 
-#: ../src/app/downloadmanager.cpp:337
+#: ../src/app/downloadmanager.cpp:367
 msgctxt "Download|"
 msgid "The download file is not writable."
 msgstr "下載檔案無法寫入。"
 
-#: ../src/app/downloadmanager.cpp:425
+#: ../src/app/downloadmanager.cpp:475
 msgctxt "Download|"
 msgid "Connection timed out"
 msgstr "連線超過時間"
 
-#: ../src/app/qml/DownloadPage.qml:36
+#: ../src/app/qml/DownloadPage.qml:37
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "%1 Successfully Written"
 msgstr "已成功寫入 %1"
 
-#: ../src/app/qml/DownloadPage.qml:38
+#: ../src/app/qml/DownloadPage.qml:39
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Writing %1"
 msgstr "正在寫入 %1"
 
-#: ../src/app/qml/DownloadPage.qml:40
+#: ../src/app/qml/DownloadPage.qml:41
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Downloading %1"
 msgstr "正在下載 %1"
 
-#: ../src/app/qml/DownloadPage.qml:42
+#: ../src/app/qml/DownloadPage.qml:43
+#, qt-format
+msgctxt "DownloadPage|"
+msgid "Download of %1 paused"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:45
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Preparing %1"
 msgstr "正在準備 %1"
 
-#: ../src/app/qml/DownloadPage.qml:44
+#: ../src/app/qml/DownloadPage.qml:47
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Ready to write %1"
 msgstr "準備進行寫入 %1"
 
-#: ../src/app/qml/DownloadPage.qml:46
+#: ../src/app/qml/DownloadPage.qml:49
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Failed to download %1"
 msgstr "下載 %1 失敗"
 
-#: ../src/app/qml/DownloadPage.qml:54
+#: ../src/app/qml/DownloadPage.qml:57
 msgctxt "DownloadPage|"
 msgid " B left)"
 msgstr " B 剩餘）"
 
-#: ../src/app/qml/DownloadPage.qml:55
+#: ../src/app/qml/DownloadPage.qml:58
 msgctxt "DownloadPage|"
 msgid " KB left)"
 msgstr " KB 剩餘）"
 
-#: ../src/app/qml/DownloadPage.qml:56
+#: ../src/app/qml/DownloadPage.qml:59
 msgctxt "DownloadPage|"
 msgid " MB left)"
 msgstr " MB 剩餘）"
 
-#: ../src/app/qml/DownloadPage.qml:57
+#: ../src/app/qml/DownloadPage.qml:60
 msgctxt "DownloadPage|"
 msgid " GB left)"
 msgstr " GB 剩餘）"
 
-#: ../src/app/qml/DownloadPage.qml:60 ../src/app/qml/DownloadPage.qml:61
-#: ../src/app/qml/DownloadPage.qml:62 ../src/app/qml/DownloadPage.qml:63
+#: ../src/app/qml/DownloadPage.qml:63 ../src/app/qml/DownloadPage.qml:64
+#: ../src/app/qml/DownloadPage.qml:65 ../src/app/qml/DownloadPage.qml:66
 #, qt-format
 msgctxt "DownloadPage|"
 msgid " (%1"
 msgstr " （%1"
 
-#: ../src/app/qml/DownloadPage.qml:73
+#: ../src/app/qml/DownloadPage.qml:76
 msgctxt "DownloadPage|"
 msgid "Your drive was unplugged during the process"
 msgstr "在此過程中，您的驅動器被拔掉了"
 
-#: ../src/app/qml/DownloadPage.qml:106
+#: ../src/app/qml/DownloadPage.qml:111
+msgctxt "DownloadPage|"
+msgid "The downloaded part is kept. Resume continues where it stopped."
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:112
 msgctxt "DownloadPage|"
 msgid "Downloads are saved to the downloads folder."
 msgstr "下載的檔案已存至「下載」資料夾中。"
 
-#: ../src/app/qml/DownloadPage.qml:116
+#: ../src/app/qml/DownloadPage.qml:122
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "By writing, you will lose all of the data on %1."
 msgstr "如果寫入，您將遺失 %1 上存的所有資料。"
 
-#: ../src/app/qml/DownloadPage.qml:124
+#: ../src/app/qml/DownloadPage.qml:130
 msgctxt "DownloadPage|"
-msgid "Please insert an USB drive."
-msgstr "請插入 USB 驅動器。"
+msgid "Please insert a USB drive."
+msgstr ""
 
-#: ../src/app/qml/DownloadPage.qml:133
+#: ../src/app/qml/DownloadPage.qml:139
 msgctxt "DownloadPage|"
 msgid ""
 "Your drive is being resized to a smaller capacity. You may resize it back to "
-"normal by running Fedora Media Writer again and selecting the Restore option."
+"normal by running Ro-ASD MediaWriter again and selecting the Restore option."
 msgstr ""
-"您的磁碟正被調整為較小的容量。您可以再次執行 Fedora Media Writer 並選擇「還原"
-"」選項，將其恢復至原始容量。"
 
-#: ../src/app/qml/DownloadPage.qml:141
+#: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
 msgid "Selected:"
 msgstr "已選取："
 
-#: ../src/app/qml/DownloadPage.qml:141
+#: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
 msgid "None"
 msgstr "無"
 
-#: ../src/app/qml/DownloadPage.qml:149
-#, qt-format
+#: ../src/app/qml/DownloadPage.qml:155
 msgctxt "DownloadPage|"
-msgid ""
-"Your board or device is not supported by Fedora Media Writer yet. Please "
-"check <a href=%1>this page</a> for more information about its compatibility "
-"with Fedora and how to create bootable media for it."
+msgid "This image may be incompatible with your hardware."
 msgstr ""
-"Fedora 媒體寫入器尚未支援您的主機板或裝置。請查看<a href=%1>此頁面</a>瞭解更"
-"多其與 Fedora 的相容性資訊，以及製作可開機媒體的方法。"
 
-#: ../src/app/qml/DownloadPage.qml:160
+#: ../src/app/qml/DownloadPage.qml:166
 #, qt-format
 msgctxt "DownloadPage|"
 msgid ""
@@ -311,192 +320,251 @@ msgid ""
 "drive by accident!"
 msgstr "選取的裝置大小為 %1。您可能意外選成外接磁碟機了！"
 
-#: ../src/app/qml/DownloadPage.qml:168
+#: ../src/app/qml/DownloadPage.qml:174
 #, qt-format
 msgctxt "DownloadPage|"
 msgid "Restart and boot from %1 to start using %2."
 msgstr "重新開機，並選擇用 %1 啟動，即可開始使用 %2。"
 
-#: ../src/app/qml/DownloadPage.qml:235
+#: ../src/app/qml/DownloadPage.qml:249
 msgctxt "DownloadPage|"
 msgid "Cancel"
 msgstr "取消"
 
-#: ../src/app/qml/DownloadPage.qml:262
+#: ../src/app/qml/DownloadPage.qml:280
 msgctxt "DownloadPage|"
 msgid "Write"
 msgstr "寫入"
 
-#: ../src/app/qml/DownloadPage.qml:264
+#: ../src/app/qml/DownloadPage.qml:282
 msgctxt "DownloadPage|"
 msgid "Finish"
 msgstr "完成"
 
-#: ../src/app/qml/DownloadPage.qml:266
+#: ../src/app/qml/DownloadPage.qml:284
+msgctxt "DownloadPage|"
+msgid "Pause"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:286
+msgctxt "DownloadPage|"
+msgid "Resume"
+msgstr ""
+
+#: ../src/app/qml/DownloadPage.qml:288
 msgctxt "DownloadPage|"
 msgid "Retry"
 msgstr "重試"
 
-#: ../src/app/drivemanager.cpp:288
+#: ../src/app/drivemanager.cpp:272
 msgctxt "Drive|"
 msgid "The drive was removed while it was written to."
 msgstr "在寫入過程中，磁碟被移除了。"
 
-#: ../src/app/drivemanager.cpp:391
+#: ../src/app/drivemanager.cpp:398
 msgctxt "Drive|"
 msgid "This drive is not large enough."
 msgstr "此磁碟機空間不足。"
 
-#: ../src/app/drivemanager.cpp:397
+#: ../src/app/drivemanager.cpp:406
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
 msgstr "找不到輔助程式二進位檔。請檢查您的安裝設定。"
 
-#: ../src/app/drivemanager.cpp:435
+#: ../src/app/drivemanager.cpp:447
+msgctxt "Drive|"
+msgid ""
+"The image was written, but the check was stopped. The drive may not work."
+msgstr ""
+
+#: ../src/app/drivemanager.cpp:449
 msgctxt "Drive|"
 msgid "Stopped before writing has finished."
 msgstr "在寫入尚未完成之前便停止了。"
 
-#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#: ../src/app/drivemanager.cpp:521
 msgctxt "Drive|"
 msgid "Finished!"
 msgstr "己完成！"
 
-#: ../src/app/drivemanager.cpp:503 ../src/app/drivemanager.cpp:530
+#: ../src/app/drivemanager.cpp:521
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 was successful"
 msgstr "寫入 %1 已成功"
 
-#: ../src/app/drivemanager.cpp:536
+#: ../src/app/drivemanager.cpp:552
+msgctxt "Drive|"
+msgid "The written data could not be checked. The drive may not work."
+msgstr ""
+
+#: ../src/app/drivemanager.cpp:556
 msgctxt "Drive|"
 msgid "Error"
 msgstr "錯誤"
 
-#: ../src/app/drivemanager.cpp:536
+#: ../src/app/drivemanager.cpp:556
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 failed"
 msgstr "寫入 %1 失敗"
 
-#: ../src/app/qml/DrivePage.qml:30
+#: ../src/app/qml/DrivePage.qml:31
 msgctxt "DrivePage|"
 msgid "Write Options"
 msgstr "寫入選項"
 
-#: ../src/app/qml/DrivePage.qml:37
+#: ../src/app/qml/DrivePage.qml:38
 msgctxt "DrivePage|"
-msgid "Version"
-msgstr "版本"
+msgid "Release"
+msgstr ""
 
-#: ../src/app/qml/DrivePage.qml:59
-msgctxt "DrivePage|"
-msgid "Hardware Architecture"
-msgstr "硬體架構"
-
-#: ../src/app/qml/DrivePage.qml:76
+#: ../src/app/qml/DrivePage.qml:55
 msgctxt "DrivePage|"
 msgid "Selected file"
 msgstr "選擇的檔案"
 
-#: ../src/app/qml/DrivePage.qml:83
+#: ../src/app/qml/DrivePage.qml:102
 msgctxt "DrivePage|"
-msgid "None"
-msgstr "無"
+msgid "Drop to select this file"
+msgstr ""
 
-#: ../src/app/qml/DrivePage.qml:91
+#: ../src/app/qml/DrivePage.qml:105
+msgctxt "DrivePage|"
+msgid "None – select a file or drop it here"
+msgstr ""
+
+#: ../src/app/qml/DrivePage.qml:114
 msgctxt "DrivePage|"
 msgid "Select..."
 msgstr "選擇…"
 
-#: ../src/app/qml/DrivePage.qml:108
+#: ../src/app/qml/DrivePage.qml:131
 msgctxt "DrivePage|"
 msgid "Image files"
 msgstr "映像檔"
 
-#: ../src/app/qml/DrivePage.qml:108
+#: ../src/app/qml/DrivePage.qml:131
 msgctxt "DrivePage|"
 msgid "All files (*)"
 msgstr "所有檔案 (*)"
 
-#: ../src/app/qml/DrivePage.qml:119
+#: ../src/app/qml/DrivePage.qml:143
 msgctxt "DrivePage|"
 msgid "USB Drive"
 msgstr "USB 磁碟機"
 
-#: ../src/app/qml/DrivePage.qml:127
+#: ../src/app/qml/DrivePage.qml:151
 msgctxt "DrivePage|"
 msgid "There are no portable drives connected"
 msgstr "尚未連接卸除式裝置"
 
-#: ../src/app/qml/DrivePage.qml:146
+#: ../src/app/qml/DrivePage.qml:151
+msgctxt "DrivePage|"
+msgid "Select a drive"
+msgstr ""
+
+#: ../src/app/qml/DrivePage.qml:170 ../src/app/qml/DrivePage.qml:186
 msgctxt "DrivePage|"
 msgid "Download"
 msgstr "下載"
 
-#: ../src/app/qml/DrivePage.qml:151
+#: ../src/app/qml/DrivePage.qml:175
 msgctxt "DrivePage|"
 msgid "Delete download after writing"
 msgstr "寫入後刪除下載檔案"
 
-#: ../src/app/qml/DrivePage.qml:160
+#: ../src/app/qml/DrivePage.qml:184
 msgctxt "DrivePage|"
 msgid "Write"
 msgstr "寫入"
 
-#: ../src/app/qml/DrivePage.qml:162
+#: ../src/app/qml/DrivePage.qml:187
 msgctxt "DrivePage|"
 msgid "Download && Write"
 msgstr "下載並寫入"
 
-#: ../src/app/qml/DrivePage.qml:163
-msgctxt "DrivePage|"
-msgid "Download & Write"
-msgstr "下載並寫入"
+#: ../src/helper/linux/job.cpp:50
+msgctxt "Job|"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
 
-#: ../src/app/linuxdrivemanager.cpp:137
+#: ../src/app/linuxdrivemanager.cpp:168
 msgctxt "LinuxDriveProvider|"
 msgid "UDisks2 seems to be unavailable or unaccessible on your system."
 msgstr "您系統上的 UDisk2 似乎無法使用或無法存取。"
 
-#: ../src/app/qml/MainPage.qml:29
+#: ../src/app/qml/MainPage.qml:30
 msgctxt "MainPage|"
-msgid "Select Image Source"
-msgstr "選擇映像檔來源"
+msgid "Choose a Ro-ASD release"
+msgstr ""
 
-#: ../src/app/qml/MainPage.qml:33
-msgctxt "MainPage|"
-msgid "Download automatically"
-msgstr "自動下載"
-
-#: ../src/app/qml/MainPage.qml:40
-msgctxt "MainPage|"
-msgid "Select .iso file"
-msgstr "選擇 .iso 檔案"
-
-#: ../src/app/qml/MainPage.qml:50
+#: ../src/app/qml/MainPage.qml:43
 #, qt-format
 msgctxt "MainPage|"
-msgid "Restore <b>%1</b>"
-msgstr "還原 <b>%1</b>"
+msgid "%1 GB"
+msgstr ""
 
-#: ../src/app/qml/MainPage.qml:50
+#: ../src/app/qml/MainPage.qml:44
 #, qt-format
 msgctxt "MainPage|"
-msgid "Restore a USB drive (%1 available)"
-msgstr "還原 USB 磁碟機（剩餘 %1）"
+msgid "%1 MB"
+msgstr ""
 
-#: ../src/app/qml/MainPage.qml:62
+#: ../src/app/qml/MainPage.qml:120
+msgctxt "MainPage|"
+msgid "Loading Ro-ASD releases…"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:124
+msgctxt "MainPage|"
+msgid "There is no team test image at the moment."
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:125
+msgctxt "MainPage|"
+msgid "No Ro-ASD release has been published yet. Try again later."
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:132
+msgctxt "MainPage|"
+msgid "Try again"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:140
+msgctxt "MainPage|"
+msgid "Show the current team test image"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:159
+msgctxt "MainPage|"
+msgid "Write an image file…"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:175
+#, qt-format
+msgctxt "MainPage|"
+msgid "Restore %1"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:175
+msgctxt "MainPage|"
+msgid "Restore a USB drive"
+msgstr ""
+
+#: ../src/app/qml/MainPage.qml:183
 msgctxt "MainPage|"
 msgid "About"
 msgstr "關於"
 
-#: ../src/app/qml/Page.qml:99
+#: ../src/app/qml/Page.qml:100
 msgctxt "Page|"
 msgid "Previous"
 msgstr "上一步"
 
-#: ../src/app/qml/Page.qml:109
+#: ../src/app/qml/Page.qml:110
 msgctxt "Page|"
 msgid "Next"
 msgstr "下一步"
@@ -516,42 +584,42 @@ msgctxt "PortalFileDialog|"
 msgid "Open File"
 msgstr "開啟檔案"
 
-#: ../src/helper/win/writejob.cpp:360
+#: ../src/helper/win/writejob.cpp:404
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 TB"
 msgstr "%1 TB"
 
-#: ../src/helper/win/writejob.cpp:362
+#: ../src/helper/win/writejob.cpp:406
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 GB"
 msgstr "%1 GB"
 
-#: ../src/helper/win/writejob.cpp:364
+#: ../src/helper/win/writejob.cpp:408
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 MB"
 msgstr "%1 MB"
 
-#: ../src/helper/win/writejob.cpp:366
+#: ../src/helper/win/writejob.cpp:410
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 KB"
 msgstr "%1 KB"
 
-#: ../src/helper/win/writejob.cpp:369
+#: ../src/helper/win/writejob.cpp:413
 #, qt-format
 msgctxt "QFileSystemModel|"
 msgid "%1 byte(s)"
 msgstr "%1 位元組"
 
-#: ../src/app/releasemanager.cpp:422
+#: ../src/app/releasemanager.cpp:249
 msgctxt "Release|"
 msgid "Pick a file from your drive(s)"
 msgstr "請從裝置中挑選檔案"
 
-#: ../src/app/releasemanager.cpp:423
+#: ../src/app/releasemanager.cpp:250
 msgctxt "Release|"
 msgid ""
 "<p>Here you can choose a OS image from your hard drive to be written to your "
@@ -561,236 +629,295 @@ msgstr ""
 "<p>此處您可以從您的硬碟機選擇要寫入至快閃式磁碟中的作業系統映像檔</p><p>目前"
 "僅支援寫入原生磁碟映像檔 (.iso 或 .bin)</p>"
 
-#: ../src/app/releasemanager.cpp:454
-msgctxt "Release|"
-msgid "Fedora Spins"
-msgstr "Fedora Spins"
-
-#: ../src/app/releasemanager.cpp:456
-msgctxt "Release|"
-msgid "Fedora Labs"
-msgstr "Fedora 實驗室"
-
-#: ../src/app/releasemanager.cpp:458
-msgctxt "Release|"
-msgid "Fedora Atomic Desktops"
-msgstr "Fedora 原子桌面"
-
-#: ../src/app/releasemanager.cpp:460
-msgctxt "Release|"
-msgid "Other"
-msgstr "其他"
-
-#: ../src/app/releasemanager.cpp:1106
+#: ../src/app/releasemanager.cpp:935
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 64bit"
 msgstr "Intel/AMD 64 位元"
 
-#: ../src/app/releasemanager.cpp:1106
+#: ../src/app/releasemanager.cpp:935
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (64-bit)"
 msgstr "適合 Intel、AMD 和其他相容 PC 的 ISO 映像檔格式（64 位元）"
 
-#: ../src/app/releasemanager.cpp:1107
+#: ../src/app/releasemanager.cpp:936
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 32bit"
 msgstr "Intel/AMD 32 位元"
 
-#: ../src/app/releasemanager.cpp:1107
+#: ../src/app/releasemanager.cpp:936
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (32-bit)"
 msgstr "適合 Intel、AMD 和其他相容 PC 的 ISO 映像檔格式（32 位元）"
 
-#: ../src/app/releasemanager.cpp:1108
+#: ../src/app/releasemanager.cpp:937
 msgctxt "ReleaseArchitecture|"
 msgid "ARM v7"
 msgstr "ARM v7"
 
-#: ../src/app/releasemanager.cpp:1108
+#: ../src/app/releasemanager.cpp:937
 msgctxt "ReleaseArchitecture|"
 msgid ""
 "LZMA-compressed raw image for ARM v7-A machines like the Raspberry Pi 2 and 3"
 msgstr "適用於 ARM v7-A 機器的 LZMA 壓縮原生映像檔，如 Raspberry Pi 2 和 3"
 
-#: ../src/app/releasemanager.cpp:1109
+#: ../src/app/releasemanager.cpp:938
 msgctxt "ReleaseArchitecture|"
 msgid "AArch64"
 msgstr "AArch64"
 
-#: ../src/app/releasemanager.cpp:1109
+#: ../src/app/releasemanager.cpp:938
 msgctxt "ReleaseArchitecture|"
 msgid "LZMA-compressed raw image for AArch64 machines"
 msgstr "適用於 AArch64 機器的 LZMA 壓縮原始映像檔"
 
-#: ../src/app/releasemanager.cpp:421
+#: ../src/app/releasemanager.cpp:248
 msgctxt "ReleaseListModel|"
 msgid "Custom image"
 msgstr "自訂映像檔"
 
-#: ../src/app/releasemanager.cpp:965 ../src/app/releasemanager.cpp:977
+#: ../src/app/releasemanager.cpp:259
+msgctxt "ReleaseListModel|"
+msgid "Ro-ASD test image"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:91
+msgctxt "ReleaseManager|"
+msgid ""
+"The list of Ro-ASD releases could not be loaded. Check your internet "
+"connection and try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:118
+msgctxt "ReleaseManager|"
+msgid ""
+"The team test image could not be loaded. Check your internet connection and "
+"try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:722
+msgctxt "ReleaseVariant|"
+msgid ""
+"The downloaded image failed verification and was removed. Retry to download "
+"it again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:732
 msgctxt "ReleaseVariant|"
 msgid "The downloaded image is corrupted"
 msgstr "下載的映像檔有所損壞"
 
-#: ../src/app/releasemanager.cpp:981
+#: ../src/app/releasemanager.cpp:736
 msgctxt "ReleaseVariant|"
 msgid "The downloaded file is not readable."
 msgstr "下載的檔案無法讀取。"
 
-#: ../src/app/releasemanager.cpp:992
+#: ../src/app/releasemanager.cpp:746
 msgctxt "ReleaseVariant|"
 msgid "Unable to rename the temporary file."
 msgstr "無法重新命名暫存檔案。"
 
-#: ../src/app/releasemanager.h:378
+#: ../src/app/releasemanager.cpp:816
+msgctxt "ReleaseVariant|"
+msgid ""
+"The Ro-ASD checksum list is unavailable. Go back to the release list and try "
+"again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:824
+msgctxt "ReleaseVariant|"
+msgid ""
+"The Ro-ASD signature could not be verified. Make sure the GnuPG verifier is "
+"installed."
+msgstr ""
+
+#: ../src/app/releasemanager.h:350
 msgctxt "ReleaseVariant|"
 msgid "Preparing"
 msgstr "正在準備"
 
-#: ../src/app/releasemanager.h:379
+#: ../src/app/releasemanager.h:351
 msgctxt "ReleaseVariant|"
 msgid "Downloading"
 msgstr "下載中"
 
-#: ../src/app/releasemanager.h:380
+#: ../src/app/releasemanager.h:352
 msgctxt "ReleaseVariant|"
 msgid "Checking the download"
 msgstr "檢查下載中"
 
-#: ../src/app/releasemanager.h:381
+#: ../src/app/releasemanager.h:353
 msgctxt "ReleaseVariant|"
 msgid "Ready to write"
 msgstr "準備進行寫入"
 
-#: ../src/app/releasemanager.h:382
+#: ../src/app/releasemanager.h:354
 msgctxt "ReleaseVariant|"
 msgid "Image file was saved to your downloads folder. Writing is not possible"
 msgstr "映像檔已儲存至您的下載資料夾。無法寫入"
 
-#: ../src/app/releasemanager.h:383
+#: ../src/app/releasemanager.h:355
 msgctxt "ReleaseVariant|"
 msgid "Writing"
 msgstr "寫入中"
 
-#: ../src/app/releasemanager.h:384
+#: ../src/app/releasemanager.h:356
 msgctxt "ReleaseVariant|"
 msgid "Checking the written data"
 msgstr "正檢查寫入的資料"
 
-#: ../src/app/releasemanager.h:385
+#: ../src/app/releasemanager.h:357
 msgctxt "ReleaseVariant|"
 msgid "Finished!"
 msgstr "完成！"
 
-#: ../src/app/releasemanager.h:386
+#: ../src/app/releasemanager.h:358
 msgctxt "ReleaseVariant|"
 msgid "The written data is corrupted"
 msgstr "寫入的資料有損毀"
 
-#: ../src/app/releasemanager.h:387
+#: ../src/app/releasemanager.h:359
 msgctxt "ReleaseVariant|"
 msgid "Download failed"
 msgstr "下載失敗"
 
-#: ../src/app/releasemanager.h:388
+#: ../src/app/releasemanager.h:360
 msgctxt "ReleaseVariant|"
 msgid "Error"
 msgstr "錯誤"
 
-#: ../src/app/releasemanager.cpp:738
+#: ../src/app/releasemanager.h:361
+msgctxt "ReleaseVariant|"
+msgid "Download paused"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:473
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "Ro-ASD %1"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:474
+#, qt-format
+msgctxt "ReleaseVersion|"
+msgid "%1 · %2 · %3"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:487
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Alpha"
 msgstr "%1 Alpha"
 
-#: ../src/app/releasemanager.cpp:740
+#: ../src/app/releasemanager.cpp:489
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Beta"
 msgstr "%1 Beta"
 
-#: ../src/app/releasemanager.cpp:742
+#: ../src/app/releasemanager.cpp:491
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Release Candidate"
 msgstr "%1 發行候選 (RC)"
 
-#: ../src/helper/linux/restorejob.cpp:73
+#: ../src/app/releasemanager.cpp:510
+msgctxt "ReleaseVersion|"
+msgid "Stable"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:512
+msgctxt "ReleaseVersion|"
+msgid "Beta"
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:514
+msgctxt "ReleaseVersion|"
+msgid "Team test"
+msgstr ""
+
+#: ../src/helper/linux/restorejob.cpp:76
 msgctxt "RestoreJob|"
 msgid "Failed to open device for writing"
 msgstr "開啟裝置進行寫入失敗"
 
-#: ../src/helper/linux/restorejob.cpp:88 ../src/helper/linux/restorejob.cpp:123
+#: ../src/helper/linux/restorejob.cpp:91 ../src/helper/linux/restorejob.cpp:126
 msgctxt "RestoreJob|"
 msgid "Destination drive is not writable"
 msgstr "目的地磁碟機不可寫入"
 
-#: ../src/helper/linux/restorejob.cpp:100
+#: ../src/helper/linux/restorejob.cpp:103
 msgctxt "RestoreJob|"
 msgid "Failed to get file size"
 msgstr "取得檔案大小失敗"
 
-#: ../src/helper/linux/restorejob.cpp:107
+#: ../src/helper/linux/restorejob.cpp:110
 msgctxt "RestoreJob|"
 msgid "File size is smaller than 128 blocks"
 msgstr "檔案大小必須小於 128 區塊"
 
-#: ../src/helper/linux/restorejob.cpp:114
+#: ../src/helper/linux/restorejob.cpp:117
 msgctxt "RestoreJob|"
 msgid "Failed to move file pointer to the end region"
 msgstr "將檔案指標移至結束區域失敗"
 
-#: ../src/helper/linux/restorejob.cpp:131
+#: ../src/helper/linux/restorejob.cpp:134
 msgctxt "RestoreJob|"
 msgid "Failed to sync data to disk"
 msgstr "同步資料到磁碟失敗"
 
-#: ../src/helper/win/restorejob.cpp:64
+#: ../src/helper/win/restorejob.cpp:48
+msgctxt "RestoreJob|"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
+
+#: ../src/helper/win/restorejob.cpp:78
 msgctxt "RestoreJob|"
 msgid "Couldn't remove drive mountpoints"
 msgstr "無法移除磁碟機掛載點"
 
-#: ../src/helper/win/restorejob.cpp:78
+#: ../src/helper/win/restorejob.cpp:92
 msgctxt "RestoreJob|"
 msgid "Failed to remove partitions from the drive"
 msgstr "無法從磁碟機中刪除分割區"
 
-#: ../src/helper/win/restorejob.cpp:87
+#: ../src/helper/win/restorejob.cpp:101
 msgctxt "RestoreJob|"
 msgid "Failed to open the drive for formatting"
 msgstr "開啟磁碟機格式化失敗"
 
-#: ../src/helper/win/restorejob.cpp:102
+#: ../src/helper/win/restorejob.cpp:116
 msgctxt "RestoreJob|"
 msgid "Couldn't lock the drive"
 msgstr "無法上鎖該裝置"
 
-#: ../src/helper/win/restorejob.cpp:124
+#: ../src/helper/win/restorejob.cpp:138
 msgctxt "RestoreJob|"
 msgid "Failed to clear the partition table on the drive"
 msgstr "清除磁碟機上的磁碟分割表失敗"
 
-#: ../src/helper/win/restorejob.cpp:138
+#: ../src/helper/win/restorejob.cpp:152
 msgctxt "RestoreJob|"
 msgid "Failed to set the drive to RAW partition style"
 msgstr "未能將磁碟機設定為 RAW 磁碟分割樣式"
 
-#: ../src/helper/win/restorejob.cpp:152
+#: ../src/helper/win/restorejob.cpp:166
 msgctxt "RestoreJob|"
 msgid "Failed to create a GPT partition on the drive"
 msgstr "在磁碟機上建立 GPT 磁碟分割失敗"
 
-#: ../src/helper/win/restorejob.cpp:171
+#: ../src/helper/win/restorejob.cpp:185
 msgctxt "RestoreJob|"
 msgid "Failed to get GUID volume path on the drive"
 msgstr "取得磁碟機上 GUID 磁碟區路徑失敗"
 
-#: ../src/helper/win/restorejob.cpp:189
+#: ../src/helper/win/restorejob.cpp:203
 msgctxt "RestoreJob|"
 msgid "Failed to mount the new partition"
 msgstr "掛載新磁碟分割失敗"
 
-#: ../src/helper/win/restorejob.cpp:200
+#: ../src/helper/win/restorejob.cpp:214
 msgctxt "RestoreJob|"
 msgid "Failed to format the partition to exFAT"
 msgstr "將磁碟分割格式化為 exFAT 失敗"
@@ -829,10 +956,9 @@ msgstr ""
 #: ../src/app/qml/RestorePage.qml:87
 msgctxt "RestorePage|"
 msgid ""
-"<p align=\"justify\">Please wait while Fedora Media Writer restores your "
+"<p align=\"justify\">Please wait while Ro-ASD MediaWriter restores your "
 "portable drive.</p>"
 msgstr ""
-"<p align=\"justify\">請稍候，Fedora 媒體寫入器正在還原您的卸除式裝置時。</p>"
 
 #: ../src/app/qml/RestorePage.qml:103
 msgctxt "RestorePage|"
@@ -861,276 +987,255 @@ msgctxt "RestorePage|"
 msgid "Restore"
 msgstr "還原"
 
-#: ../src/app/qml/VersionPage.qml:29
-msgctxt "VersionPage|"
-msgid "Select Fedora Release"
-msgstr "選擇 Fedora 發行版"
+#: ../src/helper/linux/writejob.cpp:71 ../src/helper/win/writejob.cpp:520
+msgctxt "WriteJob|"
+msgid "The image does not match its signed checksum. Download it again."
+msgstr ""
 
-#: ../src/app/qml/VersionPage.qml:32
-msgctxt "VersionPage|"
-msgid "Select from:"
-msgstr "選擇自："
-
-#: ../src/app/qml/VersionPage.qml:37
-msgctxt "VersionPage|"
-msgid "Official Editions"
-msgstr "官方版本"
-
-#: ../src/app/qml/VersionPage.qml:42
-msgctxt "VersionPage|"
-msgid "Atomic Desktops"
-msgstr "原子桌面"
-
-#: ../src/app/qml/VersionPage.qml:47
-msgctxt "VersionPage|"
-msgid "Spins"
-msgstr "Spins"
-
-#: ../src/app/qml/VersionPage.qml:52
-msgctxt "VersionPage|"
-msgid "Labs"
-msgstr "實驗室"
-
-#: ../src/helper/linux/writejob.cpp:77 ../src/helper/linux/writejob.cpp:154
-#: ../src/helper/linux/writejob.cpp:169 ../src/helper/win/writejob.cpp:217
-#: ../src/helper/win/writejob.cpp:382
+#: ../src/helper/linux/writejob.cpp:103 ../src/helper/linux/writejob.cpp:182
+#: ../src/helper/linux/writejob.cpp:197 ../src/helper/win/writejob.cpp:259
+#: ../src/helper/win/writejob.cpp:426
 msgctxt "WriteJob|"
 msgid "Source image is not readable"
 msgstr "來源映像檔無法讀取"
 
-#: ../src/helper/linux/writejob.cpp:85 ../src/helper/mac/writejob.cpp:225
-#: ../src/helper/win/writejob.cpp:257
+#: ../src/helper/linux/writejob.cpp:111 ../src/helper/win/writejob.cpp:299
 msgctxt "WriteJob|"
 msgid "Failed to start decompressing."
 msgstr "解壓縮起始失敗。"
 
-#: ../src/helper/linux/writejob.cpp:110 ../src/helper/linux/writejob.cpp:140
-#: ../src/helper/linux/writejob.cpp:176 ../src/helper/mac/writejob.cpp:185
-#: ../src/helper/mac/writejob.cpp:250 ../src/helper/mac/writejob.cpp:280
-#: ../src/helper/win/writejob.cpp:289 ../src/helper/win/writejob.cpp:332
-#: ../src/helper/win/writejob.cpp:427
+#: ../src/helper/linux/writejob.cpp:136 ../src/helper/linux/writejob.cpp:167
+#: ../src/helper/linux/writejob.cpp:204 ../src/helper/win/writejob.cpp:333
+#: ../src/helper/win/writejob.cpp:375 ../src/helper/win/writejob.cpp:471
 msgctxt "WriteJob|"
 msgid "Destination drive is not writable"
 msgstr "目標裝置無法寫入"
 
-#: ../src/helper/linux/writejob.cpp:119 ../src/helper/mac/writejob.cpp:259
-#: ../src/helper/win/writejob.cpp:307
+#: ../src/helper/linux/writejob.cpp:146 ../src/helper/win/writejob.cpp:351
 msgctxt "WriteJob|"
 msgid "There is not enough memory to decompress the file."
 msgstr "記憶體不足以解開檔案壓縮。"
 
-#: ../src/helper/linux/writejob.cpp:124 ../src/helper/mac/writejob.cpp:264
-#: ../src/helper/win/writejob.cpp:312
+#: ../src/helper/linux/writejob.cpp:151 ../src/helper/win/writejob.cpp:356
 msgctxt "WriteJob|"
 msgid "The downloaded compressed file is corrupted."
 msgstr "下載的壓縮檔已損毀。"
 
-#: ../src/helper/linux/writejob.cpp:127 ../src/helper/mac/writejob.cpp:267
-#: ../src/helper/win/writejob.cpp:315
+#: ../src/helper/linux/writejob.cpp:154 ../src/helper/win/writejob.cpp:359
 msgctxt "WriteJob|"
 msgid "Unsupported compression options."
 msgstr "未支援的壓縮選項。"
 
-#: ../src/helper/linux/writejob.cpp:130 ../src/helper/mac/writejob.cpp:270
-#: ../src/helper/win/writejob.cpp:318
+#: ../src/helper/linux/writejob.cpp:157 ../src/helper/win/writejob.cpp:362
 msgctxt "WriteJob|"
 msgid "Unknown decompression error."
 msgstr "未知的解壓縮錯誤。"
 
-#: ../src/helper/linux/writejob.cpp:206 ../src/helper/mac/writejob.cpp:304
-#: ../src/helper/win/writejob.cpp:497
+#: ../src/helper/linux/writejob.cpp:245 ../src/helper/win/writejob.cpp:559
 msgctxt "WriteJob|"
-msgid "Your drive is probably damaged."
-msgstr "您的裝置很可能有損壞。"
+msgid ""
+"The data read back from the drive does not match the image. Your drive is "
+"probably damaged."
+msgstr ""
 
-#: ../src/helper/linux/writejob.cpp:211 ../src/helper/mac/writejob.cpp:309
-#: ../src/helper/win/writejob.cpp:502
+#: ../src/helper/linux/writejob.cpp:271 ../src/helper/win/writejob.cpp:66
 msgctxt "WriteJob|"
-msgid "Unexpected error occurred during media check."
-msgstr "檢查媒體時遭遇未預期的錯誤。"
+msgid "Unable to watch the downloaded image."
+msgstr ""
 
-#: ../src/helper/mac/writejob.cpp:86
+#: ../src/helper/win/writejob.cpp:102
 msgctxt "WriteJob|"
-msgid "Unable to allocate socket pair"
-msgstr "無法分配套接字對"
+msgid ""
+"The selected drive changed or is not a removable drive. Select the drive "
+"again."
+msgstr ""
 
-#: ../src/helper/mac/writejob.cpp:131
-msgctxt "WriteJob|"
-msgid "Unable to open destination for writing"
-msgstr "無法打開寫入目標"
-
-#: ../src/helper/win/writejob.cpp:148
+#: ../src/helper/win/writejob.cpp:190
 msgctxt "WriteJob|"
 msgid "Couldn't remove drive mountpoints"
 msgstr "無法移除磁碟機掛載點"
 
-#: ../src/helper/win/writejob.cpp:155
+#: ../src/helper/win/writejob.cpp:197
 msgctxt "WriteJob|"
 msgid "Failed to remove partitions from the drive"
 msgstr "從磁碟機移除磁碟分割失敗"
 
-#: ../src/helper/win/writejob.cpp:164
+#: ../src/helper/win/writejob.cpp:206
 msgctxt "WriteJob|"
 msgid "Failed to open the drive for formatting"
 msgstr "開啟磁碟機格式化失敗"
 
-#: ../src/helper/win/writejob.cpp:170
+#: ../src/helper/win/writejob.cpp:212
 msgctxt "WriteJob|"
 msgid "Couldn't lock the drive"
 msgstr "無法上鎖該裝置"
 
-#: ../src/helper/win/writejob.cpp:183
+#: ../src/helper/win/writejob.cpp:225
 msgctxt "WriteJob|"
 msgid "Couldn't open the logical handle"
 msgstr "無法開啟裝置以供寫入"
 
-#: ../src/helper/win/writejob.cpp:189
+#: ../src/helper/win/writejob.cpp:231
 msgctxt "WriteJob|"
 msgid "Couldn't lock the logical drive"
 msgstr "無法鎖定邏輯磁碟機"
 
-#: ../src/helper/win/writejob.cpp:196
+#: ../src/helper/win/writejob.cpp:238
 msgctxt "WriteJob|"
 msgid "Couldn't unmount drive"
 msgstr "無法卸載硬碟機"
 
-#: ../src/helper/win/writejob.cpp:230 ../src/helper/win/writejob.cpp:396
+#: ../src/helper/win/writejob.cpp:272 ../src/helper/win/writejob.cpp:440
 msgctxt "WriteJob|"
 msgid "Failed to allocate the buffer"
 msgstr "分配緩衝區失敗"
 
-#: ../src/helper/win/writejob.cpp:296 ../src/helper/win/writejob.cpp:339
-#: ../src/helper/win/writejob.cpp:435
+#: ../src/helper/win/writejob.cpp:340 ../src/helper/win/writejob.cpp:382
+#: ../src/helper/win/writejob.cpp:479
 msgctxt "WriteJob|"
 msgid "The last block was not fully written"
 msgstr "最後一個區塊未完全寫入"
 
-#: ../src/helper/win/writejob.cpp:428
+#: ../src/helper/win/writejob.cpp:472
 #, qt-format
 msgctxt "WriteJob|"
 msgid "Wrote %1 out of %2"
 msgstr "從 %2 寫入 %1"
 
-#: ../src/helper/win/writejob.cpp:454
+#: ../src/helper/win/writejob.cpp:499
 msgctxt "WriteJob|"
 msgid "Failed to read the image file: "
 msgstr "讀取映像檔失敗： "
 
-#: ../src/helper/win/writejob.cpp:460
+#: ../src/helper/win/writejob.cpp:505
 #, qt-format
 msgctxt "WriteJob|"
 msgid "Failed to write entire image. Total written: %1 out of %2"
 msgstr "寫入整個映像檔失敗。 寫入總數：%1 出 %2"
 
-#: ../src/helper/win/writejob.cpp:480
+#: ../src/helper/win/writejob.cpp:533
 msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr "無法尋至磁碟開頭以進行驗證"
 
-#: ../src/app/qml/main.qml:80 ../src/app/qml/main.qml:127
+#: ../src/app/qml/main.qml:136 ../src/app/qml/main.qml:175
 msgctxt "main|"
-msgid "Fedora Media Writer"
-msgstr "Fedora 媒體寫入器"
+msgid "Ro-ASD MediaWriter"
+msgstr ""
 
-#: ../src/app/qml/main.qml:99
-msgctxt "main|"
-msgid "Select Fedora Version"
-msgstr "選擇 Fedora 版本"
-
-#: ../src/app/qml/main.qml:113
+#: ../src/app/qml/main.qml:155
 msgctxt "main|"
 msgid "Select Drive"
 msgstr "選擇磁碟機"
 
-#: ../src/app/qml/main.qml:138
+#: ../src/app/qml/main.qml:186
 msgctxt "main|"
 msgid "Restore"
 msgstr "還原"
 
+#. (itstool) path: component/id
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:4
+msgid "org.roasd.MediaWriter"
+msgstr ""
+
+#. (itstool) path: component/launchable
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:5
+msgid "org.roasd.MediaWriter.desktop"
+msgstr ""
+
+#. (itstool) path: component/project_license
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:6
+msgid "GPL-2.0-or-later"
+msgstr ""
+
+#. (itstool) path: component/metadata_license
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:7
+msgid "CC0-1.0"
+msgstr ""
+
 #. #-#-#-#-#  appstream.pot (PACKAGE VERSION)  #-#-#-#-#
 #. (itstool) path: component/name
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:9
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:3
-msgid "Fedora Media Writer"
-msgstr "Fedora 媒體寫入器"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:8
+#: ../src/app/data/org.roasd.MediaWriter.desktop:3
+msgid "Ro-ASD MediaWriter"
+msgstr ""
 
 #. (itstool) path: component/summary
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:10
-msgid "Create a Fedora live USB drive"
-msgstr "建立 Fedora 即時啟動 USB 磁碟機"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:9
+msgid "Create a Ro-ASD USB drive"
+msgstr ""
+
+#. (itstool) path: branding/color
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:11
+msgid "#3059A6"
+msgstr ""
+
+#. (itstool) path: branding/color
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:12
+msgid "#7DA2E8"
+msgstr ""
 
 #. (itstool) path: description/p
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:16
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:15
 msgid ""
-"A tool to create a bootable live USB drive with an edition of Fedora. Not "
-"only can Fedora Media Writer write an image to your flash drive, it can also "
-"download it for you. It offers official editions (Server, Workstation), "
-"Fedora spins (KDE Plasma Desktop, Xfce Desktop, Cinnamon Desktop,...), and "
-"Fedora Labs (Design Suite, Security Lab,...). It provides basic information "
-"about each of them to help you make the right choice."
+"Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed "
+"checksums and writes them to a USB drive in one step."
 msgstr ""
-"為各種 Fedora 版本製作可開機 Live USB 裝置的工具。Fedora 媒體寫入器不只能將映"
-"像檔寫入您的快閃裝置中，它還能替您下載映像檔。它提供官方版（Server、"
-"Workstation）、Fedora Spins（KDE Plasma 桌面、Xfce 桌面、Cinnamon 桌面……"
-"等）、和 Fedora Labs（設計套組、安全實驗室……等）。它提供各版本的基本資訊來幫"
-"助您作選擇。"
 
 #. (itstool) path: description/p
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:17
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:16
 msgid ""
-"Fedora Media Writer can also write other bootable ISOs loaded from your "
-"local disk, but keep in mind that it's only tested with Fedora images."
+"It can also write a disk image from your computer or restore a USB drive to "
+"normal storage."
 msgstr ""
-"Fedora 媒體寫入器也能寫入您本地端磁碟上的其他可開機 ISO 檔，但請謹記只有 "
-"Fedora 映像檔有經過測試。"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:20
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:19
 msgid "iso"
 msgstr "iso"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:21
-msgid "fedora"
-msgstr "fedora"
-
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:22
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:20
 msgid "usb"
 msgstr "usb"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:23
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:21
 msgid "writer"
 msgstr "寫入"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:24
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:22
 msgid "live"
 msgstr "Live"
 
 #. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:25
-msgid "spin"
-msgstr "Spin"
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:23
+msgid "ro-asd"
+msgstr ""
 
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:26
-msgid "creator"
-msgstr "創作者"
+#. (itstool) path: component/url
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:25
+msgid "https://github.com/Project-Ro-ASD/Ro-MediaWriter"
+msgstr ""
 
-#. (itstool) path: keywords/keyword
-#: ../src/app/data/org.fedoraproject.MediaWriter.metainfo.xml.in:27
-msgid "media"
-msgstr "媒體"
+#. (itstool) path: component/url
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:26
+msgid "https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues"
+msgstr ""
 
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:48
-msgid "Write Fedora images to your portable drives"
-msgstr "將 Fedora 映像檔寫入您的卸除式裝置中"
+#. (itstool) path: developer/name
+#: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:28
+msgid "Ro-ASD"
+msgstr ""
 
-#: ../src/app/data/org.fedoraproject.MediaWriter.desktop:98
-msgid "fmw;usb;iso;bootable;"
-msgstr "fmw;usb;iso;bootable;可開機;"
+#: ../src/app/data/org.roasd.MediaWriter.desktop:5
+msgid "Write Ro-ASD images to USB drives"
+msgstr ""
+
+#: ../src/app/data/org.roasd.MediaWriter.desktop:11
+msgid "usb;iso;bootable;ro-asd;"
+msgstr ""
 
 #: NSIS:AdminRightsRequired
 msgctxt "NSIS:AdminRightsRequired"
@@ -1203,299 +1308,3 @@ msgstr ""
 "\n"
 "您可以從以下位置手動下載：\n"
 "https://aka.ms/vs/17/release/vc_redist.x64.exe"
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Could not find the helper binary. Check your installation."
-#~ msgstr "找不到 helper 二進位檔案。請檢查您的安裝是否完整。"
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Error"
-#~ msgstr "錯誤"
-
-#, qt-format
-#~ msgctxt "MacDrive|"
-#~ msgid "Writing %1 failed"
-#~ msgstr "%1 寫入失敗"
-
-#~ msgctxt "MacDrive|"
-#~ msgid "Finished!"
-#~ msgstr "完成！"
-
-#, qt-format
-#~ msgctxt "MacDrive|"
-#~ msgid "Writing %1 was successful"
-#~ msgstr "%1 寫入成功"
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Could not find the helper binary. Check your installation."
-#~ msgstr "無法尋找 helper 二進位檔案。請檢查您的安裝是否完整。"
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Finished!"
-#~ msgstr "完成！"
-
-#, qt-format
-#~ msgctxt "WinDrive|"
-#~ msgid "Writing %1 was successful"
-#~ msgstr "%1 寫入成功"
-
-#~ msgctxt "WinDrive|"
-#~ msgid "Writing has been cancelled"
-#~ msgstr "寫入已取消"
-
-#~ msgid "A tool to create a live USB drive with an edition of Fedora"
-#~ msgstr "為各種 Fedora 版本製作 Live USB 裝置的工具"
-
-#~ msgctxt "main|"
-#~ msgid "Cancel"
-#~ msgstr "取消"
-
-#~ msgctxt "Release|"
-#~ msgid "Emerging Fedora Editions"
-#~ msgstr "Fedora 新秀版本"
-
-#~ msgctxt "VersionPage|"
-#~ msgid "Emerging Editions"
-#~ msgstr "新秀版本"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verifying written data"
-#~ msgstr "正在驗證已經寫入的資料"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verifying downloaded image"
-#~ msgstr "正在驗證下載的映像檔"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Failed"
-#~ msgstr "失敗"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Writing not possible"
-#~ msgstr "無法寫入"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Writing"
-#~ msgstr "正在寫入"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Successfully written"
-#~ msgstr "成功寫入"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verification failed due to missing drives"
-#~ msgstr "驗證失敗，因缺少磁碟機"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Verification failed"
-#~ msgstr "驗證失敗"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Download failed"
-#~ msgstr "下載失敗"
-
-#~ msgctxt "DownloadPage|"
-#~ msgid "Failed due to missing drives"
-#~ msgstr "失敗，因缺少磁碟機"
-
-#~ msgctxt "main|"
-#~ msgid "Downloading"
-#~ msgstr "正在下載"
-
-#, fuzzy
-#~| msgctxt "ReleaseVariant|"
-#~| msgid "Writing"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Write verifying"
-#~ msgstr "寫入中"
-
-#, fuzzy
-#~| msgctxt "LinuxDrive|"
-#~| msgid "Writing %1 was successful"
-#~ msgctxt "DownloadPage|"
-#~ msgid "Write Successful"
-#~ msgstr "%1 寫入成功"
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "Write the image immediately when the download is finished"
-#~ msgstr "下載完成後立刻寫入映像檔"
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "Other"
-#~ msgstr "其他"
-
-#~ msgctxt "DownloadDialog|"
-#~ msgid "It was not possible to delete<br>\"<a href=\"%1\">%2</a>\"."
-#~ msgstr "無法刪除<br>「<a href=\"%1\">%2</a>」。"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "(%1 after writing)"
-#~ msgstr "(寫入後會有 %1)"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid ""
-#~ "Fedora %1 was released! Check it out!<br>If you want a stable, finished "
-#~ "system, it's better to stay at version %2."
-#~ msgstr ""
-#~ "Fedora %1 已發行！來看看吧！<br>如果您想要的是穩定、精修過的系統，那麼建議"
-#~ "可以繼續採用 %2 版。"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid ", released on %1"
-#~ msgstr "，於 %1 發行"
-
-#~ msgctxt "ImageDetails|"
-#~ msgid "Other variants..."
-#~ msgstr "其他變化版…"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Find an operating system image"
-#~ msgstr "尋找作業系統映像檔"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Checking for new releases"
-#~ msgstr "正檢查是否有新發行版"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Version %1"
-#~ msgstr "%1 版"
-
-#~ msgctxt "ImageList|"
-#~ msgid "Display additional Fedora flavors"
-#~ msgstr "顯示其他 Fedora 風味"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Cancel"
-#~ msgstr "取消"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Restore"
-#~ msgstr "還原"
-
-#~ msgctxt "RestoreDialog|"
-#~ msgid "Close"
-#~ msgstr "關閉"
-
-#~ msgctxt "main|"
-#~ msgid ""
-#~ "You inserted <b>%1</b> that already contains a live system.<br>Do you "
-#~ "want to restore it to factory settings?"
-#~ msgstr ""
-#~ "您插入的 <b>%1</b> 已經內含 Live 系統。<br>您是否想要將其還原成初廠設定？"
-
-#~ msgctxt "main|"
-#~ msgid "Fedora Media Writer %1 Released"
-#~ msgstr "Fedora 媒體寫入器 %1 已發行"
-
-#~ msgctxt "main|"
-#~ msgid "Update for great new features and bugfixes!"
-#~ msgstr "更新以取得最新功能和臭蟲修正！"
-
-#~ msgctxt "main|"
-#~ msgid "Open Browser"
-#~ msgstr "開啟瀏覽器"
-
-#~ msgctxt "main|"
-#~ msgid ""
-#~ "%1<br>Writing images will not be possible.<br>You can still view Fedora "
-#~ "flavors and download images to your hard drive."
-#~ msgstr ""
-#~ "%1<br>無法寫入映像檔。<br>您仍可以查看各種 Fedora 風味，並將映像檔下載至您"
-#~ "的硬碟上。"
-
-#~ msgctxt "main|"
-#~ msgid "Ok"
-#~ msgstr "確定"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Server"
-#~ msgstr "Fedora 媒體寫入器"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "silverblue"
-#~ msgstr "Fedora Spins 思變版"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Silverblue"
-#~ msgstr "Fedora Spins 思變版"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora LXQt Desktop"
-#~ msgstr "Fedora Labs 實驗室"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Cinnamon Desktop"
-#~ msgstr "Fedora Labs 實驗室"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora LXDE Desktop"
-#~ msgstr "Fedora Labs 實驗室"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora SoaS Desktop"
-#~ msgstr "Fedora Labs 實驗室"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "design_suite"
-#~ msgstr "Fedora 媒體寫入器"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Design Suite"
-#~ msgstr "Fedora 媒體寫入器"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgid "Fedora Games"
-#~ msgstr "Fedora Labs 實驗室"
-
-#, fuzzy
-#~| msgid "Fedora Media Writer"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Robotics Suite"
-#~ msgstr "Fedora 媒體寫入器"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "scientific"
-#~ msgstr "Fedora Spins 思變版"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Spins"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Scientific"
-#~ msgstr "Fedora Spins 思變版"
-
-#, fuzzy
-#~| msgctxt "Release|"
-#~| msgid "Fedora Labs"
-#~ msgctxt "Release|"
-#~ msgid "Fedora Security Lab"
-#~ msgstr "Fedora Labs 實驗室"

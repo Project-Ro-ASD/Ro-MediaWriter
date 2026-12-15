@@ -6,4 +6,4 @@ Icon=org.roasd.MediaWriter
 Exec=ro-mediawriter
 Terminal=false
 Categories=System;
-Keywords=usb;iso;bootable;ro-asd;
+_Keywords=usb;iso;bootable;ro-asd;
