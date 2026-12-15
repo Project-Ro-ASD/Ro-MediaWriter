@@ -28,6 +28,8 @@ Page {
     id: mainPage
 
     text: qsTr("Choose a Ro-ASD release")
+    imageSource: "qrc:/brandLogo"
+    imageMaximumHeight: units.gridUnit * 3
     layoutSpacing: units.gridUnit / 2
 
     // The team test image replaces the list only when the app was started with --team-test.
@@ -90,8 +92,7 @@ Page {
                         Layout.fillWidth: true
                         text: [modelData.channelName, modelData.dateText, modelData.variant ? mainPage.formatSize(modelData.variant.size) : ""].filter(Boolean).join(" · ")
                         elide: Text.ElideRight
-                        opacity: 0.75
-                        color: highlighted ? palette.highlightedText : palette.windowText
+                        color: highlighted ? palette.highlightedText : palette.placeholderText
                     }
                 }
             }

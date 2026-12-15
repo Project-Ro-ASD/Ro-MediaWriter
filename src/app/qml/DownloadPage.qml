@@ -29,7 +29,8 @@ Page {
     property int currentStatus: releases.variant.status
     property string file: mainWindow.selectedOption == Units.MainSelect.Write ? (String)(releases.localFile.iso).split("/").slice(-1)[0] : (releases.selected && releases.selected.version ? releases.selected.version.title : "")
 
-    imageSource: "qrc:/downloadPageImage"
+    imageSource: "qrc:/brandLogo"
+    imageMaximumHeight: units.gridUnit * 7
     layoutSpacing: units.gridUnit
     text: {
         if (currentStatus === Units.DownloadStatus.Finished)
@@ -138,7 +139,7 @@ Page {
         QQC2.Label {
             id: messageSelectedImage
             visible: releases.selected && releases.selected.isLocal
-            text: "<font color=\"gray\">" + qsTr("Selected:") + "</font> " + (releases.variant.iso ? (((String)(releases.variant.iso)).split("/").slice(-1)[0]) : ("<font color=\"gray\">" + qsTr("None") + "</font>"))
+            text: "<font color=\"" + palette.placeholderText + "\">" + qsTr("Selected:") + "</font> " + (releases.variant.iso ? (((String)(releases.variant.iso)).split("/").slice(-1)[0]) : ("<font color=\"" + palette.placeholderText + "\">" + qsTr("None") + "</font>"))
             width: infoColumn.width
             wrapMode: QQC2.Label.Wrap
         }

@@ -36,6 +36,35 @@ ApplicationWindow {
     property int selectedPage: Units.Page.MainPage
     property int selectedOption: Units.MainSelect.Download
     property bool eraseVariant: false
+
+    // The window palette comes from roTheme: the Ro palette outside Ro-ASD (Qt Quick's Fusion
+    // style does not take the application palette), the system palette as is on Ro-ASD.
+    palette.window: roTheme.colors.window
+    palette.windowText: roTheme.colors.windowText
+    palette.base: roTheme.colors.base
+    palette.alternateBase: roTheme.colors.alternateBase
+    palette.text: roTheme.colors.text
+    palette.button: roTheme.colors.button
+    palette.buttonText: roTheme.colors.buttonText
+    palette.brightText: roTheme.colors.brightText
+    palette.placeholderText: roTheme.colors.placeholderText
+    palette.toolTipBase: roTheme.colors.toolTipBase
+    palette.toolTipText: roTheme.colors.toolTipText
+    palette.highlight: roTheme.colors.highlight
+    palette.highlightedText: roTheme.colors.highlightedText
+    palette.accent: roTheme.colors.accent
+    palette.link: roTheme.colors.link
+    palette.linkVisited: roTheme.colors.linkVisited
+    palette.light: roTheme.colors.light
+    palette.midlight: roTheme.colors.midlight
+    palette.mid: roTheme.colors.mid
+    palette.dark: roTheme.colors.dark
+    palette.shadow: roTheme.colors.shadow
+    palette.disabled.windowText: roTheme.disabledColors.windowText
+    palette.disabled.text: roTheme.disabledColors.text
+    palette.disabled.buttonText: roTheme.disabledColors.buttonText
+    palette.disabled.placeholderText: roTheme.disabledColors.placeholderText
+    palette.disabled.highlight: roTheme.disabledColors.highlight
     
     StackView {
         id: stackView

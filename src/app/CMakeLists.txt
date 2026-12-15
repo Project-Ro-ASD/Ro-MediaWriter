@@ -13,6 +13,7 @@ set(MEDIAWRITER_SRCS
     releasemanager.cpp
     roasdcatalog.cpp
     roasdverification.cpp
+    rotheme.cpp
     utilities.cpp
 )
 

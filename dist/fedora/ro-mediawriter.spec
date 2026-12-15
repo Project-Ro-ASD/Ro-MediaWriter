@@ -11,7 +11,8 @@ Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Write Ro-ASD images to USB drives
 
-License:        GPL-2.0-or-later AND LGPL-2.0-or-later
+# The app icon and the in-app logo are the Ro-ASD logo from Ro-Theme (CC-BY-SA-4.0).
+License:        GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
 URL:            https://github.com/Project-Ro-ASD/Ro-MediaWriter
 # git archive --prefix=ro-mediawriter-%%{version}/ v%%{version}
 Source0:        %{name}-%{version}.tar.gz
@@ -40,6 +41,8 @@ Requires:       qt6-qtsvg%{?_isa}
 Requires:       polkit
 Requires:       udisks2
 Requires:       hicolor-icon-theme
+# On Ro-ASD the controls are drawn by the system style (Ro-Style) through the KDE QML style
+Recommends:     kf6-qqc2-desktop-style
 # signed SHA256SUMS of Ro-ASD images are checked with gpgv
 Requires:       /usr/bin/gpgv
 

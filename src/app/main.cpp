@@ -28,6 +28,7 @@
 #include "drivemanager.h"
 #include "portalfiledialog.h"
 #include "releasemanager.h"
+#include "rotheme.h"
 
 int main(int argc, char **argv)
 {
@@ -55,6 +56,8 @@ int main(int argc, char **argv)
 
     mDebug() << "Application constructed";
 
+    auto *roTheme = new RoTheme(app);
+
     QTranslator translator;
     QLocale locale(QLocale::system().language(), QLocale::system().script(), QLocale::system().territory());
     if (translator.load(locale, QLatin1String(), QLatin1String(), ":/translations")) {
@@ -73,6 +76,7 @@ int main(int argc, char **argv)
     engine.rootContext()->setContextProperty("portalFileDialog", new PortalFileDialog(&app));
     engine.rootContext()->setContextProperty("mediawriterVersion", MEDIAWRITER_VERSION);
     engine.rootContext()->setContextProperty("releases", new ReleaseManager());
+    engine.rootContext()->setContextProperty("roTheme", roTheme);
 
     mDebug() << "Loading the QML source code";
 

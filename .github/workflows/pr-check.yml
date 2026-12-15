@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+
+      # The embedded Ro palette (used on Windows and non-KDE desktops) must match Ro-Theme.
+      - name: Check out Ro-Theme
+        uses: actions/checkout@v6
+        with:
+          repository: Project-Ro-ASD/Ro-Theme
+          path: ro-theme
+      - name: Ro colours are in sync with Ro-Theme
+        run: python3 tools/sync-ro-colors.py --theme ro-theme --check
+
       - name: Install liblzma
         run: |
           sudo apt update

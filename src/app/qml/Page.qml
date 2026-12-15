@@ -26,6 +26,7 @@ QQC2.Page {
     default property alias content: layout.children
 
     property alias imageSource: image.source
+    property real imageMaximumHeight: 210
 
     property alias text: heading.text
     property alias textLevel: heading.level
@@ -59,7 +60,7 @@ QQC2.Page {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.maximumWidth: 280
-            Layout.maximumHeight: 210
+            Layout.maximumHeight: imageMaximumHeight
             source: ""
             fillMode: Image.PreserveAspectFit
             sourceSize.width: parent.width

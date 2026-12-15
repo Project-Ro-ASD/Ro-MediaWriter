@@ -18,6 +18,12 @@ ctest --test-dir build
 
 On Linux the main program is installed as `$PREFIX/bin/ro-mediawriter` and its helper as `$PREFIX/libexec/ro-mediawriter/helper`. The Fedora 44 RPM is built from [`dist/fedora/ro-mediawriter.spec`](dist/fedora/ro-mediawriter.spec); see [WINDOWS.md](WINDOWS.md) for Windows.
 
+## Appearance
+
+On Ro-ASD the app follows the system: Ro-Style draws the controls and the Ro colour scheme gives the colours. On Windows and other desktops it uses Qt's Fusion style with the Ro palette, light or dark as the system prefers. That palette is a copy of the Ro-Theme colour tokens in [`src/app/data/theme/ro-colors.json`](src/app/data/theme/ro-colors.json); update it with `tools/sync-ro-colors.py --theme <Ro-Theme checkout>` (pull requests check that it is in sync). `RO_MEDIAWRITER_THEME=ro` or `=system` forces one of the two for testing.
+
+The app icon and logo are the Ro-ASD logo from Ro-Theme (CC-BY-SA-4.0).
+
 ## Releases
 
 `VERSION` holds the version. A `vX.Y.Z` tag on `main` runs [`release.yml`](.github/workflows/release.yml), which publishes the Fedora 44 RPM, its SRPM, `SHA256SUMS`, the component manifest and attestations for the Ro-ASD package repository. The Windows installer is built by the manual [`windows.yml`](.github/workflows/windows.yml) workflow.

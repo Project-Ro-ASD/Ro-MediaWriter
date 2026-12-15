@@ -6,8 +6,10 @@
         <file alias="folder">data/assets/logos/png/256x256/icon_folder.png</file>
     </qresource>
     <qresource prefix="/">
-        <file alias="downloadPageImage">data/assets/8-download.svg</file>
-        <file alias="mainPageImage">data/assets/1-source.svg</file>
+        <file alias="brandLogo">data/assets/roasd-logo.png</file>
         <file alias="appicon">data/icons/hicolor/256x256/apps/org.roasd.MediaWriter.png</file>
+    </qresource>
+    <qresource prefix="/theme">
+        <file alias="ro-colors.json">data/theme/ro-colors.json</file>
     </qresource>
 </RCC>
