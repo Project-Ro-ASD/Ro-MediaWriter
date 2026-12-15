@@ -131,7 +131,11 @@ QDBusUnixFileDescriptor Job::getDescriptor()
         return QDBusUnixFileDescriptor(-1);
     }
 
-    QDBusReply<QDBusUnixFileDescriptor> reply = device.call(QDBus::Block, "OpenDevice", "rw", Properties{{"flags", O_DIRECT | O_SYNC | O_CLOEXEC}});
+    // Opening the drive asks for the administrator password (polkit auth_admin_keep). The default
+    // 25 s D-Bus timeout failed the write while the user was still typing it: wait up to 5 minutes.
+    QDBusMessage open = QDBusMessage::createMethodCall("org.freedesktop.UDisks2", where, "org.freedesktop.UDisks2.Block", "OpenDevice");
+    open << QStringLiteral("rw") << QVariant::fromValue(Properties{{"flags", O_DIRECT | O_SYNC | O_CLOEXEC}});
+    QDBusReply<QDBusUnixFileDescriptor> reply = QDBusConnection::systemBus().call(open, QDBus::Block, 5 * 60 * 1000);
     QDBusUnixFileDescriptor fd = reply.value();
 
     if (!fd.isValid()) {

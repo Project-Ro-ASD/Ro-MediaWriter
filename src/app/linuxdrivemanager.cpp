@@ -126,8 +126,7 @@ QDBusObjectPath LinuxDriveProvider::handleObject(const QDBusObjectPath &object_p
 
         // The kernel reuses block device names (sdb...): a different disk behind the same
         // path is a new drive, never an update of the one the user may have selected.
-        if (m_drives.contains(object_path)
-            && (m_drives[object_path]->serialNumber() != serial || quint64(m_drives[object_path]->size()) != size)) {
+        if (m_drives.contains(object_path) && (m_drives[object_path]->serialNumber() != serial || quint64(m_drives[object_path]->size()) != size)) {
             mDebug() << this->metaObject()->className() << "Drive behind" << object_path.path() << "changed - replacing it";
             Drive *old = m_drives.take(object_path);
             Q_EMIT driveRemoved(old);

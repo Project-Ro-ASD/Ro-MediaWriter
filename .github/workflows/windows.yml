@@ -95,14 +95,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          choco install gnupg -y --no-progress > /dev/null
-          GNUPG_BIN=""
-          for d in "/c/Program Files (x86)/GnuPG/bin" "/c/Program Files/GnuPG/bin"; do
-            if [[ -x "$d/gpgv.exe" ]]; then GNUPG_BIN="$d"; break; fi
-          done
-          test -n "$GNUPG_BIN"
+          # The official GnuPG for Windows installer, pinned by SHA-256 and only unpacked (an
+          # installer run through Chocolatey hung for 45 minutes on the runner).
+          GNUPG=gnupg-w32-2.5.21_20260702.exe
+          curl -fsSL -o "$GNUPG" "https://gnupg.org/ftp/gcrypt/binary/$GNUPG"
+          echo "6246c925a73167253444afc24a0deb83a3f43b7d636af84d6aaf48a98a62f024  $GNUPG" | sha256sum -c -
+          7z x "$GNUPG" -ognupg-unpacked 'bin/gpgv.exe' 'bin/*.dll' -y > /dev/null
           mkdir -p build/app/release
-          cp "$GNUPG_BIN/gpgv.exe" "$GNUPG_BIN"/*.dll build/app/release/
+          cp gnupg-unpacked/bin/gpgv.exe gnupg-unpacked/bin/*.dll build/app/release/
+          rm -rf "$GNUPG" gnupg-unpacked
           ls -l build/app/release
           ( cd build/app/release && env PATH="/usr/bin:/c/Windows/system32:/c/Windows" ./gpgv.exe \
               --keyring "$GITHUB_WORKSPACE/src/app/data/keys/ro-asd-metadata.gpg" --status-fd 1 \
