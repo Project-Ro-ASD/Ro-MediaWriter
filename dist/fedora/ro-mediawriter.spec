@@ -7,7 +7,7 @@
 # replace it and both can be installed side by side. Never Provides/Obsoletes mediawriter.
 
 Name:           ro-mediawriter
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
 Summary:        Write Ro-ASD images to USB drives
 
@@ -77,6 +77,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.roasd.Medi
 %{_datadir}/icons/hicolor/*/apps/org.roasd.MediaWriter.png
 
 %changelog
+* Thu Dec 17 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.0.1-1
+- Display name follows the system language: Media Writer / Medya Yazıcı
+- Embedded Ro palette synced with Ro-Theme 2.2.0
+
 * Tue Dec 15 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.0.0-1
 - First Ro-ASD release: Ro-ASD ISO catalog, signed checksum verification
 - Ro-ASD identity: ro-mediawriter, org.roasd.MediaWriter; installs next to
