@@ -31,8 +31,8 @@ msgstr ""
 
 #: ../src/app/qml/AboutDialog.qml:40
 msgctxt "AboutDialog|"
-msgid "About Ro-ASD MediaWriter"
-msgstr "Ro-ASD MediaWriter Hakkında"
+msgid "About Media Writer"
+msgstr "Medya Yazıcı Hakkında"
 
 #: ../src/app/qml/AboutDialog.qml:49
 #, qt-format
@@ -42,8 +42,8 @@ msgstr "Sürüm %1"
 
 #: ../src/app/qml/AboutDialog.qml:56
 msgctxt "AboutDialog|"
-msgid "Ro-ASD MediaWriter is checking for new releases"
-msgstr "Ro-ASD MediaWriter yeni sürümleri denetliyor"
+msgid "Media Writer is checking for new releases"
+msgstr "Medya Yazıcı yeni sürümleri denetliyor"
 
 #: ../src/app/qml/AboutDialog.qml:62
 #, qt-format
@@ -298,8 +298,8 @@ msgstr "Lütfen bir USB bellek takın."
 msgctxt "DownloadPage|"
 msgid ""
 "Your drive is being resized to a smaller capacity. You may resize it back to "
-"normal by running Ro-ASD MediaWriter again and selecting the Restore option."
-msgstr "Sürücünüz daha küçük bir kapasiteye yeniden boyutlandırılıyor. Ro-ASD MediaWriter'ı yeniden çalıştırıp Sıfırla seçeneğini seçerek normal boyutuna döndürebilirsiniz."
+"normal by running Media Writer again and selecting the Restore option."
+msgstr "Sürücünüz daha küçük bir kapasiteye yeniden boyutlandırılıyor. Medya Yazıcı'yı yeniden çalıştırıp Sıfırla seçeneğini seçerek normal boyutuna döndürebilirsiniz."
 
 #: ../src/app/qml/DownloadPage.qml:147
 msgctxt "DownloadPage|"
@@ -968,9 +968,9 @@ msgstr ""
 #: ../src/app/qml/RestorePage.qml:87
 msgctxt "RestorePage|"
 msgid ""
-"<p align=\"justify\">Please wait while Ro-ASD MediaWriter restores your "
-"portable drive.</p>"
-msgstr "<p align=\"justify\">Ro-ASD MediaWriter taşınabilir sürücünüzü sıfırlarken lütfen bekleyin.</p>"
+"<p align=\"justify\">Please wait while Media Writer restores your portable "
+"drive.</p>"
+msgstr "<p align=\"justify\">Medya Yazıcı taşınabilir sürücünüzü sıfırlarken lütfen bekleyin.</p>"
 
 #: ../src/app/qml/RestorePage.qml:103
 msgctxt "RestorePage|"
@@ -1132,10 +1132,11 @@ msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr "Doğrulama için sürücünün başına gidilemedi"
 
-#: ../src/app/qml/main.qml:136 ../src/app/qml/main.qml:175
+#: ../src/app/main.cpp:70 ../src/app/qml/main.qml:136
+#: ../src/app/qml/main.qml:175
 msgctxt "main|"
-msgid "Ro-ASD MediaWriter"
-msgstr "Ro-ASD MediaWriter"
+msgid "Media Writer"
+msgstr "Medya Yazıcı"
 
 #: ../src/app/qml/main.qml:155
 msgctxt "main|"
@@ -1171,8 +1172,8 @@ msgstr ""
 #. (itstool) path: component/name
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:8
 #: ../src/app/data/org.roasd.MediaWriter.desktop:3
-msgid "Ro-ASD MediaWriter"
-msgstr "Ro-ASD MediaWriter"
+msgid "Media Writer"
+msgstr "Medya Yazıcı"
 
 #. (itstool) path: component/summary
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:9
@@ -1192,9 +1193,9 @@ msgstr ""
 #. (itstool) path: description/p
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:15
 msgid ""
-"Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed "
+"Media Writer downloads approved Ro-ASD releases, checks their signed "
 "checksums and writes them to a USB drive in one step."
-msgstr "Ro-ASD MediaWriter onaylı Ro-ASD sürümlerini indirir, imzalı sağlama toplamlarını doğrular ve tek adımda USB belleğe yazar."
+msgstr "Medya Yazıcı onaylı Ro-ASD sürümlerini indirir, imzalı sağlama toplamlarını doğrular ve tek adımda USB belleğe yazar."
 
 #. (itstool) path: description/p
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:16
@@ -1248,8 +1249,8 @@ msgid "Write Ro-ASD images to USB drives"
 msgstr "Ro-ASD kalıplarını USB belleklere yazın"
 
 #: ../src/app/data/org.roasd.MediaWriter.desktop:11
-msgid "usb;iso;bootable;ro-asd;"
-msgstr "usb;iso;önyüklenebilir;ro-asd;kurulum;"
+msgid "usb;iso;bootable;ro-asd;Ro-MediaWriter;MediaWriter;"
+msgstr "usb;iso;önyüklenebilir;ro-asd;kurulum;Ro-MediaWriter;MediaWriter;"
 
 #: NSIS:AdminRightsRequired
 msgctxt "NSIS:AdminRightsRequired"

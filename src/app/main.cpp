@@ -65,6 +65,10 @@ int main(int argc, char **argv)
         app.installTranslator(&translator);
     }
 
+    // The name people see (window titles, notifications) follows the system language.
+    // applicationName and the desktop file name stay: they set the settings path and the app id.
+    QGuiApplication::setApplicationDisplayName(QCoreApplication::translate("main", "Media Writer"));
+
     QGuiApplication::setDesktopFileName("org.roasd.MediaWriter");
     QGuiApplication::setWindowIcon(QIcon::fromTheme("org.roasd.MediaWriter", QIcon(":/appicon")));
 

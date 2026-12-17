@@ -5,8 +5,8 @@
 	<launchable type="desktop-id">org.roasd.MediaWriter.desktop</launchable>
 	<project_license>GPL-2.0-or-later</project_license>
 	<metadata_license>CC0-1.0</metadata_license>
-	<name>Ro-ASD MediaWriter</name>
-	<name xml:lang="tr">Ro-ASD MediaWriter</name>
+	<name>Media Writer</name>
+	<name xml:lang="tr">Medya Yazıcı</name>
 	<summary>Create a Ro-ASD USB drive</summary>
 	<summary xml:lang="tr">Ro-ASD USB belleği hazırlayın</summary>
 	<branding>
@@ -14,8 +14,8 @@
 		<color type="primary" scheme_preference="dark">#7DA2E8</color>
 	</branding>
 	<description>
-		<p>Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed checksums and writes them to a USB drive in one step.</p>
-		<p xml:lang="tr">Ro-ASD MediaWriter onaylı Ro-ASD sürümlerini indirir, imzalı sağlama toplamlarını doğrular ve tek adımda USB belleğe yazar.</p>
+		<p>Media Writer downloads approved Ro-ASD releases, checks their signed checksums and writes them to a USB drive in one step.</p>
+		<p xml:lang="tr">Medya Yazıcı onaylı Ro-ASD sürümlerini indirir, imzalı sağlama toplamlarını doğrular ve tek adımda USB belleğe yazar.</p>
 		<p>It can also write a disk image from your computer or restore a USB drive to normal storage.</p>
 		<p xml:lang="tr">Bilgisayarınızdaki bir disk kalıbını da yazabilir ya da USB belleği normal depolamaya geri döndürebilir.</p>
 	</description>
