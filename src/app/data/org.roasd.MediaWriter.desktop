@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Ro-ASD MediaWriter
-Name[tr]=Ro-ASD MediaWriter
+Name=Media Writer
+Name[tr]=Medya Yazıcı
 Comment=Write Ro-ASD images to USB drives
 Comment[tr]=Ro-ASD kalıplarını USB belleklere yazın
 Icon=org.roasd.MediaWriter
 Exec=ro-mediawriter
 Terminal=false
 Categories=System;
-Keywords=usb;iso;bootable;ro-asd;
-Keywords[tr]=usb;iso;önyüklenebilir;ro-asd;kurulum;
+Keywords=usb;iso;bootable;ro-asd;Ro-MediaWriter;MediaWriter;
+Keywords[tr]=usb;iso;önyüklenebilir;ro-asd;kurulum;Ro-MediaWriter;MediaWriter;

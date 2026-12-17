@@ -37,7 +37,7 @@ ModalDialog {
             spacing: units.gridUnit
 
             Heading {
-                text: qsTr("About Ro-ASD MediaWriter")
+                text: qsTr("About Media Writer")
                 level: 3
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 width: mainColumn.width - units.gridUnit * 2
@@ -53,7 +53,7 @@ ModalDialog {
                 width: mainColumn.width - units.gridUnit * 2
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 visible: releases.beingUpdated
-                text: qsTr("Ro-ASD MediaWriter is checking for new releases")
+                text: qsTr("Media Writer is checking for new releases")
             }
 
             QQC2.Label {

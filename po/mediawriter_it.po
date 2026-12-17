@@ -34,7 +34,7 @@ msgstr ""
 
 #: ../src/app/qml/AboutDialog.qml:40
 msgctxt "AboutDialog|"
-msgid "About Ro-ASD MediaWriter"
+msgid "About Media Writer"
 msgstr ""
 
 #: ../src/app/qml/AboutDialog.qml:49
@@ -45,7 +45,7 @@ msgstr "Versione %1"
 
 #: ../src/app/qml/AboutDialog.qml:56
 msgctxt "AboutDialog|"
-msgid "Ro-ASD MediaWriter is checking for new releases"
+msgid "Media Writer is checking for new releases"
 msgstr ""
 
 #: ../src/app/qml/AboutDialog.qml:62
@@ -302,7 +302,7 @@ msgstr ""
 msgctxt "DownloadPage|"
 msgid ""
 "Your drive is being resized to a smaller capacity. You may resize it back to "
-"normal by running Ro-ASD MediaWriter again and selecting the Restore option."
+"normal by running Media Writer again and selecting the Restore option."
 msgstr ""
 
 #: ../src/app/qml/DownloadPage.qml:147
@@ -973,8 +973,8 @@ msgstr ""
 #: ../src/app/qml/RestorePage.qml:87
 msgctxt "RestorePage|"
 msgid ""
-"<p align=\"justify\">Please wait while Ro-ASD MediaWriter restores your "
-"portable drive.</p>"
+"<p align=\"justify\">Please wait while Media Writer restores your portable "
+"drive.</p>"
 msgstr ""
 
 #: ../src/app/qml/RestorePage.qml:103
@@ -1137,9 +1137,10 @@ msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr "Impossibile posizionarsi all'inizio dell'unità per la verifica"
 
-#: ../src/app/qml/main.qml:136 ../src/app/qml/main.qml:175
+#: ../src/app/main.cpp:70 ../src/app/qml/main.qml:136
+#: ../src/app/qml/main.qml:175
 msgctxt "main|"
-msgid "Ro-ASD MediaWriter"
+msgid "Media Writer"
 msgstr ""
 
 #: ../src/app/qml/main.qml:155
@@ -1176,7 +1177,7 @@ msgstr ""
 #. (itstool) path: component/name
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:8
 #: ../src/app/data/org.roasd.MediaWriter.desktop:3
-msgid "Ro-ASD MediaWriter"
+msgid "Media Writer"
 msgstr ""
 
 #. (itstool) path: component/summary
@@ -1197,7 +1198,7 @@ msgstr ""
 #. (itstool) path: description/p
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:15
 msgid ""
-"Ro-ASD MediaWriter downloads approved Ro-ASD releases, checks their signed "
+"Media Writer downloads approved Ro-ASD releases, checks their signed "
 "checksums and writes them to a USB drive in one step."
 msgstr ""
 
@@ -1253,7 +1254,7 @@ msgid "Write Ro-ASD images to USB drives"
 msgstr ""
 
 #: ../src/app/data/org.roasd.MediaWriter.desktop:11
-msgid "usb;iso;bootable;ro-asd;"
+msgid "usb;iso;bootable;ro-asd;Ro-MediaWriter;MediaWriter;"
 msgstr ""
 
 #: NSIS:AdminRightsRequired

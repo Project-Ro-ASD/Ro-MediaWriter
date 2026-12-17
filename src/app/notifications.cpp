@@ -21,6 +21,7 @@
 #include "utilities.h"
 
 #include <QDebug>
+#include <QGuiApplication>
 #include <QSystemTrayIcon>
 
 #ifdef __linux
@@ -30,7 +31,7 @@
 void Notifications::notify(const QString &title, const QString &body)
 {
     QDBusInterface notifications("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", QDBusConnection::sessionBus());
-    auto reply = notifications.call("Notify", "Ro-ASD MediaWriter", 0U, "org.roasd.MediaWriter", title, body, QStringList{}, QVariantMap{}, -1);
+    auto reply = notifications.call("Notify", QGuiApplication::applicationDisplayName(), 0U, "org.roasd.MediaWriter", title, body, QStringList{}, QVariantMap{}, -1);
     if (reply.type() == QDBusMessage::ErrorMessage)
         mWarning() << "Couldn't send a notification:" << reply.errorName() << "-" << reply.errorMessage();
 }

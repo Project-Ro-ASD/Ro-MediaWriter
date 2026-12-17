@@ -133,7 +133,7 @@ ApplicationWindow {
                 when: selectedPage == Units.Page.MainPage
                 PropertyChanges { 
                     target: mainWindow
-                    title: qsTr("Ro-ASD MediaWriter")
+                    title: qsTr("Media Writer")
                 }
 
                 StateChangeScript {
@@ -172,7 +172,7 @@ ApplicationWindow {
                 when: selectedPage == Units.Page.DownloadPage
                 PropertyChanges {
                     target: mainWindow
-                    title: releases.variant ? releases.variant.statusString : qsTr("Ro-ASD MediaWriter")
+                    title: releases.variant ? releases.variant.statusString : qsTr("Media Writer")
                 }
                 StateChangeScript {
                     script: { stackView.push("DownloadPage.qml") }
