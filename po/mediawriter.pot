@@ -566,12 +566,6 @@ msgid "Write an image file…"
 msgstr ""
 
 #: ../src/app/qml/MainPage.qml:175
-#, qt-format
-msgctxt "MainPage|"
-msgid "Restore %1"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:175
 msgctxt "MainPage|"
 msgid "Restore a USB drive"
 msgstr ""
@@ -700,18 +694,29 @@ msgctxt "ReleaseListModel|"
 msgid "Ro-ASD test image"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:91
+#: ../src/app/releasemanager.cpp:94
 msgctxt "ReleaseManager|"
-msgid ""
-"The list of Ro-ASD releases could not be loaded. Check your internet "
-"connection and try again."
+msgid "No Ro-ASD release list has been published yet. Try again later."
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:118
+#: ../src/app/releasemanager.cpp:96
 msgctxt "ReleaseManager|"
-msgid ""
-"The team test image could not be loaded. Check your internet connection and "
-"try again."
+msgid "The list of Ro-ASD releases is not available right now. Try again later."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:101
+msgctxt "ReleaseManager|"
+msgid "The Ro-ASD release server cannot be reached right now. Your internet connection is working; try again later."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:102
+msgctxt "ReleaseManager|"
+msgid "The Ro-ASD servers could not be reached. Check your internet connection and try again."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:141
+msgctxt "ReleaseManager|"
+msgid "The team test image is not available right now. Try again later."
 msgstr ""
 
 #: ../src/app/releasemanager.cpp:722

@@ -24,11 +24,27 @@ void fetchMetadata(QNetworkAccessManager &network, const QUrl &url, QObject *con
     });
     QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
     QObject::connect(reply, &QNetworkReply::finished, context, [reply, callback = std::move(callback)] {
-        if (reply->error() != QNetworkReply::NoError || reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200 || reply->bytesAvailable() > maxMetadataBytes) {
-            callback({});
-            return;
-        }
-        callback(reply->readAll());
+        const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        if (status == 0)
+            callback({}, FetchResult::Unreachable);
+        else if (status == 404)
+            callback({}, FetchResult::NotFound);
+        else if (reply->error() != QNetworkReply::NoError || status != 200 || reply->bytesAvailable() > maxMetadataBytes)
+            callback({}, FetchResult::BadAnswer);
+        else
+            callback(reply->readAll(), FetchResult::Ok);
+    });
+}
+
+void checkReachable(QNetworkAccessManager &network, const QUrl &url, QObject *context, std::function<void(bool)> callback)
+{
+    QNetworkRequest request(url);
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
+    request.setTransferTimeout(5000);
+    auto *reply = network.head(request);
+    QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
+    QObject::connect(reply, &QNetworkReply::finished, context, [reply, callback = std::move(callback)] {
+        callback(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 0);
     });
 }
 

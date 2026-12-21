@@ -550,12 +550,6 @@ msgid "Write an image file…"
 msgstr "Kalıp dosyası yaz…"
 
 #: ../src/app/qml/MainPage.qml:175
-#, qt-format
-msgctxt "MainPage|"
-msgid "Restore %1"
-msgstr "%1 sürücüsünü sıfırla"
-
-#: ../src/app/qml/MainPage.qml:175
 msgctxt "MainPage|"
 msgid "Restore a USB drive"
 msgstr "USB belleği sıfırla"
@@ -691,19 +685,30 @@ msgctxt "ReleaseListModel|"
 msgid "Ro-ASD test image"
 msgstr "Ro-ASD test kalıbı"
 
-#: ../src/app/releasemanager.cpp:91
+#: ../src/app/releasemanager.cpp:94
 msgctxt "ReleaseManager|"
-msgid ""
-"The list of Ro-ASD releases could not be loaded. Check your internet "
-"connection and try again."
-msgstr "Ro-ASD sürüm listesi yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin."
+msgid "No Ro-ASD release list has been published yet. Try again later."
+msgstr "Henüz yayımlanmış bir Ro-ASD sürüm listesi yok. Daha sonra yeniden deneyin."
 
-#: ../src/app/releasemanager.cpp:118
+#: ../src/app/releasemanager.cpp:96
 msgctxt "ReleaseManager|"
-msgid ""
-"The team test image could not be loaded. Check your internet connection and "
-"try again."
-msgstr "Ekip test kalıbı yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin."
+msgid "The list of Ro-ASD releases is not available right now. Try again later."
+msgstr "Ro-ASD sürüm listesi şu anda alınamıyor. Daha sonra yeniden deneyin."
+
+#: ../src/app/releasemanager.cpp:101
+msgctxt "ReleaseManager|"
+msgid "The Ro-ASD release server cannot be reached right now. Your internet connection is working; try again later."
+msgstr "Ro-ASD sürüm sunucusuna şu anda ulaşılamıyor. İnternet bağlantınız çalışıyor; daha sonra yeniden deneyin."
+
+#: ../src/app/releasemanager.cpp:102
+msgctxt "ReleaseManager|"
+msgid "The Ro-ASD servers could not be reached. Check your internet connection and try again."
+msgstr "Ro-ASD sunucularına ulaşılamadı. İnternet bağlantınızı denetleyip yeniden deneyin."
+
+#: ../src/app/releasemanager.cpp:141
+msgctxt "ReleaseManager|"
+msgid "The team test image is not available right now. Try again later."
+msgstr "Ekip test kalıbı şu anda alınamıyor. Daha sonra yeniden deneyin."
 
 #: ../src/app/releasemanager.cpp:722
 msgctxt "ReleaseVariant|"

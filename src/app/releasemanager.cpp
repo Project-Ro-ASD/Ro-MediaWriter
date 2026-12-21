@@ -78,7 +78,7 @@ void ReleaseManager::fetchReleases()
     m_beingUpdated = true;
     Q_EMIT beingUpdatedChanged();
 
-    RoAsd::fetchMetadata(m_catalogNetwork, RoAsd::catalogUrl, this, [this](const QByteArray &data) {
+    RoAsd::fetchMetadata(m_catalogNetwork, RoAsd::catalogUrl, this, [this](const QByteArray &data, RoAsd::FetchResult result) {
         auto images = RoAsd::parseCatalog(data);
         auto *official = get(OfficialRow);
         if (images) {
@@ -88,12 +88,30 @@ void ReleaseManager::fetchReleases()
             for (qsizetype i = 0; i < images->size(); ++i)
                 official->addVersion(new ReleaseVersion(official, images->at(i), images->size() - i));
         }
-        m_catalogError = images ? QString() : tr("The list of Ro-ASD releases could not be loaded. Check your internet connection and try again.");
-        m_beingUpdated = false;
-        Q_EMIT catalogErrorChanged();
-        Q_EMIT variantChanged();
-        Q_EMIT beingUpdatedChanged();
+        if (images) {
+            finishUpdate({});
+        } else if (result == RoAsd::FetchResult::NotFound) {
+            finishUpdate(tr("No Ro-ASD release list has been published yet. Try again later."));
+        } else if (result != RoAsd::FetchResult::Unreachable) {
+            finishUpdate(tr("The list of Ro-ASD releases is not available right now. Try again later."));
+        } else {
+            // An unknown host name looks the same offline and when the catalog server does not
+            // exist (yet). Only blame the connection when the package server is silent too.
+            RoAsd::checkReachable(m_catalogNetwork, RoAsd::testImageUrl, this, [this](bool online) {
+                finishUpdate(online ? tr("The Ro-ASD release server cannot be reached right now. Your internet connection is working; try again later.")
+                                    : tr("The Ro-ASD servers could not be reached. Check your internet connection and try again."));
+            });
+        }
     });
+}
+
+void ReleaseManager::finishUpdate(const QString &error)
+{
+    m_catalogError = error;
+    m_beingUpdated = false;
+    Q_EMIT catalogErrorChanged();
+    Q_EMIT variantChanged();
+    Q_EMIT beingUpdatedChanged();
 }
 
 QString ReleaseManager::catalogError() const
@@ -107,7 +125,7 @@ void ReleaseManager::fetchTestImage()
         return;
     m_beingUpdated = true;
     Q_EMIT beingUpdatedChanged();
-    RoAsd::fetchMetadata(m_catalogNetwork, RoAsd::testImageUrl, this, [this](const QByteArray &data) {
+    RoAsd::fetchMetadata(m_catalogNetwork, RoAsd::testImageUrl, this, [this](const QByteArray &data, RoAsd::FetchResult result) {
         const auto image = RoAsd::parseTestImage(data);
         auto *testing = get(TestingRow);
         const auto oldVersions = testing->versionList();
@@ -115,11 +133,12 @@ void ReleaseManager::fetchTestImage()
             testing->removeVersion(version);
         if (image)
             testing->addVersion(new ReleaseVersion(testing, *image, 1));
-        m_catalogError = image ? QString() : tr("The team test image could not be loaded. Check your internet connection and try again.");
-        m_beingUpdated = false;
-        Q_EMIT catalogErrorChanged();
-        Q_EMIT variantChanged();
-        Q_EMIT beingUpdatedChanged();
+        if (image || result == RoAsd::FetchResult::NotFound)
+            finishUpdate({}); // without an image the page says that there is none
+        else if (result == RoAsd::FetchResult::Unreachable)
+            finishUpdate(tr("The Ro-ASD servers could not be reached. Check your internet connection and try again."));
+        else
+            finishUpdate(tr("The team test image is not available right now. Try again later."));
     });
 }
 
@@ -809,14 +828,14 @@ void ReleaseVariant::beginDownload()
     m_shaHash.clear();
     Q_EMIT shaHashChanged();
     const auto attempt = m_downloadAttempt;
-    RoAsd::fetchMetadata(m_metadataNetwork, m_roImage->checksum, this, [this, attempt](const QByteArray &checksums) {
+    RoAsd::fetchMetadata(m_metadataNetwork, m_roImage->checksum, this, [this, attempt](const QByteArray &checksums, RoAsd::FetchResult) {
         if (attempt != m_downloadAttempt || status() != DOWNLOADING)
             return;
         if (checksums.isEmpty()) {
             onDownloadError(tr("The Ro-ASD checksum list is unavailable. Go back to the release list and try again."));
             return;
         }
-        RoAsd::fetchMetadata(m_metadataNetwork, m_roImage->signature, this, [this, checksums, attempt](const QByteArray &signature) {
+        RoAsd::fetchMetadata(m_metadataNetwork, m_roImage->signature, this, [this, checksums, attempt](const QByteArray &signature, RoAsd::FetchResult) {
             if (attempt != m_downloadAttempt || status() != DOWNLOADING)
                 return;
             m_shaHash = RoAsd::verifiedIsoHash(checksums, signature, m_roImage->filename);

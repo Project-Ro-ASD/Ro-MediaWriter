@@ -86,6 +86,9 @@ QQC2.Page {
             Layout.alignment: Qt.AlignTop
             Layout.fillHeight: true
             Layout.fillWidth: true
+            // Content that cannot shrink (a button with a long text) must not widen the page:
+            // that pushed the buttons below out of the window.
+            Layout.minimumWidth: 0
             Layout.leftMargin: units.gridUnit * 4
             Layout.rightMargin: units.gridUnit * 4
         }
@@ -97,6 +100,7 @@ QQC2.Page {
 
             QQC2.Button {
                 id: prevButton
+                objectName: "previousButton"
                 text: qsTr("Previous")
                 onClicked: previousButtonClicked()
             }
@@ -107,6 +111,7 @@ QQC2.Page {
 
             QQC2.Button {
                 id: nextButton
+                objectName: "nextButton"
                 text: qsTr("Next")
                 onClicked: nextButtonClicked();
             }
