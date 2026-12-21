@@ -172,7 +172,11 @@ Page {
             flat: true
             icon.name: "edit-undo"
             visible: drives.restoreableDrives.length > 0
-            text: drives.restoreableDrives.length === 1 ? qsTr("Restore %1").arg(drives.restoreableDrives[0].name) : qsTr("Restore a USB drive")
+            // Drive names can be longer than the window: the next page shows the name.
+            text: qsTr("Restore a USB drive")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: 500
+            QQC2.ToolTip.text: drives.restoreableDrives.map(drive => drive.name).join("\n")
             onClicked: {
                 selectedOption = Units.MainSelect.Restore
                 selectedPage = Units.Page.RestorePage

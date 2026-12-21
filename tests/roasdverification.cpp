@@ -4,13 +4,81 @@
 
 #include <QBuffer>
 #include <QCoreApplication>
+#include <QEventLoop>
 #include <QFile>
+#include <QNetworkAccessManager>
+#include <QNetworkProxy>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QTimer>
+
+namespace
+{
+// Serves one HTTP answer on localhost and returns what fetchMetadata() made of it.
+RoAsd::FetchResult fetch(const QByteArray &answer, QByteArray *received = nullptr)
+{
+    QTcpServer server;
+    if (!server.listen(QHostAddress::LocalHost))
+        qFatal("Cannot listen on localhost");
+    QObject::connect(&server, &QTcpServer::newConnection, &server, [&server, answer] {
+        auto *socket = server.nextPendingConnection();
+        QObject::connect(socket, &QTcpSocket::readyRead, socket, [socket, answer] {
+            socket->readAll();
+            socket->write(answer);
+            socket->disconnectFromHost();
+        });
+    });
+    QNetworkAccessManager network;
+    network.setProxy(QNetworkProxy::NoProxy);
+    QEventLoop loop;
+    QTimer::singleShot(20000, &loop, [] {
+        qFatal("fetchMetadata() never answered");
+    });
+    auto result = RoAsd::FetchResult::Ok;
+    RoAsd::fetchMetadata(network, QUrl(QStringLiteral("http://127.0.0.1:%1/catalog").arg(server.serverPort())), &loop, [&](const QByteArray &data, RoAsd::FetchResult r) {
+        result = r;
+        if (received)
+            *received = data;
+        loop.quit();
+    });
+    loop.exec();
+    return result;
+}
+
+bool reachable(const QUrl &url)
+{
+    QNetworkAccessManager network;
+    network.setProxy(QNetworkProxy::NoProxy);
+    QEventLoop loop;
+    bool answer = false;
+    RoAsd::checkReachable(network, url, &loop, [&](bool online) {
+        answer = online;
+        loop.quit();
+    });
+    loop.exec();
+    return answer;
+}
+}
 
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
     if (argc != 2)
         return 1;
+
+    QByteArray body;
+    if (fetch("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}", &body) != RoAsd::FetchResult::Ok || body != "{}")
+        qFatal("A 200 answer must deliver its body");
+    if (fetch("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n") != RoAsd::FetchResult::NotFound)
+        qFatal("A missing catalog must be told apart from a missing connection");
+    if (fetch("HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\n\r\n") != RoAsd::FetchResult::BadAnswer)
+        qFatal("A server error must be told apart from a missing connection");
+    if (fetch("HTTP/1.1 302 Found\r\nLocation: http://example.com/\r\nContent-Length: 0\r\n\r\n") != RoAsd::FetchResult::BadAnswer)
+        qFatal("Redirects must not be followed");
+    if (fetch("") != RoAsd::FetchResult::Unreachable)
+        qFatal("A connection without an HTTP answer counts as unreachable");
+    if (reachable(QUrl("http://catalog.invalid/")))
+        qFatal("An unknown host name is not reachable");
 
     const QByteArray image("example ISO bytes");
     QBuffer device;
@@ -42,9 +110,16 @@ int main(int argc, char *argv[])
     changed[3] = 'X';
     QBuffer damaged(&changed);
     if (!damaged.open(QIODevice::ReadOnly)
-        || verifyDeviceHash(image.size(), digest, buffer, sizeof(buffer), 4, [&damaged](char *data, qint64 size) {
-               return damaged.read(data, size);
-           }, progress))
+        || verifyDeviceHash(
+            image.size(),
+            digest,
+            buffer,
+            sizeof(buffer),
+            4,
+            [&damaged](char *data, qint64 size) {
+                return damaged.read(data, size);
+            },
+            progress))
         qFatal("A changed byte on the drive must fail verification");
 
     const QString directory = QString::fromLocal8Bit(argv[1]);

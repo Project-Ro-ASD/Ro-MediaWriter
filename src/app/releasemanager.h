@@ -122,6 +122,9 @@ private:
     ReleaseListModel *m_sourceModel{nullptr};
     int m_selectedIndex{0};
     bool m_beingUpdated{false};
+    // Ends an update of the release list; `error` is empty when it was loaded.
+    void finishUpdate(const QString &error);
+
     QString m_catalogError;
     QNetworkAccessManager m_catalogNetwork;
 };
