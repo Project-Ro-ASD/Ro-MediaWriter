@@ -165,7 +165,12 @@ jobs:
   windows:
     name: Windows
     needs: metadata
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/windows.yml
+    secrets:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
 
   release:
     name: Publish V2 Contract Release

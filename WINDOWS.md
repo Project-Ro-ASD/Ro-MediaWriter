@@ -8,6 +8,10 @@ The files are not signed with a Windows certificate yet, so SmartScreen may warn
 
 Ro-ASD downloads are verified with `gpgv`, which comes with the app (from [GnuPG](https://gnupg.org/), GPL-3.0-or-later); nothing else needs to be installed.
 
+If Windows reports that **Controlled folder access** blocked `helper.exe`, allow that one file: Windows Security → Virus & threat protection → Manage ransomware protection → Allow an app through Controlled folder access → Recently blocked apps. The protection itself can stay on. `helper.exe` is the part of the app that writes to the USB drive.
+
+The log of the last write is `RoASDMediaWriter-helper.log` in your Documents folder, or in `%TEMP%` when Windows does not let the app write to Documents.
+
 Known issue: the whole app runs as administrator; it does not ask for permission right before writing.
 
 ## Building
@@ -15,3 +19,13 @@ Known issue: the whole app runs as administrator; it does not ask for permission
 Dependencies: Qt 6 (`qtbase`, `qtdeclarative`, `qtsvg`), `xz` (liblzma), MSVC 2022, CMake, NSIS for the installer. The installer installs the Microsoft Visual C++ Redistributable when it is missing.
 
 The [`windows.yml`](.github/workflows/windows.yml) workflow shows every step: it builds the app, copies `gpgv.exe` and its DLLs from GnuPG (and checks that this copy verifies the archived Ro-ASD signature), collects the Qt libraries with `windeployqt` and creates the installer from [`dist/win/ro-mediawriter.nsi`](dist/win/ro-mediawriter.nsi) and the portable zip.
+
+## Signing
+
+`windows.yml` signs `ro-mediawriter.exe`, `helper.exe` and the installer through [SignPath](https://signpath.org/) for version tags and for runs started by hand. It does nothing until the repository has:
+
+- the variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG` and `SIGNPATH_SIGNING_POLICY_SLUG`,
+- the secret `SIGNPATH_API_TOKEN`,
+- two artifact configurations in the SignPath project: `programs` (a zip with `ro-mediawriter.exe` and `helper.exe`) and `installer` (a zip with `RoASD-MediaWriter-win64.exe`). Both should require the product name `Ro-ASD MediaWriter`.
+
+A team member approves each signing request in SignPath; the workflow waits up to an hour for it. The uninstaller, `gpgv.exe` and the libraries are other projects' files or made by the installer tool, and are not signed by us.

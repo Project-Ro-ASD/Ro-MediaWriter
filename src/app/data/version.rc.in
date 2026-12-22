@@ -1,0 +1,28 @@
+#include "winver.h"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION @MEDIAWRITER_MAJOR_VERSION@,@MEDIAWRITER_MINOR_VERSION@,@MEDIAWRITER_MICRO_VERSION@,0
+PRODUCTVERSION @MEDIAWRITER_MAJOR_VERSION@,@MEDIAWRITER_MINOR_VERSION@,@MEDIAWRITER_MICRO_VERSION@,0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Ro-ASD"
+            VALUE "FileDescription", "@FILE_DESCRIPTION@"
+            VALUE "FileVersion", "@MEDIAWRITER_VERSION@"
+            VALUE "InternalName", "@FILE_NAME@"
+            VALUE "OriginalFilename", "@FILE_NAME@"
+            VALUE "ProductName", "Ro-ASD MediaWriter"
+            VALUE "ProductVersion", "@MEDIAWRITER_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

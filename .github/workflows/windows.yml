@@ -4,13 +4,20 @@ name: windows
 # tag, and publishes the result; started by hand it only keeps the files as a run artifact.
 on:
   workflow_call:
+    secrets:
+      SIGNPATH_API_TOKEN:
+        required: false
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 env:
     QT_VERSION: '6.10.2'
+    # Releases and runs started by hand are signed once the repository has the SignPath variables
+    # (WINDOWS.md); until then, and in dry runs, the files stay unsigned.
+    SIGN: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') }}
 
 jobs:
   Windows-MSVC:
@@ -86,6 +93,12 @@ jobs:
           "/c/Program Files/CMake/bin/cmake.exe" --build . --config Release
           "/c/Program Files/CMake/bin/cmake.exe" --install . --config Release
 
+      - name: Test the drive code
+        shell: bash
+        run: |
+          cp "$QT_ROOT_DIR/bin/Qt6Core.dll" build/
+          timeout 60 build/windisk-test.exe
+
       # Ro-ASD downloads are verified with gpgv: ship it next to the app so Windows users
       # need no separate GnuPG install. It must verify the archived Ro-ASD signature with
       # GnuPG off the PATH (only the copied DLLs).
@@ -119,6 +132,37 @@ jobs:
           $QT_ROOT_DIR/bin/windeployqt.exe ro-mediawriter.exe helper.exe liblzma.dll --verbose 2 --qmldir ../../.. --compiler-runtime --release
           find . -type d -not -path '*/\.*' | sed 's/^\.\///g' | sed 's@\/@\\@g' | grep -v "^.$" > uninstall.log
           find . -type f -not -path '*/\.*' | sed 's/^\.\///g' | sed 's@\/@\\@g' | sort >> uninstall.log
+
+      - name: Hand over the programs for signing
+        id: unsigned-programs
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsigned-programs
+          path: |
+            build/app/release/ro-mediawriter.exe
+            build/app/release/helper.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign the programs
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627 # v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: programs
+          github-artifact-id: ${{ steps.unsigned-programs.outputs.artifact-id }}
+          # a team member approves every request by hand
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed-programs
+
+      - name: Use the signed programs
+        if: env.SIGN == 'true'
+        shell: bash
+        run: cp signed-programs/ro-mediawriter.exe signed-programs/helper.exe build/app/release/
 
       - name: Installer
         shell: bash
@@ -155,6 +199,35 @@ jobs:
           "/c/Program Files (x86)/NSIS/makensis.exe" -DCERTPATH="" -DCERTPASS="" dist/win/ro-mediawriter.tmp.nsi
           mv dist/win/RoASD-MediaWriter-setup.exe ./RoASD-MediaWriter-win64.exe
 
+      - name: Hand over the installer for signing
+        id: unsigned-installer
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: unsigned-installer
+          path: RoASD-MediaWriter-win64.exe
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign the installer
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627 # v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
+          # a team member approves every request by hand
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed-installer
+
+      - name: Use the signed installer
+        if: env.SIGN == 'true'
+        shell: bash
+        run: cp signed-installer/RoASD-MediaWriter-win64.exe .
+
       - name: Portable
         shell: bash
         run: |
@@ -190,6 +263,20 @@ jobs:
           if ($setup.ExitCode -ne 0) { throw "The installer failed: $($setup.ExitCode)" }
           foreach ($file in 'ro-mediawriter.exe', 'helper.exe', 'gpgv.exe', 'liblzma.dll', 'uninstall.exe') {
             if (-not (Test-Path "$dir\$file")) { throw "$file is missing" }
+          }
+          foreach ($file in 'ro-mediawriter.exe', 'helper.exe') {
+            $info = (Get-Item "$dir\$file").VersionInfo
+            if ($info.ProductName -ne 'Ro-ASD MediaWriter' -or $info.ProductVersion -ne $env:TAG_NAME) {
+              throw "$file calls itself '$($info.ProductName)' '$($info.ProductVersion)'"
+            }
+          }
+          if ($env:SIGN -eq 'true') {
+            foreach ($file in '.\RoASD-MediaWriter-win64.exe', "$dir\ro-mediawriter.exe", "$dir\helper.exe") {
+              $signature = Get-AuthenticodeSignature $file
+              "$file $($signature.Status) $($signature.SignerCertificate.Subject)"
+              # a test certificate is not trusted, so only a missing or broken signature fails here
+              if ($signature.Status -in 'NotSigned', 'HashMismatch') { throw "$file has no usable signature" }
+            }
           }
           $entry = Get-ItemProperty ($key, $key32 | Where-Object { Test-Path $_ } | Select-Object -First 1)
           if ($entry.DisplayVersion -ne $env:TAG_NAME) { throw "Installed version: $($entry.DisplayVersion)" }

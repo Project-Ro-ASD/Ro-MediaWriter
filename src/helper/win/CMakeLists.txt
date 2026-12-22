@@ -23,6 +23,11 @@ add_executable(helper ${HELPER_SRCS})
 remove_definitions(-std=c++17)
 # target_sources(helper PRIVATE helper.exe.rc)
 
+set(FILE_NAME "helper.exe")
+set(FILE_DESCRIPTION "Ro-ASD MediaWriter drive helper")
+configure_file(${CMAKE_SOURCE_DIR}/src/app/data/version.rc.in ${CMAKE_CURRENT_BINARY_DIR}/version.rc @ONLY)
+target_sources(helper PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/version.rc)
+
 target_link_libraries(helper
     Qt6::Core
     Qt6::Gui
