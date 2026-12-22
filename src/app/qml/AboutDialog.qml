@@ -1,95 +1,63 @@
-/*
- * Fedora Media Writer
- * Copyright (C) 2021-2022 Evžen Gasta <evzen.ml@seznam.cz>
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
- */
-
+// SPDX-License-Identifier: GPL-2.0-or-later
 import QtQuick
-import QtQuick.Controls as QQC2
-import QtQuick.Layouts
+import QtQuick.Templates as T
 
-ModalDialog {
-    id: aboutDialog
-    width: Math.max(420, units.gridUnit * 22)
-    height: Math.max(240, units.gridUnit * 17)
-    closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
+T.Popup {
+    id: about
 
-    contentItem: ColumnLayout {
-        id: mainColumn
-        spacing: units.gridUnit
+    parent: T.Overlay.overlay
+    x: parent ? Math.round((parent.width - width) / 2) : 0
+    y: parent ? Math.round((parent.height - height) / 2) : 0
+    width: Math.min(look.px(420), parent ? parent.width - 48 : 420)
+    height: implicitContentHeight + 48
+    padding: 24
+    modal: true
+    focus: true
+    closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutside
 
-        Column {
-            leftPadding: units.gridUnit
-            rightPadding: units.gridUnit
-            spacing: units.gridUnit
+    T.Overlay.modal: Rectangle {
+        color: Qt.rgba(0, 0, 0, 0.35)
+        radius: mainWindow.corner
+    }
+    background: Panel {}
 
-            Image {
-                source: "qrc:/brandLogo"
-                sourceSize.height: units.gridUnit * 4
-                height: units.gridUnit * 4
-                fillMode: Image.PreserveAspectFit
-            }
-
-            Heading {
-                text: qsTr("About Media Writer")
-                level: 3
-                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                width: mainColumn.width - units.gridUnit * 2
-            }
-
-            QQC2.Label {
-                width: mainColumn.width - units.gridUnit * 2
-                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                text: qsTr("Version %1").arg(mediawriterVersion)
-            }
-
-            QQC2.Label {
-                width: mainColumn.width - units.gridUnit * 2
-                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                visible: releases.beingUpdated
-                text: qsTr("Media Writer is checking for new releases")
-            }
-
-            QQC2.Label {
-                width: mainColumn.width - units.gridUnit * 2
-                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                text: qsTr("Please report bugs or your suggestions on %1").arg("<a href=\"https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues\"><font color=\"%1\">https://github.com/Project-Ro-ASD/Ro-MediaWriter/</font></a>").arg(palette.link)
-                textFormat: Text.RichText
-                onLinkActivated: Qt.openUrlExternally(link)
-
-                MouseArea {
-                    anchors.fill: parent
-                    acceptedButtons: Qt.NoButton
-                    cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
-                }
-            } 
+    contentItem: Column {
+        spacing: 14
+        Image {
+            source: "qrc:/brandLogo"
+            sourceSize.height: 128
+            height: 64
+            fillMode: Image.PreserveAspectFit
         }
-        
-        RowLayout {
-            Layout.alignment: Qt.AlignBottom
-
-            Item {
-                Layout.fillWidth: true
+        Txt {
+            width: parent.width
+            text: qsTr("About Media Writer")
+            size: 16
+            font.weight: Font.DemiBold
+            wrapMode: Text.WordWrap
+        }
+        Txt {
+            width: parent.width
+            text: qsTr("Version %1").arg(mediawriterVersion)
+            color: look.text2
+        }
+        Txt {
+            width: parent.width
+            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+            textFormat: Text.StyledText
+            elide: Text.ElideNone
+            linkColor: look.accent
+            text: qsTr("Please report bugs or your suggestions on %1").arg("<a href=\"https://github.com/Project-Ro-ASD/Ro-MediaWriter/issues\">https://github.com/Project-Ro-ASD/Ro-MediaWriter/</a>")
+            onLinkActivated: link => Qt.openUrlExternally(link)
+            HoverHandler {
+                cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
             }
-
-            QQC2.Button {
-                id: closeButton
-                onClicked: aboutDialog.close()
-                text: qsTr("Close")
-            }
+        }
+        Btn {
+            anchors.right: parent.right
+            text: qsTr("Close")
+            focus: true
+            onClicked: about.close()
         }
     }
 }

@@ -4,16 +4,17 @@ include_directories(
 )
 
 set(MEDIAWRITER_SRCS
+    appearance.cpp
     crashhandler.cpp
     downloadmanager.cpp
     drivemanager.cpp
+    localimage.cpp
     main.cpp
     notifications.cpp
     portalfiledialog.cpp
     releasemanager.cpp
     roasdcatalog.cpp
     roasdverification.cpp
-    rotheme.cpp
     utilities.cpp
 )
 

@@ -27,6 +27,7 @@
 #include <QDateTime>
 
 #include "downloadmanager.h"
+#include "localimage.h"
 #include "roasdcatalog.h"
 
 class ReleaseManager;
@@ -83,6 +84,10 @@ class ReleaseManager : public QSortFilterProxyModel
     Q_PROPERTY(ReleaseVariant *variant READ variant NOTIFY variantChanged)
 
     Q_PROPERTY(ReleaseVariant *localFile READ localFile NOTIFY localFileChanged)
+    // What is known about the local file, see LocalImage
+    Q_PROPERTY(bool localFileIsRoAsd READ localFileIsRoAsd NOTIFY localFileChanged)
+    Q_PROPERTY(bool localFileStartsFromUsb READ localFileStartsFromUsb NOTIFY localFileChanged)
+    Q_PROPERTY(bool localFileIsWindows READ localFileIsWindows NOTIFY localFileChanged)
 public:
     enum Row { OfficialRow = 0, LocalRow = 1, TestingRow = 2 };
 
@@ -100,6 +105,9 @@ public:
 
     Q_INVOKABLE void selectLocalFile(const QString &path = QString());
     ReleaseVariant *localFile() const;
+    bool localFileIsRoAsd() const;
+    bool localFileStartsFromUsb() const;
+    bool localFileIsWindows() const;
 
     Release *selected() const;
     int selectedIndex() const;
@@ -126,6 +134,7 @@ private:
     void finishUpdate(const QString &error);
 
     QString m_catalogError;
+    LocalImage m_localImage;
     QNetworkAccessManager m_catalogNetwork;
 };
 

@@ -7,7 +7,7 @@
 # replace it and both can be installed side by side. Never Provides/Obsoletes mediawriter.
 
 Name:           ro-mediawriter
-Version:        1.1.0
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Write Ro-ASD images to USB drives
 
@@ -41,8 +41,9 @@ Requires:       qt6-qtsvg%{?_isa}
 Requires:       polkit
 Requires:       udisks2
 Requires:       hicolor-icon-theme
-# On Ro-ASD the controls are drawn by the system style (Ro-Style) through the KDE QML style
-Recommends:     kf6-qqc2-desktop-style
+# The fonts of the design; without them the system font is used
+Recommends:     google-noto-sans-vf-fonts
+Recommends:     rsms-inter-fonts
 # signed SHA256SUMS of Ro-ASD images are checked with gpgv
 Requires:       /usr/bin/gpgv
 
@@ -77,6 +78,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.roasd.Medi
 %{_datadir}/icons/hicolor/*/apps/org.roasd.MediaWriter.png
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.2.0-1
+- Draw the window, its boxes, buttons and menu as in the approved design
+- Neutral texts for images of other distributions
+- Stop before erasing the drive when a file cannot start from USB, such as Windows
+- Show the right name after another file is chosen
+
 * Tue Dec 22 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.1.0-1
 - New single-screen design: version, USB drive and one button
 - Resume an interrupted download on its own; show the time left

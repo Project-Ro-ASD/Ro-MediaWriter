@@ -18,78 +18,34 @@
  */
 
 import QtQuick
-import QtQuick.Controls as QQC2
 import QtQuick.Dialogs
 import QtQuick.Layouts
+import QtQuick.Templates as T
 
 // One window for everything: the dock at the bottom asks for the release and the drive, confirms the
-// erasing and then shows the progress, while the picture behind it gains its colours.
-QQC2.ApplicationWindow {
+// erasing and then shows the progress, while the picture behind it gains its colours. The window has
+// no system frame; its title bar is part of the picture.
+T.ApplicationWindow {
     id: mainWindow
     visible: true
-    color: palette.window
+    flags: Qt.Window | Qt.FramelessWindowHint
+    color: backdrop.canWave ? "transparent" : look.background
     title: qsTr("Media Writer")
+    font.family: look.family
 
-    // Small screens and large scales leave less room than the design has.
-    width: Math.min(Math.max(900, units.gridUnit * 46), Screen.desktopAvailableWidth - 40)
-    height: Math.min(Math.max(560, units.gridUnit * 29), Screen.desktopAvailableHeight - 60)
+    readonly property bool filling: visibility === Window.Maximized || visibility === Window.FullScreen
+    readonly property real corner: filling || !backdrop.canWave ? 0 : 12
+
+    // Small screens and large fonts leave less room than the design has.
+    width: Math.min(look.px(900), Screen.desktopAvailableWidth - 40)
+    height: Math.min(look.px(580), Screen.desktopAvailableHeight - 40)
     minimumWidth: Math.min(760, width)
     minimumHeight: Math.min(470, height)
 
-    // The window palette comes from roTheme: the Ro palette outside Ro-ASD (Qt Quick's Fusion
-    // style does not take the application palette), the system palette as is on Ro-ASD.
-    // Only the active and inactive groups: a plain `palette.role` binding sets all three
-    // groups and, evaluated after `palette.disabled.*`, would erase the disabled colours.
-    palette.active.window: roTheme.colors.window
-    palette.inactive.window: roTheme.colors.window
-    palette.active.windowText: roTheme.colors.windowText
-    palette.inactive.windowText: roTheme.colors.windowText
-    palette.active.base: roTheme.colors.base
-    palette.inactive.base: roTheme.colors.base
-    palette.active.alternateBase: roTheme.colors.alternateBase
-    palette.inactive.alternateBase: roTheme.colors.alternateBase
-    palette.active.text: roTheme.colors.text
-    palette.inactive.text: roTheme.colors.text
-    palette.active.button: roTheme.colors.button
-    palette.inactive.button: roTheme.colors.button
-    palette.active.buttonText: roTheme.colors.buttonText
-    palette.inactive.buttonText: roTheme.colors.buttonText
-    palette.active.brightText: roTheme.colors.brightText
-    palette.inactive.brightText: roTheme.colors.brightText
-    palette.active.placeholderText: roTheme.colors.placeholderText
-    palette.inactive.placeholderText: roTheme.colors.placeholderText
-    palette.active.toolTipBase: roTheme.colors.toolTipBase
-    palette.inactive.toolTipBase: roTheme.colors.toolTipBase
-    palette.active.toolTipText: roTheme.colors.toolTipText
-    palette.inactive.toolTipText: roTheme.colors.toolTipText
-    palette.active.highlight: roTheme.colors.highlight
-    palette.inactive.highlight: roTheme.colors.highlight
-    palette.active.highlightedText: roTheme.colors.highlightedText
-    palette.inactive.highlightedText: roTheme.colors.highlightedText
-    palette.active.accent: roTheme.colors.accent
-    palette.inactive.accent: roTheme.colors.accent
-    palette.active.link: roTheme.colors.link
-    palette.inactive.link: roTheme.colors.link
-    palette.active.linkVisited: roTheme.colors.linkVisited
-    palette.inactive.linkVisited: roTheme.colors.linkVisited
-    palette.active.light: roTheme.colors.light
-    palette.inactive.light: roTheme.colors.light
-    palette.active.midlight: roTheme.colors.midlight
-    palette.inactive.midlight: roTheme.colors.midlight
-    palette.active.mid: roTheme.colors.mid
-    palette.inactive.mid: roTheme.colors.mid
-    palette.active.dark: roTheme.colors.dark
-    palette.inactive.dark: roTheme.colors.dark
-    palette.active.shadow: roTheme.colors.shadow
-    palette.inactive.shadow: roTheme.colors.shadow
-    palette.disabled.window: roTheme.colors.window
-    palette.disabled.base: roTheme.colors.base
-    palette.disabled.button: roTheme.colors.button
-    palette.disabled.windowText: roTheme.disabledColors.windowText
-    palette.disabled.text: roTheme.disabledColors.text
-    palette.disabled.buttonText: roTheme.disabledColors.buttonText
-    palette.disabled.placeholderText: roTheme.disabledColors.placeholderText
-    palette.disabled.highlight: roTheme.disabledColors.highlight
+    Look {
+        id: look
+        dark: appearance.dark
+    }
 
     // ---- What to write -------------------------------------------------------------------------
 
@@ -125,12 +81,15 @@ QQC2.ApplicationWindow {
     }
     readonly property var choice: choiceIndex >= 0 ? choices[choiceIndex] : null
     readonly property bool local: !!choice && choice.kind === "local"
+    // An image of something else than Ro-ASD
+    readonly property bool other: local && !releases.localFileIsRoAsd
     onChoiceChanged: if (!running) applyChoice()
 
     function applyChoice() {
         if (!choice)
             return
-        if (local) {
+        // not `local`: this runs while the bindings follow the new choice
+        if (choice.kind === "local") {
             releases.selectedIndex = 1
         } else {
             const group = choice.kind === "testing" ? releases.testing : releases.official
@@ -186,7 +145,6 @@ QQC2.ApplicationWindow {
     property bool running: false
     property bool cancelling: false
     property bool withDownload: false
-    property bool eraseAfter: false
     // The drive the user confirmed. It becomes null when the drive is unplugged.
     property QtObject target: null
     property bool restoring: false
@@ -232,11 +190,13 @@ QQC2.ApplicationWindow {
         }
         if (asking)
             return "ask"
+        if (local && !releases.localFileStartsFromUsb)
+            return "unusable"
         if (!choice)
             return releases.beingUpdated ? "loading" : releases.catalogError ? "offline" : "empty"
         return drives.length ? "choose" : "nodrive"
     }
-    readonly property bool choosing: ["loading", "offline", "empty", "nodrive", "choose"].includes(phase)
+    readonly property bool choosing: ["loading", "offline", "empty", "unusable", "nodrive", "choose"].includes(phase)
     readonly property bool working: ["download", "verify", "write", "check", "restoring"].includes(phase)
 
     readonly property real ratio: {
@@ -267,6 +227,8 @@ QQC2.ApplicationWindow {
     onProgressChanged: if (working) reached = progress
 
     function ask() {
+        if (phase !== "choose" && phase !== "failed")
+            return
         applyChoice()
         target = drives.selected
         asking = !!target
@@ -285,6 +247,7 @@ QQC2.ApplicationWindow {
         asking = false
         cancelling = false
         running = true
+        backdrop.begin()
         if (!local)
             image.download()
         drive.setImage(image)
@@ -325,8 +288,6 @@ QQC2.ApplicationWindow {
         function onStatusChanged() {
             if (mainWindow.status === Units.DownloadStatus.Finished && mainWindow.running) {
                 mainWindow.cancelling = false
-                if (mainWindow.eraseAfter && !mainWindow.local)
-                    mainWindow.variant.erase()
             }
             // Ready lasts only a moment, then the drive starts writing. When the drive was unplugged
             // during the download nobody does, and the choice of a drive is open again.
@@ -352,6 +313,14 @@ QQC2.ApplicationWindow {
         }
     }
 
+    // The names of drives end with their size: "Kingston DataTraveler 3.0 (62.0 GB)"
+    function tidy(name) {
+        return String(name).replace(/ \(([\d.]+) (\w+)\)$/, (all, size, unit) => " · " + Number(size).toLocaleString(Qt.locale(), "f", Number(size) % 1 ? 1 : 0) + " " + unit)
+    }
+    function bare(name) {
+        return String(name).replace(/ \([\d.]+ \w+\)$/, "")
+    }
+
     // Closing the window would leave a half-written drive behind: ask first.
     onClosing: close => {
         if (phase === "write" || phase === "check") {
@@ -371,12 +340,17 @@ QQC2.ApplicationWindow {
 
     readonly property string releaseTitle: choice ? choice.title : ""
     readonly property string driveName: target ? target.name : ""
+    // the drive that "Restore" in the menu means
+    readonly property var restorable: drives.restoreableDrives.includes(drives.selected) ? drives.selected : drives.restoreableDrives[0] ?? null
     readonly property string error: variant ? String(variant.errorString).split("\n")[0] : ""
 
     readonly property var heading: {
         if (fileDrop.containsDrag)
             return [qsTr("Drop the file here."), qsTr("It will be written instead of a Ro-ASD release.")]
         switch (phase) {
+        case "unusable":
+            return releases.localFileIsWindows ? [qsTr("This is a Windows installation file."), qsTr("Media Writer cannot prepare a drive for Windows. Microsoft's Media Creation Tool does that for you.")]
+                                               : [qsTr("This file does not start from a USB drive."), qsTr("Computers cannot start from a drive that is prepared with it. You can choose another file.")]
         case "nodrive":
             return [qsTr("Plug in a USB drive."), qsTr("It needs at least 4 GB, and nothing on it that you want to keep.")]
         case "offline":
@@ -385,7 +359,7 @@ QQC2.ApplicationWindow {
             return [qsTr("Nothing to download yet."), qsTr("No Ro-ASD release has been published yet. Try again later.")]
         case "ask":
         case "restoreAsk":
-            return [qsTr("The drive will be erased."), target && target.size > 160e9 ? qsTr("This drive is unusually large. Make sure that it is not your external hard disk.") : qsTr("Make sure that you have copies of the files on it.")]
+            return [qsTr("The drive will be erased."), target && target.size > 160e9 ? qsTr("This drive is unusually large. Make sure that it is not your external hard disk.") : qsTr("Before it starts, make sure that you have copies of the files on it.")]
         case "download":
             return [qsTr("%1 is on its way.").arg(releaseTitle), qsTr("You can go on using your computer in the meantime.")]
         case "verify":
@@ -394,11 +368,11 @@ QQC2.ApplicationWindow {
             return [qsTr("Waiting where you left off."), qsTr("The downloaded part is kept.")]
         case "write":
         case "check":
-            return [qsTr("%1 is on its way.").arg(releaseTitle), qsTr("Leave the drive plugged in until this is finished.")]
+            return [other ? qsTr("The USB drive that installs the distribution is being prepared.") : qsTr("%1 is on its way.").arg(local ? "Ro-ASD" : releaseTitle), qsTr("Leave the drive plugged in until this is finished.")]
         case "done":
-            return [qsTr("Your drive is ready."), local ? qsTr("The file was written and checked from start to end.") : qsTr("Now go to the computer you want to install on.")]
+            return [qsTr("Your drive is ready."), qsTr("Now go to the computer you want to install on.")]
         case "failed":
-            return [qsTr("Writing did not finish."), error || qsTr("Try again with another drive.")]
+            return [qsTr("Writing did not finish."), qsTr("The drive may be faulty. Try again with another one.")]
         case "downloadFailed":
             return [qsTr("The download did not finish."), error]
         case "restoring":
@@ -408,7 +382,7 @@ QQC2.ApplicationWindow {
         case "restoreFailed":
             return [qsTr("Restoring did not work."), qsTr("Try restoring the drive with the tools of your system.")]
         }
-        return [qsTr("Installing begins with a USB drive."), qsTr("Prepare it here, then try Ro-ASD on any computer and install it when you like it.")]
+        return [qsTr("Installing begins with a USB drive."), other ? qsTr("The file you chose is written to it. With this drive you install the distribution on any computer.") : qsTr("Prepare it here, then try Ro-ASD on any computer and install it when you like it.")]
     }
 
     readonly property var message: {
@@ -416,9 +390,9 @@ QQC2.ApplicationWindow {
             return [qsTr("Stop now?"), qsTr("The drive cannot be used until you restore it or write to it again.")]
         switch (phase) {
         case "ask":
-            return [driveName, qsTr("Everything on it will be deleted. This cannot be undone.")]
+            return [tidy(driveName), qsTr("Everything on it will be deleted. This cannot be undone.")]
         case "restoreAsk":
-            return [driveName, qsTr("Ro-ASD and all other data on it will be deleted, and the full capacity becomes available again.")]
+            return [tidy(driveName), qsTr("Everything on it will be deleted, and the full capacity becomes available again.")]
         case "download":
             return variant && variant.reconnecting ? [qsTr("Reconnecting"), qsTr("The connection was lost. The download goes on by itself.")] : [qsTr("Downloading"), timeLeft.text]
         case "paused":
@@ -430,46 +404,46 @@ QQC2.ApplicationWindow {
         case "check":
             return [qsTr("Checking the written data"), timeLeft.text]
         case "restoring":
-            return [qsTr("Restoring"), driveName]
+            return [qsTr("Restoring"), tidy(driveName)]
         case "done":
-            return [releaseTitle, driveName]
+            return [releaseTitle, qsTr("Written to %1.").arg(bare(driveName))]
         case "failed":
-            return [driveName || qsTr("The drive was unplugged."), releaseTitle]
+            return [bare(driveName) || qsTr("The drive was unplugged."), error || releaseTitle]
         case "downloadFailed":
             return [releaseTitle, qsTr("The downloaded part is kept.")]
         }
         return [driveName, ""]
     }
 
-    // [text, kind, action]; kinds: plain, normal, solid, danger. Changes only with the phase, so that
+    // [text, kind, action]; kinds as in Btn. Changes only with the phase, so that
     // the buttons keep their focus while the numbers next to them change.
     readonly property var actions: {
         if (cancelling)
-            return [[qsTr("Stop"), "plain", cancel], [qsTr("Continue"), "solid", () => { cancelling = false }]]
+            return [[qsTr("Stop"), "text", cancel], [qsTr("Continue"), "primary", () => { cancelling = false }]]
         switch (phase) {
         case "ask":
-            return [[qsTr("Cancel"), "normal", () => { asking = false }], [qsTr("Erase and write"), "danger", start]]
+            return [[qsTr("Do not erase"), "", () => { asking = false }], [qsTr("Erase and write"), "negative", start]]
         case "restoreAsk":
-            return [[qsTr("Cancel"), "normal", () => { restoring = false }], [qsTr("Erase and restore"), "danger", () => target.restore()]]
+            return [[qsTr("Do not erase"), "", () => { restoring = false }], [qsTr("Erase and restore"), "negative", () => target.restore()]]
         case "download":
-            return [[qsTr("Cancel"), "plain", cancel], [qsTr("Pause"), "normal", () => variant.pause()]]
+            return [[qsTr("Cancel"), "text", cancel], [qsTr("Pause"), "", () => variant.pause()]]
         case "paused":
-            return [[qsTr("Cancel"), "plain", cancel], [qsTr("Resume"), "solid", () => variant.resume()]]
+            return [[qsTr("Cancel"), "text", cancel], [qsTr("Resume"), "primary", () => variant.resume()]]
         case "verify":
-            return [[qsTr("Cancel"), "plain", cancel]]
+            return [[qsTr("Cancel"), "text", cancel]]
         case "write":
         case "check":
-            return [[qsTr("Cancel"), "plain", () => { cancelling = true }]]
+            return [[qsTr("Cancel"), "text", () => { cancelling = true }]]
         case "done":
-            return [[qsTr("Write another drive"), "normal", leave], [qsTr("Finish"), "solid", leave]]
+            return [[qsTr("Write another drive"), "", leave], [qsTr("Finish"), "primary", leave]]
         case "failed":
-            return [[qsTr("Back"), "plain", leave], [qsTr("Try again"), "solid", () => { leave(); ask() }]]
+            return [[qsTr("Back"), "text", leave], [qsTr("Try again"), "primary", () => { leave(); ask() }]]
         case "downloadFailed":
-            return [[qsTr("Back"), "plain", leave], [qsTr("Try again"), "solid", () => { target && target === drives.selected ? start() : leave() }]]
+            return [[qsTr("Back"), "text", leave], [qsTr("Try again"), "primary", () => { target && target === drives.selected ? start() : leave() }]]
         case "restored":
-            return [[qsTr("Finish"), "solid", leave]]
+            return [[qsTr("Finish"), "primary", leave]]
         case "restoreFailed":
-            return [[qsTr("Back"), "plain", leave], [qsTr("Try again"), "solid", () => { const drive = target; leave(); askRestore(drive) }]]
+            return [[qsTr("Back"), "text", leave], [qsTr("Try again"), "primary", () => { const drive = target; leave(); askRestore(drive) }]]
         }
         return []
     }
@@ -477,13 +451,14 @@ QQC2.ApplicationWindow {
     // ---- The window ----------------------------------------------------------------------------
 
     WaveBackdrop {
+        id: backdrop
         anchors.fill: parent
-        dark: roTheme.dark
-        animated: roTheme.animated
+        animated: appearance.animated
+        corner: mainWindow.corner
         progress: mainWindow.progress
         moving: mainWindow.working && !mainWindow.cancelling
-        edgeColor: ["check", "done", "restoring"].includes(mainWindow.phase) ? roTheme.positive : palette.highlight
-        baseColor: palette.window
+        checked: ["check", "done", "restoring", "restored"].includes(mainWindow.phase)
+        finished: mainWindow.phase === "done"
     }
 
     // An image file can be dropped anywhere from the file manager (local files only, the same types
@@ -509,266 +484,331 @@ QQC2.ApplicationWindow {
         }
     }
 
-    ColumnLayout {
-        anchors.fill: parent
+    // ---- Title bar
+
+    Item {
+        id: titleBar
+        width: parent.width
+        height: look.px(36)
+
+        DragHandler {
+            target: null
+            onActiveChanged: if (active) mainWindow.startSystemMove()
+        }
+
+        Txt {
+            anchors.centerIn: parent
+            text: mainWindow.title
+            size: 13
+            font.family: look.titleFamily
+            font.weight: Font.DemiBold
+            color: look.imageInk
+        }
+
+        TitleButton {
+            id: moreButton
+            objectName: "moreButton"
+            anchors.verticalCenter: parent.verticalCenter
+            x: 8
+            text: qsTr("More")
+            onClicked: moreMenu.visible ? moreMenu.close() : moreMenu.open()
+
+            T.Menu {
+                id: moreMenu
+                objectName: "moreMenu"
+                y: look.px(32)
+                width: Math.max(look.px(230), restoreEntry.implicitWidth + 12, fileEntry.implicitWidth + 12, aboutEntry.implicitWidth + 12)
+                height: contentItem.implicitHeight + 12
+                padding: 6
+                closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutsideParent
+                background: Panel {}
+                contentItem: ListView {
+                    implicitHeight: contentHeight
+                    model: moreMenu.contentModel
+                    currentIndex: moreMenu.currentIndex
+                    interactive: false
+                }
+
+                MenuEntry {
+                    id: restoreEntry
+                    text: qsTr("Restore the drive…")
+                    enabled: mainWindow.choosing && !!mainWindow.restorable
+                    onTriggered: mainWindow.askRestore(mainWindow.restorable)
+                }
+                MenuEntry {
+                    id: fileEntry
+                    text: qsTr("Choose a file from your computer…")
+                    enabled: mainWindow.choosing
+                    onTriggered: mainWindow.openFile()
+                }
+                MenuEntry {
+                    id: aboutEntry
+                    text: qsTr("About")
+                    onTriggered: aboutDialog.open()
+                }
+            }
+        }
+
+        Row {
+            anchors.right: parent.right
+            anchors.rightMargin: 7
+            anchors.verticalCenter: parent.verticalCenter
+            TitleButton {
+                text: "–"
+                symbol: true
+                Accessible.name: qsTr("Minimize")
+                onClicked: mainWindow.showMinimized()
+            }
+            TitleButton {
+                text: "×"
+                symbol: true
+                Accessible.name: qsTr("Close")
+                onClicked: mainWindow.close()
+            }
+        }
+    }
+
+    // ---- What it says and asks
+
+    Column {
+        id: headingColumn
+        objectName: "heading"
+        x: 36
+        y: titleBar.height + 22
+        width: parent.width - 72
+        spacing: 10
+
+        Headline {
+            width: parent.width
+            compact: mainWindow.height < 540 * look.scale || text.length > 64
+            text: mainWindow.heading[0]
+        }
+        Txt {
+            TextMetrics {
+                id: leadDigit
+                font.family: look.family
+                font.pointSize: lead.font.pointSize
+                text: "0"
+            }
+            id: lead
+            width: Math.min(parent.width, leadDigit.advanceWidth * 54)
+            text: mainWindow.heading[1]
+            size: 16
+            color: look.imageInk
+            wrapMode: Text.WordWrap
+            maximumLineCount: 3
+        }
+    }
+
+    Steps {
+        objectName: "steps"
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: dock.top
+        anchors.leftMargin: 36
+        anchors.rightMargin: 36
+        anchors.bottomMargin: 24
+        written: mainWindow.phase === "done"
+        other: mainWindow.other
+        // They tell how to install: not of interest while a drive is restored.
+        visible: !mainWindow.restoring && mainWindow.phase !== "unusable"
+    }
+
+    Rectangle {
+        id: dock
+        objectName: "dock"
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
         anchors.margins: 24
-        spacing: 16
+        height: Math.max(look.px(96), (mainWindow.choosing ? choiceRow : messageRow).implicitHeight + 32)
+        radius: 12
+        color: look.surface
 
         RowLayout {
-            Layout.leftMargin: 12
-            Layout.fillWidth: true
-            spacing: 24
+            id: choiceRow
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.margins: 16
+            visible: mainWindow.choosing
+            spacing: 12
 
-            ColumnLayout {
-                objectName: "heading"
+            Field {
+                label: qsTr("Release")
+                Select {
+                    id: sourceBox
+                    objectName: "sourceBox"
+                    width: parent.width
+                    model: mainWindow.choices
+                    textRole: "text"
+                    currentIndex: mainWindow.choiceIndex
+                    displayText: mainWindow.choice ? mainWindow.choice.text : releases.beingUpdated ? qsTr("Loading…") : releases.catalogError ? qsTr("List not available") : qsTr("Choose a file…")
+                    Accessible.name: qsTr("Release")
+                    // the box goes back to its first entry when the list changes
+                    onCurrentIndexChanged: Qt.callLater(follow)
+                    onModelChanged: Qt.callLater(follow)
+                    function follow() {
+                        if (currentIndex !== mainWindow.choiceIndex)
+                            currentIndex = Qt.binding(() => mainWindow.choiceIndex)
+                    }
+                    onActivated: index => {
+                        const picked = mainWindow.choices[index]
+                        if (picked.kind === "local")
+                            mainWindow.openFile()
+                        else
+                            mainWindow.choiceKey = picked.key
+                        currentIndex = Qt.binding(() => mainWindow.choiceIndex)
+                    }
+                }
+            }
+
+            Field {
+                label: qsTr("USB drive")
+                Select {
+                    id: driveBox
+                    objectName: "driveBox"
+                    width: parent.width
+                    model: drives
+                    textRole: "display"
+                    tidy: mainWindow.tidy
+                    enabled: count > 0
+                    currentIndex: drives.selectedIndex
+                    displayText: count === 0 ? qsTr("Waiting for a drive") : currentIndex === -1 ? qsTr("Select a drive") : currentText
+                    Accessible.name: qsTr("USB drive")
+                    onActivated: index => {
+                        drives.selectedIndex = index
+                        currentIndex = Qt.binding(() => drives.selectedIndex)
+                    }
+                }
+            }
+
+            Btn {
+                objectName: "startButton"
+                Layout.alignment: Qt.AlignBottom
+                readonly property bool retry: mainWindow.phase === "offline" || mainWindow.phase === "empty"
+                kind: "primary"
+                text: retry ? qsTr("Try again") : mainWindow.local || (mainWindow.variant && downloadManager.isDownloaded(mainWindow.variant.url)) ? qsTr("Write") : qsTr("Download and write")
+                enabled: retry || (mainWindow.phase === "choose" && !!drives.selected)
+                focus: true
+                onClicked: retry ? releases.fetchReleases() : mainWindow.ask()
+            }
+        }
+
+        RowLayout {
+            id: messageRow
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.leftMargin: 24
+            anchors.rightMargin: 16
+            visible: !mainWindow.choosing
+            spacing: 20
+
+            Txt {
+                objectName: "percent"
+                visible: (mainWindow.working || mainWindow.phase === "paused") && !mainWindow.cancelling
+                Layout.preferredWidth: look.px(104)
+                text: qsTr("%1%").arg(Math.round(mainWindow.progress * 100))
+                size: 40
+                leading: 1
+                font.weight: Font.Light
+                font.letterSpacing: -0.03 * size * look.scale
+                font.features: { "tnum": 1 }
+                elide: Text.ElideNone
+            }
+            Column {
                 Layout.fillWidth: true
-                Layout.maximumWidth: Infinity
                 Layout.minimumWidth: 0
-                Layout.alignment: Qt.AlignTop
-                Layout.topMargin: 6
-                spacing: 8
-
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    Layout.maximumWidth: units.basePointSize * (mainWindow.height < 540 ? 60 : 44)
-                    text: mainWindow.heading[0]
-                    font.pointSize: units.basePointSize * (mainWindow.height < 540 ? 2.3 : 2.9)
-                    font.bold: true
-                    font.letterSpacing: -0.6
-                    lineHeight: 0.95
+                Txt {
+                    width: parent.width
+                    text: mainWindow.message[0]
+                    font.weight: Font.DemiBold
+                }
+                Txt {
+                    width: parent.width
+                    visible: text !== ""
+                    text: mainWindow.message[1]
+                    color: look.text2
                     wrapMode: Text.WordWrap
                     maximumLineCount: 2
-                    elide: Text.ElideRight
-                    Accessible.role: Accessible.Heading
-                }
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    Layout.maximumWidth: units.basePointSize * 50
-                    text: mainWindow.heading[1]
-                    font.pointSize: units.basePointSize * 1.15
-                    wrapMode: Text.WordWrap
-                    maximumLineCount: 3
-                    elide: Text.ElideRight
                 }
             }
-
-            QQC2.Button {
-                id: moreButton
-                objectName: "moreButton"
-                Layout.alignment: Qt.AlignTop
-                flat: true
-                text: qsTr("More")
-                onClicked: moreMenu.popup(moreButton, moreButton.width - moreMenu.width, moreButton.height)
-            }
-        }
-
-        Item {
-            Layout.fillHeight: true
-        }
-
-        Steps {
-            objectName: "steps"
-            Layout.fillWidth: true
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
-            Layout.bottomMargin: 6
-            written: mainWindow.phase === "done"
-            // They tell how to install Ro-ASD: not of interest while a drive is restored.
-            opacity: mainWindow.restoring ? 0 : 1
-        }
-
-        Rectangle {
-            id: dock
-            objectName: "dock"
-            Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(96, choiceRow.implicitHeight + 32, messageRow.implicitHeight + 32)
-            radius: 12
-            color: palette.base
-
             RowLayout {
-                id: choiceRow
-                anchors.fill: parent
-                anchors.margins: 16
-                visible: mainWindow.choosing
-                spacing: 12
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    Layout.minimumWidth: 0
-                    spacing: 5
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        text: qsTr("Release")
-                        color: palette.placeholderText
-                        elide: Text.ElideRight
-                    }
-                    QQC2.ComboBox {
-                        id: sourceBox
-                        objectName: "sourceBox"
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        Layout.preferredHeight: 40
-                        model: mainWindow.choices
-                        textRole: "text"
-                        currentIndex: mainWindow.choiceIndex
-                        displayText: currentIndex >= 0 ? currentText : releases.beingUpdated ? qsTr("Loading…") : qsTr("Choose a file…")
-                        Accessible.name: qsTr("Release")
-                        onActivated: index => {
-                            const picked = mainWindow.choices[index]
-                            if (picked.kind === "local")
-                                mainWindow.openFile()
-                            else
-                                mainWindow.choiceKey = picked.key
-                            currentIndex = Qt.binding(() => mainWindow.choiceIndex)
-                        }
-                    }
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    Layout.minimumWidth: 0
-                    spacing: 5
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        text: qsTr("USB drive")
-                        color: palette.placeholderText
-                        elide: Text.ElideRight
-                    }
-                    QQC2.ComboBox {
-                        id: driveBox
-                        objectName: "driveBox"
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        Layout.preferredHeight: 40
-                        model: drives
-                        textRole: "display"
-                        enabled: count > 0
-                        currentIndex: drives.selectedIndex
-                        displayText: count === 0 ? qsTr("Waiting for a drive") : currentIndex === -1 ? qsTr("Select a drive") : currentText
-                        Accessible.name: qsTr("USB drive")
-                        onActivated: index => {
-                            drives.selectedIndex = index
-                            currentIndex = Qt.binding(() => drives.selectedIndex)
-                        }
-                    }
-                }
-
-                SolidButton {
-                    objectName: "startButton"
-                    Layout.alignment: Qt.AlignBottom
-                    Layout.preferredHeight: 40
-                    readonly property bool retry: mainWindow.phase === "offline" || mainWindow.phase === "empty"
-                    text: retry ? qsTr("Try again") : mainWindow.local || (mainWindow.variant && downloadManager.isDownloaded(mainWindow.variant.url)) ? qsTr("Write") : qsTr("Download and write")
-                    enabled: retry || (!!mainWindow.choice && !!drives.selected)
-                    focus: true
-                    onClicked: retry ? releases.fetchReleases() : mainWindow.ask()
-                }
-            }
-
-            RowLayout {
-                id: messageRow
-                anchors.fill: parent
-                anchors.margins: 16
-                anchors.leftMargin: 24
-                visible: !mainWindow.choosing
                 spacing: 8
-
-                QQC2.Label {
-                    objectName: "percent"
-                    visible: (mainWindow.working || mainWindow.phase === "paused") && !mainWindow.cancelling
-                    Layout.preferredWidth: percentSize.width + 20
-                    text: qsTr("%1%").arg(Math.floor(mainWindow.progress * 100))
-                    font.pointSize: units.basePointSize * 2.7
-                    font.weight: Font.Light
-                    TextMetrics {
-                        id: percentSize
-                        font.pointSize: units.basePointSize * 2.7
-                        font.weight: Font.Light
-                        text: "%100"
-                    }
-                }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    spacing: 2
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        text: mainWindow.message[0]
-                        font.bold: true
-                        elide: Text.ElideRight
-                    }
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        visible: text !== ""
-                        text: mainWindow.message[1]
-                        color: palette.placeholderText
-                        wrapMode: Text.WordWrap
-                        maximumLineCount: 2
-                        elide: Text.ElideRight
-                    }
-                }
                 Repeater {
                     model: mainWindow.actions
-                    Loader {
+                    Btn {
                         required property var modelData
-                        objectName: "action"
-                        Layout.preferredHeight: 40
-                        Layout.preferredWidth: item ? item.implicitWidth + (modelData[1] === "normal" ? 20 : 0) : 0
-                        sourceComponent: modelData[1] === "solid" || modelData[1] === "danger" ? solidAction : systemAction
+                        text: modelData[0]
+                        kind: modelData[1]
+                        onClicked: modelData[2]()
                     }
                 }
             }
         }
     }
 
-    Component {
-        id: solidAction
-        SolidButton {
-            text: parent.modelData[0]
-            dangerous: parent.modelData[1] === "danger"
-            onClicked: parent.modelData[2]()
-        }
-    }
-    Component {
-        id: systemAction
-        QQC2.Button {
-            text: parent.modelData[0]
-            flat: parent.modelData[1] === "plain"
-            onClicked: parent.modelData[2]()
+    // ---- The edges change the size of the window
+
+    Repeater {
+        model: mainWindow.filling ? [] : [Qt.LeftEdge, Qt.RightEdge, Qt.TopEdge, Qt.BottomEdge, Qt.TopEdge | Qt.LeftEdge, Qt.TopEdge | Qt.RightEdge, Qt.BottomEdge | Qt.LeftEdge, Qt.BottomEdge | Qt.RightEdge]
+        MouseArea {
+            required property int modelData
+            readonly property bool atLeft: modelData & Qt.LeftEdge
+            readonly property bool atRight: modelData & Qt.RightEdge
+            readonly property bool atTop: modelData & Qt.TopEdge
+            readonly property bool atBottom: modelData & Qt.BottomEdge
+            readonly property bool isCorner: (atLeft || atRight) && (atTop || atBottom)
+            readonly property int thickness: isCorner ? 10 : 4
+            width: atLeft || atRight ? thickness : mainWindow.width
+            height: atTop || atBottom ? thickness : mainWindow.height
+            x: atRight ? mainWindow.width - width : 0
+            y: atBottom ? mainWindow.height - height : 0
+            cursorShape: isCorner ? (atLeft === atTop ? Qt.SizeFDiagCursor : Qt.SizeBDiagCursor) : atLeft || atRight ? Qt.SizeHorCursor : Qt.SizeVerCursor
+            onPressed: mainWindow.startSystemResize(modelData)
         }
     }
 
-    QQC2.Menu {
-        id: moreMenu
-        objectName: "moreMenu"
-        QQC2.MenuItem {
-            text: qsTr("Choose a file from your computer…")
-            enabled: mainWindow.choosing
-            onTriggered: mainWindow.openFile()
+    component Field: Column {
+        property alias label: caption.text
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        // equal widths whatever the texts are
+        Layout.preferredWidth: 1
+        spacing: 5
+        Txt {
+            id: caption
+            width: parent.width
+            size: 13
+            color: look.text2
         }
-        QQC2.MenuItem {
-            text: qsTr("Delete download after writing")
-            checkable: true
-            checked: mainWindow.eraseAfter
-            onToggled: mainWindow.eraseAfter = checked
+    }
+
+    component TitleButton: T.Button {
+        id: titleButton
+        property bool symbol: false
+        implicitWidth: implicitContentWidth + leftPadding + rightPadding
+        implicitHeight: look.px(28)
+        leftPadding: symbol ? 5 : 10
+        rightPadding: leftPadding
+        hoverEnabled: true
+        Accessible.name: text
+        contentItem: Txt {
+            text: titleButton.text
+            size: 13
+            font.family: look.titleFamily
+            font.weight: titleButton.symbol ? Font.DemiBold : Font.Normal
+            color: look.imageInk
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideNone
         }
-        Instantiator {
-            model: drives.restoreableDrives
-            delegate: QQC2.MenuItem {
-                required property var modelData
-                text: qsTr("Restore %1…").arg(modelData.name)
-                enabled: mainWindow.choosing
-                onTriggered: mainWindow.askRestore(modelData)
+        background: Rectangle {
+            radius: 8
+            color: titleButton.hovered ? Qt.alpha(look.imageInk, 0.1) : "transparent"
+            FocusRing {
+                visible: titleButton.visualFocus
             }
-            onObjectAdded: (index, object) => moreMenu.insertItem(2 + index, object)
-            onObjectRemoved: (index, object) => moreMenu.removeItem(object)
-        }
-        QQC2.MenuSeparator {}
-        QQC2.MenuItem {
-            text: qsTr("About")
-            onTriggered: aboutDialog.open()
         }
     }
 

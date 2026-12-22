@@ -161,6 +161,7 @@ void ReleaseManager::selectLocalFile(const QString &path)
         Release *r = m_sourceModel->get(i);
         if (r->source() == Release::LOCAL) {
             r->setLocalFile(path);
+            m_localImage = LocalImage::read(QUrl(path).toLocalFile());
             setSelectedIndex(i);
             Q_EMIT localFileChanged();
         }
@@ -177,6 +178,21 @@ ReleaseVariant *ReleaseManager::localFile() const
     }
 
     return nullptr;
+}
+
+bool ReleaseManager::localFileIsRoAsd() const
+{
+    return m_localImage.roAsd;
+}
+
+bool ReleaseManager::localFileStartsFromUsb() const
+{
+    return m_localImage.startsFromUsb;
+}
+
+bool ReleaseManager::localFileIsWindows() const
+{
+    return m_localImage.windows;
 }
 
 Release *ReleaseManager::selected() const
