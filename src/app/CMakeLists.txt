@@ -16,6 +16,7 @@ set(MEDIAWRITER_SRCS
     roasdcatalog.cpp
     roasdverification.cpp
     utilities.cpp
+    writepermission.cpp
 )
 
 if (UNIX)

@@ -80,6 +80,11 @@ QtObject {
         function isDownloaded(u) { return false }
         function cancel() {}
     }
+    property QtObject writePermission: QtObject {
+        property bool missing: false
+        function refresh() {}
+        function openSettings() { mocks.calls += "settings " }
+    }
     property QtObject portal: QtObject {
         property bool isAvailable: false
         signal fileSelected(string fileName)
@@ -199,6 +204,26 @@ void checkFlow(QQuickWindow *window, QObject *mock)
     mock->setProperty("plugged", true);
     expect("choose", "", "The question must not come back by itself");
 
+    QObject *permission = mock->property("writePermission").value<QObject *>();
+    permission->setProperty("missing", true);
+    press(window, "Download and write");
+    expect("permission", "", "A drive that Windows would not let us write to is not erased");
+    press(window, "Open the permission page");
+    expect("permission", "settings", "The permission is given in the settings of Windows");
+    permission->setProperty("missing", false);
+    expect("ask", "", "With the permission it goes on by itself, and still asks before erasing");
+    press(window, "Do not erase");
+    permission->setProperty("missing", true);
+    press(window, "Download and write");
+    press(window, "Skip");
+    expect("ask", "", "Skipping still asks before erasing");
+    press(window, "Do not erase");
+    press(window, "Download and write");
+    expect("permission", "", "Skipping counts for one attempt");
+    permission->setProperty("missing", false);
+    press(window, "Do not erase");
+    expect("choose", "", "Declining leaves the drive alone");
+
     press(window, "Download and write");
     press(window, "Erase and write");
     expect("download", "download write", "The confirmed drive waits for the download");
@@ -286,6 +311,7 @@ const State states[]{
     {"nodrive", false, 0, nullptr},
     {"offline", false, 0, nullptr},
     {"ask", false, 0, "asking"},
+    {"permission", false, 0, "asking"},
     {"download", true, 1, nullptr},
     {"reconnecting", true, 1, nullptr},
     {"paused", true, 11, nullptr},
@@ -341,7 +367,7 @@ int main(int argc, char *argv[])
             if (!mock)
                 qFatal("%s", qPrintable(component.errorString()));
             mock->setParent(&engine);
-            for (const char *name : {"drives", "releases", "downloadManager"})
+            for (const char *name : {"drives", "releases", "downloadManager", "writePermission"})
                 engine.rootContext()->setContextProperty(name, mock->property(name).value<QObject *>());
             engine.rootContext()->setContextProperty("portalFileDialog", mock->property("portal").value<QObject *>());
             engine.rootContext()->setContextProperty("appearance", QVariantMap{{"dark", dark}, {"animated", false}});
@@ -395,6 +421,7 @@ int main(int argc, char *argv[])
                     const bool other = name.startsWith("other") || name == "unusable" || name == "windows";
                     const char *image = name == "windows" ? "/home/user/Windows11.iso" : name == "unusable" ? "/home/user/backup-2019.iso" : "/home/user/debian-live-13.2.0-amd64-kde.iso";
                     mock->setProperty("plugged", name != "nodrive");
+                    mock->property("writePermission").value<QObject *>()->setProperty("missing", name == "permission");
                     releases->setProperty("localFileStartsFromUsb", name != "unusable" && name != "windows");
                     releases->setProperty("localFileIsWindows", name == "windows");
                     releases->setProperty("localFile", QVariantMap{{"iso", other ? image : ""}});

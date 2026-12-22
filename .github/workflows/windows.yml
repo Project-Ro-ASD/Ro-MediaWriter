@@ -97,7 +97,39 @@ jobs:
         shell: bash
         run: |
           cp "$QT_ROOT_DIR/bin/Qt6Core.dll" build/
+          cp "$QT_ROOT_DIR/bin/Qt6Gui.dll" build/
           timeout 60 build/windisk-test.exe
+
+      # The app must notice "Controlled folder access" and the permission for the helper. The
+      # settings are changed with the tools of Windows, on this throw-away machine only.
+      - name: Test the permission check
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $helper = "$env:ProgramFiles\Ro-ASD MediaWriter\helper.exe"
+          function Expect($answer, $when) {
+            $got = ''
+            foreach ($try in 1..10) {
+              $got = (& .\build\writepermission-test.exe $helper) -join ''
+              if ($got -eq $answer) { "$when`: $got"; return }
+              Start-Sleep 1
+            }
+            throw "$when`: '$got' instead of '$answer'"
+          }
+          Expect 'free' 'protection off'
+          Set-MpPreference -EnableControlledFolderAccess Enabled
+          $mode = (Get-MpPreference).EnableControlledFolderAccess
+          if ($mode -ne 1) { throw "Windows did not turn the protection on: $mode" }
+          Expect 'blocked' 'protection on'
+          Add-MpPreference -ControlledFolderAccessAllowedApplications $helper
+          Expect 'free' 'helper allowed'
+          Remove-MpPreference -ControlledFolderAccessAllowedApplications $helper
+          Expect 'blocked' 'permission taken back'
+          Set-MpPreference -EnableControlledFolderAccess AuditMode
+          Expect 'free' 'only reporting'
+          Set-MpPreference -EnableControlledFolderAccess Disabled
+          Expect 'free' 'protection off again'
 
       # Ro-ASD downloads are verified with gpgv: ship it next to the app so Windows users
       # need no separate GnuPG install. It must verify the archived Ro-ASD signature with

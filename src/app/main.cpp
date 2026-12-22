@@ -30,6 +30,7 @@
 #include "drivemanager.h"
 #include "portalfiledialog.h"
 #include "releasemanager.h"
+#include "writepermission.h"
 
 int main(int argc, char **argv)
 {
@@ -83,6 +84,7 @@ int main(int argc, char **argv)
     engine.rootContext()->setContextProperty("mediawriterVersion", MEDIAWRITER_VERSION);
     engine.rootContext()->setContextProperty("releases", new ReleaseManager());
     engine.rootContext()->setContextProperty("appearance", new Appearance(&app));
+    engine.rootContext()->setContextProperty("writePermission", new WritePermission(&app));
 
     mDebug() << "Loading the QML source code";
 

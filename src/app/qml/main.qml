@@ -148,6 +148,9 @@ T.ApplicationWindow {
     // The drive the user confirmed. It becomes null when the drive is unplugged.
     property QtObject target: null
     property bool restoring: false
+    // Windows may keep unknown programs from writing to drives, and the user goes on without allowing it.
+    property bool withoutPermission: false
+    readonly property bool permissionMissing: writePermission.missing && !withoutPermission
     // How far the picture was coloured when the work stopped
     property real reached: 0
 
@@ -164,7 +167,7 @@ T.ApplicationWindow {
             case Units.RestoreStatus.Restore_Error:
                 return "restoreFailed"
             }
-            return "restoreAsk"
+            return permissionMissing ? "permission" : "restoreAsk"
         }
         if (running) {
             switch (status) {
@@ -189,7 +192,7 @@ T.ApplicationWindow {
             return "download"
         }
         if (asking)
-            return "ask"
+            return permissionMissing ? "permission" : "ask"
         if (local && !releases.localFileStartsFromUsb)
             return "unusable"
         if (!choice)
@@ -230,6 +233,7 @@ T.ApplicationWindow {
         if (phase !== "choose" && phase !== "failed")
             return
         applyChoice()
+        checkPermission()
         target = drives.selected
         asking = !!target
     }
@@ -278,7 +282,13 @@ T.ApplicationWindow {
         leave()
     }
 
+    function checkPermission() {
+        withoutPermission = false
+        writePermission.refresh()
+    }
+
     function askRestore(drive) {
+        checkPermission()
         target = drive
         restoring = true
     }
@@ -357,6 +367,8 @@ T.ApplicationWindow {
             return [qsTr("The list of releases is missing."), releases.catalogError]
         case "empty":
             return [qsTr("Nothing to download yet."), qsTr("No Ro-ASD release has been published yet. Try again later.")]
+        case "permission":
+            return [qsTr("Windows needs your permission."), qsTr("Allow Media Writer once, so that it can write to the USB drive.")]
         case "ask":
         case "restoreAsk":
             return [qsTr("The drive will be erased."), target && target.size > 160e9 ? qsTr("This drive is unusually large. Make sure that it is not your external hard disk.") : qsTr("Before it starts, make sure that you have copies of the files on it.")]
@@ -389,6 +401,8 @@ T.ApplicationWindow {
         if (cancelling)
             return [qsTr("Stop now?"), qsTr("The drive cannot be used until you restore it or write to it again.")]
         switch (phase) {
+        case "permission":
+            return [qsTr("Add an allowed app → Browse all apps"), qsTr("Paste the address there. It is copied when you open the page.")]
         case "ask":
             return [tidy(driveName), qsTr("Everything on it will be deleted. This cannot be undone.")]
         case "restoreAsk":
@@ -421,6 +435,8 @@ T.ApplicationWindow {
         if (cancelling)
             return [[qsTr("Stop"), "text", cancel], [qsTr("Continue"), "primary", () => { cancelling = false }]]
         switch (phase) {
+        case "permission":
+            return [[qsTr("Skip"), "text", () => { withoutPermission = true }], [qsTr("Open the permission page"), "primary", () => writePermission.openSettings()]]
         case "ask":
             return [[qsTr("Do not erase"), "", () => { asking = false }], [qsTr("Erase and write"), "negative", start]]
         case "restoreAsk":

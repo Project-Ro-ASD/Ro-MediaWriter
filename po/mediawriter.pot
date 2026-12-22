@@ -784,6 +784,36 @@ msgctxt "main|"
 msgid "It will be written instead of a Ro-ASD release."
 msgstr ""
 
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Windows needs your permission."
+msgstr ""
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Allow Media Writer once, so that it can write to the USB drive."
+msgstr ""
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Add an allowed app → Browse all apps"
+msgstr ""
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Paste the address there. It is copied when you open the page."
+msgstr ""
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Skip"
+msgstr ""
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Open the permission page"
+msgstr ""
+
 #: ../src/app/qml/main.qml:352
 msgctxt "main|"
 msgid "This is a Windows installation file."

@@ -763,6 +763,36 @@ msgctxt "main|"
 msgid "It will be written instead of a Ro-ASD release."
 msgstr "Ro-ASD sürümü yerine bu dosya yazılacak."
 
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Windows needs your permission."
+msgstr "Windows'un izni gerekiyor."
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Allow Media Writer once, so that it can write to the USB drive."
+msgstr "USB belleğe yazabilmesi için Medya Yazıcı'ya bir kez izin verin."
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Add an allowed app → Browse all apps"
+msgstr "İzin verilen bir uygulama ekle → Tüm uygulamalara göz at"
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Paste the address there. It is copied when you open the page."
+msgstr "Adresi oraya yapıştırın. Sayfayı açtığınızda kopyalanır."
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Skip"
+msgstr "Atla"
+
+#: ../src/app/qml/main.qml
+msgctxt "main|"
+msgid "Open the permission page"
+msgstr "İzin sayfasını aç"
+
 #: ../src/app/qml/main.qml:352
 msgctxt "main|"
 msgid "This is a Windows installation file."

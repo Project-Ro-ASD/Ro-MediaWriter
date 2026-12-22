@@ -8,7 +8,7 @@ The files are not signed with a Windows certificate yet, so SmartScreen may warn
 
 Ro-ASD downloads are verified with `gpgv`, which comes with the app (from [GnuPG](https://gnupg.org/), GPL-3.0-or-later); nothing else needs to be installed.
 
-If Windows reports that **Controlled folder access** blocked `helper.exe`, allow that one file: Windows Security → Virus & threat protection → Manage ransomware protection → Allow an app through Controlled folder access → Recently blocked apps. The protection itself can stay on. `helper.exe` is the part of the app that writes to the USB drive.
+When **Controlled folder access** is turned on in Windows Security, Windows only lets programs it knows write to drives. The app notices this before it erases anything and opens the page where you allow `helper.exe`, the part of it that writes to the USB drive: Add an allowed app → Browse all apps, then paste the address that the app copied. This is needed once per computer, and the protection stays on.
 
 The log of the last write is `RoASDMediaWriter-helper.log` in your Documents folder, or in `%TEMP%` when Windows does not let the app write to Documents.
 
