@@ -76,8 +76,7 @@ QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &ur
         return bareFileName;
     }
 
-    m_mirrorCache.clear();
-    m_mirrorCache << url.toString();
+    m_url = url;
 
     cancel();
     auto *download = new Download(this, receiver, bareFileName, progress);
@@ -88,22 +87,20 @@ QString DownloadManager::downloadFile(DownloadReceiver *receiver, const QUrl &ur
     });
     QTimer::singleShot(0, download, [this, download] {
         if (m_current == download && download->hasCatchedUp())
-            download->handleNewReply(tryAnotherMirror());
+            download->handleNewReply(requestCurrent());
     });
 
     return bareFileName + ".part";
 }
 
-QNetworkReply *DownloadManager::tryAnotherMirror()
+QNetworkReply *DownloadManager::requestCurrent()
 {
-    if (m_mirrorCache.isEmpty())
-        return nullptr;
     if (!m_current)
         return nullptr;
 
     QNetworkRequest request;
     // request.setAttribute(QNetworkRequest::FollowRedirectsAttribute, true);
-    request.setUrl(m_mirrorCache.first());
+    request.setUrl(m_url);
     request.setRawHeader("Accept-Encoding", "identity");
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
     if (m_current->bytesDownloaded() > 0)
@@ -111,7 +108,6 @@ QNetworkReply *DownloadManager::tryAnotherMirror()
     if (!options.noUserAgent)
         request.setHeader(QNetworkRequest::UserAgentHeader, userAgent());
 
-    m_mirrorCache.removeFirst();
     return m_manager.get(request);
 }
 
@@ -145,6 +141,8 @@ Download::Download(DownloadManager *parent, DownloadReceiver *receiver, const QS
 {
     m_timer.setSingleShot(true);
     connect(&m_timer, SIGNAL(timeout()), this, SLOT(onTimedOut()));
+    m_retryTimer.setSingleShot(true);
+    connect(&m_retryTimer, &QTimer::timeout, this, &Download::reconnect);
 
     if (!m_path.isEmpty()) {
         m_file = new QFile(m_path + ".part", this);
@@ -169,7 +167,7 @@ void Download::handleNewReply(QNetworkReply *reply)
         m_receiver->onDownloadError(tr("Unable to fetch the requested image."));
         return;
     }
-    mDebug() << this->metaObject()->className() << "Trying to download from a mirror:" << reply->url();
+    mDebug() << this->metaObject()->className() << "Downloading from" << reply->url();
 
     if (m_reply) {
         m_reply->disconnect(this);
@@ -240,9 +238,8 @@ void Download::catchUp()
         m_file->close();
         m_file->open(QIODevice::Append);
         m_catchingUp = false;
-        auto mirror = DownloadManager::instance()->tryAnotherMirror();
-        if (mirror)
-            handleNewReply(mirror);
+        if (auto *reply = manager()->requestCurrent())
+            handleNewReply(reply);
     }
 }
 
@@ -306,6 +303,10 @@ void Download::onReadyRead()
     }
 
     if (received) {
+        if (m_retries > 0) {
+            m_retries = 0;
+            m_receiver->onDownloadInterrupted(false);
+        }
         if (m_timer.isActive())
             m_timer.start(15000);
 
@@ -328,11 +329,50 @@ void Download::onError(QNetworkReply::NetworkError code)
     if (m_path.isEmpty())
         return;
 
-    QNetworkReply *reply = manager()->tryAnotherMirror();
-    if (reply)
+    // Only a broken connection is worth another attempt, a refusal of the server is not.
+    switch (code) {
+    case QNetworkReply::ConnectionRefusedError:
+    case QNetworkReply::RemoteHostClosedError:
+    case QNetworkReply::HostNotFoundError:
+    case QNetworkReply::TimeoutError:
+    case QNetworkReply::TemporaryNetworkFailureError:
+    case QNetworkReply::NetworkSessionFailedError:
+    case QNetworkReply::UnknownNetworkError:
+    case QNetworkReply::ProtocolFailure:
+    case QNetworkReply::ServiceUnavailableError:
+        if (retryLater())
+            return;
+        break;
+    default:
+        break;
+    }
+    m_receiver->onDownloadError(m_reply->errorString());
+}
+
+bool Download::retryLater()
+{
+    if (m_path.isEmpty() || m_retries >= retryDelays.size())
+        return false;
+
+    m_timer.stop();
+    // Not abort(): the reply may be reporting its error right now. Deleting it ends the transfer.
+    m_reply->disconnect(this);
+    m_reply->deleteLater();
+    m_reply = nullptr;
+
+    const double delay = retryDelays[m_retries++];
+    mDebug() << this->metaObject()->className() << "Connection lost at" << m_bytesDownloaded << "bytes, attempt" << m_retries << "in" << delay << "s";
+    m_receiver->onDownloadInterrupted(true);
+    m_retryTimer.start(int(delay * 1000));
+    return true;
+}
+
+void Download::reconnect()
+{
+    // what is in the file is also in m_hash: go on right behind it
+    m_previousSize = m_bytesDownloaded;
+    if (auto *reply = manager()->requestCurrent())
         handleNewReply(reply);
-    else
-        m_receiver->onDownloadError(m_reply->errorString());
 }
 
 void Download::onSslErrors(const QList<QSslError> errors)
@@ -359,6 +399,14 @@ void Download::onFinished()
         }
         if (m_downloadFailed)
             return;
+        // Qt does not always report an error when the connection is closed in the middle.
+        const auto length = m_reply->header(QNetworkRequest::ContentLengthHeader);
+        if (m_file && length.isValid() && m_bytesDownloaded < m_previousSize + length.toLongLong()) {
+            mWarning() << m_reply->url() << "ended at" << m_bytesDownloaded << "of" << m_previousSize + length.toLongLong() << "bytes";
+            if (!retryLater())
+                m_receiver->onDownloadError(tr("The connection was closed before the download was complete."));
+            return;
+        }
         mDebug() << this->metaObject()->className() << "Finished successfully";
         if (m_file) {
             m_file->close();
@@ -391,16 +439,12 @@ void Download::onDownloadProgress(qint64 bytesReceived, qint64 bytesTotal)
 
 void Download::onTimedOut()
 {
-    mWarning() << m_reply->url() << "timed out. Trying another mirror.";
+    mWarning() << m_reply->url() << "timed out.";
+    if (retryLater())
+        return;
     m_reply->deleteLater();
     if (m_path.isEmpty())
         return;
-
-    QNetworkReply *reply = manager()->tryAnotherMirror();
-    if (reply)
-        handleNewReply(reply);
-    else {
-        m_receiver->onDownloadError(tr("Connection timed out"));
-        deleteLater();
-    }
+    m_receiver->onDownloadError(tr("Connection timed out"));
+    deleteLater();
 }

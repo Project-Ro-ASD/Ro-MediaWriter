@@ -345,6 +345,8 @@ class ReleaseVariant : public QObject, public DownloadReceiver
     Q_PROPERTY(Status status READ status NOTIFY statusChanged)
     Q_PROPERTY(QString statusString READ statusString NOTIFY statusChanged)
     Q_PROPERTY(QString errorString READ errorString WRITE setErrorString NOTIFY errorStringChanged)
+    // True while a lost connection is tried again during the download.
+    Q_PROPERTY(bool reconnecting READ reconnecting NOTIFY reconnectingChanged)
 public:
     enum Type { LIVE = 0, NETINSTALL, FULL, ATOMIC };
     Q_ENUMS(Type)
@@ -411,6 +413,8 @@ public:
     // DownloadReceiver interface
     void onFileDownloaded(const QString &path, const QString &shaHash) override;
     virtual void onDownloadError(const QString &message) override;
+    void onDownloadInterrupted(bool interrupted) override;
+    bool reconnecting() const;
 
     static int staticOnMediaCheckAdvanced(void *data, long long offset, long long total);
     int onMediaCheckAdvanced(long long offset, long long total);
@@ -421,6 +425,7 @@ Q_SIGNALS:
     void isoChanged();
     void statusChanged();
     void errorStringChanged();
+    void reconnectingChanged();
     void urlChanged();
     void sizeChanged();
     void realSizeChanged();
@@ -433,6 +438,7 @@ public Q_SLOTS:
 
 private:
     void startIsoDownload();
+    bool m_reconnecting{false};
     std::optional<RoAsd::Image> m_roImage;
     QNetworkAccessManager m_metadataNetwork;
     quint64 m_downloadAttempt{0};
