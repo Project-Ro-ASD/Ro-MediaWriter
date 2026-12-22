@@ -77,6 +77,7 @@ void RestoreJob::work()
         m_diskManagement->logMessage(QtCriticalMsg, "Couldn't remove drive mountpoints");
         m_err << tr("Couldn't remove drive mountpoints") << "\n";
         m_err.flush();
+        qApp->exit(1);
         return;
     }
 
@@ -101,6 +102,7 @@ void RestoreJob::work()
         m_err << tr("Failed to open the drive for formatting") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
     auto cleanup = qScopeGuard([=] {
         m_diskManagement->unlockDrive(drive);
@@ -116,6 +118,7 @@ void RestoreJob::work()
         m_err << tr("Couldn't lock the drive") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     m_diskManagement->disableIOBoundaryChecks(drive);
@@ -138,6 +141,7 @@ void RestoreJob::work()
         m_err << tr("Failed to clear the partition table on the drive") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     m_out << "45\n";
@@ -152,6 +156,7 @@ void RestoreJob::work()
         m_err << tr("Failed to set the drive to RAW partition style") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     m_out << "55\n";
@@ -166,6 +171,7 @@ void RestoreJob::work()
         m_err << tr("Failed to create a GPT partition on the drive") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     m_out << "70\n";
@@ -185,6 +191,7 @@ void RestoreJob::work()
         m_err << tr("Failed to get GUID volume path on the drive") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     m_diskManagement->refreshDiskDrive(m_disk->path());
@@ -203,6 +210,7 @@ void RestoreJob::work()
         m_err << tr("Failed to mount the new partition") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     /*
@@ -214,6 +222,7 @@ void RestoreJob::work()
         m_err << tr("Failed to format the partition to exFAT") << "\n";
         m_err.flush();
         qApp->exit(1);
+        return;
     }
 
     m_out << "100\n";

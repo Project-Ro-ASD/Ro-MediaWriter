@@ -25,6 +25,7 @@
 #include <dbt.h>
 #include <share.h>
 
+#include <QDir>
 #include <QStandardPaths>
 #include <QThread>
 
@@ -42,8 +43,15 @@ WinDiskManagement::WinDiskManagement(QObject *parent, bool isHelper)
     HRESULT res = S_OK;
 
     if (isHelper) {
-        QString debugFileName = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/RoASDMediaWriter-helper.log";
-        m_debugFile = _fsopen(debugFileName.toStdString().c_str(), "w", _SH_DENYWR);
+        // Controlled folder access may keep us out of Documents: the log is then kept with the temporary files.
+        // Wide characters, because the path holds the name of the user.
+        const QStringList folders = {QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation), QDir::tempPath()};
+        for (const QString &folder : folders) {
+            const QString debugFileName = QDir::toNativeSeparators(folder + "/RoASDMediaWriter-helper.log");
+            m_debugFile = _wfsopen(debugFileName.toStdWString().c_str(), L"w", _SH_DENYWR);
+            if (m_debugFile)
+                break;
+        }
 
         // Looks that for the app itself CoInitializeEx will be called by the platform plugin, but not
         // for the helper. This should be same arguments to CoInitializeEx used for the platform plugin.
@@ -735,9 +743,11 @@ bool WinDiskManagement::unlockDrive(HANDLE driveHandle)
 {
     logMessage(QtDebugMsg, QStringLiteral("Trying to unlock the drive"));
 
-    bool ret = DeviceIoControl(driveHandle, FSCTL_UNLOCK_VOLUME, NULL, 0, NULL, 0, NULL, NULL);
-    if (!ret) {
-        logMessage(QtFatalMsg, QStringLiteral("Failed to unlock the drive"));
+    DWORD status;
+    if (!DeviceIoControl(driveHandle, FSCTL_UNLOCK_VOLUME, NULL, 0, NULL, 0, &status, NULL)) {
+        // Closing the handle unlocks the drive too. Not QtFatalMsg: that ends the process.
+        const QString error = getLastError();
+        logMessage(QtWarningMsg, QStringLiteral("Failed to unlock the drive: %1").arg(error));
         return false;
     }
 
@@ -749,9 +759,11 @@ bool WinDiskManagement::disableIOBoundaryChecks(HANDLE driveHandle)
 {
     logMessage(QtDebugMsg, QStringLiteral("Trying to disable I/O boundary checks"));
 
-    bool ret = DeviceIoControl(driveHandle, FSCTL_ALLOW_EXTENDED_DASD_IO, NULL, 0, NULL, 0, NULL, NULL);
-    if (!ret) {
-        logMessage(QtFatalMsg, QStringLiteral("Failed to disable I/O boundary checks"));
+    DWORD status;
+    if (!DeviceIoControl(driveHandle, FSCTL_ALLOW_EXTENDED_DASD_IO, NULL, 0, NULL, 0, &status, NULL)) {
+        // Writing works without this on most drives. Not QtFatalMsg: that ends the process.
+        const QString error = getLastError();
+        logMessage(QtWarningMsg, QStringLiteral("Failed to disable I/O boundary checks: %1").arg(error));
         return false;
     }
 
@@ -806,7 +818,8 @@ bool WinDiskManagement::unmountVolume(HANDLE logicalHandle)
 {
     logMessage(QtDebugMsg, QStringLiteral("Unmounting logical volume"));
 
-    if (!DeviceIoControl(logicalHandle, FSCTL_DISMOUNT_VOLUME, NULL, 0, NULL, 0, NULL, NULL)) {
+    DWORD status;
+    if (!DeviceIoControl(logicalHandle, FSCTL_DISMOUNT_VOLUME, NULL, 0, NULL, 0, &status, NULL)) {
         logMessage(QtCriticalMsg, QStringLiteral("Couldn't unmount drive: %1").arg(getLastError()));
         return false;
     }
@@ -993,9 +1006,10 @@ bool WinDiskManagement::clearDiskDrive(HANDLE driveHandle)
     logMessage(QtDebugMsg, QStringLiteral("Clearing disk drive"));
 
     BOOL ret;
+    DWORD status;
     CREATE_DISK createDisk = {PARTITION_STYLE_RAW, {{0}}};
 
-    ret = DeviceIoControl(driveHandle, IOCTL_DISK_CREATE_DISK, &createDisk, sizeof(createDisk), NULL, 0, NULL, NULL);
+    ret = DeviceIoControl(driveHandle, IOCTL_DISK_CREATE_DISK, &createDisk, sizeof(createDisk), NULL, 0, &status, NULL);
     if (!ret) {
         logMessage(QtCriticalMsg, QStringLiteral("Couldn't delete drive layout"));
         return false;
@@ -1014,17 +1028,18 @@ bool WinDiskManagement::createGPTPartition(HANDLE driveHandle, quint64 diskSize,
     logMessage(QtDebugMsg, QStringLiteral("Creating GPT partition table"));
 
     BOOL ret;
+    DWORD status;
 
     CREATE_DISK createDisk = {PARTITION_STYLE_GPT, {{0}}};
     CoCreateGuid(&createDisk.Gpt.DiskId);
 
-    ret = DeviceIoControl(driveHandle, IOCTL_DISK_CREATE_DISK, &createDisk, sizeof(createDisk), NULL, 0, NULL, NULL);
+    ret = DeviceIoControl(driveHandle, IOCTL_DISK_CREATE_DISK, &createDisk, sizeof(createDisk), NULL, 0, &status, NULL);
     if (!ret) {
         logMessage(QtCriticalMsg, QStringLiteral("Failed to create GPT partition table on the disk."));
         return false;
     }
 
-    ret = DeviceIoControl(driveHandle, IOCTL_DISK_UPDATE_PROPERTIES, NULL, 0, NULL, 0, NULL, NULL);
+    ret = DeviceIoControl(driveHandle, IOCTL_DISK_UPDATE_PROPERTIES, NULL, 0, NULL, 0, &status, NULL);
     if (!ret) {
         logMessage(QtCriticalMsg, QStringLiteral("Couldn't update disk properties."));
         return false;
@@ -1043,7 +1058,7 @@ bool WinDiskManagement::createGPTPartition(HANDLE driveHandle, quint64 diskSize,
     partitionInfo.Gpt.PartitionType = PARTITION_BASIC_DATA_GUID;
     CoCreateGuid(&partitionInfo.Gpt.PartitionId);
 
-    ret = DeviceIoControl(driveHandle, IOCTL_DISK_SET_DRIVE_LAYOUT_EX, &driveLayout, sizeof(driveLayout), NULL, 0, NULL, NULL);
+    ret = DeviceIoControl(driveHandle, IOCTL_DISK_SET_DRIVE_LAYOUT_EX, &driveLayout, sizeof(driveLayout), NULL, 0, &status, NULL);
     if (!ret) {
         logMessage(QtCriticalMsg, QStringLiteral("Failed to set GPT partition layout on the disk."));
         return false;
@@ -1134,7 +1149,8 @@ bool WinDiskManagement::refreshPartitionLayout(HANDLE driveHandle)
 {
     logMessage(QtDebugMsg, QStringLiteral("Refreshing information about partition layout"));
 
-    BOOL ret = DeviceIoControl(driveHandle, IOCTL_DISK_UPDATE_PROPERTIES, NULL, 0, NULL, 0, NULL, NULL);
+    DWORD status;
+    BOOL ret = DeviceIoControl(driveHandle, IOCTL_DISK_UPDATE_PROPERTIES, NULL, 0, NULL, 0, &status, NULL);
     if (!ret) {
         logMessage(QtCriticalMsg, QStringLiteral("Couldn't update disk properties."));
         return false;
