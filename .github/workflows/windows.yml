@@ -1,14 +1,13 @@
 name: windows
 
-# Windows installer and portable build for pilot testers, kept as a run artifact.
-# Nothing is published here (no release upload, no WinGet); Ro-ASD Linux packages
-# are published by release.yml.
+# Windows installer and portable build. release.yml calls this for its dry runs and for every
+# tag, and publishes the result; started by hand it only keeps the files as a run artifact.
 on:
-  push:
-    branches:
-      - "feat/**"
-      - "fix/**"
+  workflow_call:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
     QT_VERSION: '6.10.2'
@@ -53,7 +52,6 @@ jobs:
 
       - name: Build xz-utils
         shell: bash
-        if: ${{ !steps.cache-qt.outputs.cache-hit }}
         run: |
           msvc_env="$(./dist/win/make-vs2022-env.bat)" || exit 1
           eval "$msvc_env"
@@ -149,12 +147,13 @@ jobs:
 
           mkdir -p dist/win/plugins
           curl -L -o NScurl.zip "https://github.com/negrutiu/nsis-nscurl/releases/download/v25.11.11.274/NScurl.zip"
+          echo "a4a10cfdbb61fb6205a52bedbe8832acb9a2f2ae14d6907d0cdf12ed8a335997  NScurl.zip" | sha256sum -c -
           7z x NScurl.zip -oNScurl_temp -y > /dev/null
           cp NScurl_temp/Plugins/x86-unicode/NScurl.dll "dist/win/plugins/"
           rm -rf NScurl.zip NScurl_temp
 
           "/c/Program Files (x86)/NSIS/makensis.exe" -DCERTPATH="" -DCERTPASS="" dist/win/ro-mediawriter.tmp.nsi
-          mv dist/win/RoASD-MediaWriter-setup.exe ./"RoASD-MediaWriter-win64-${{ env.TAG_NAME }}.exe"
+          mv dist/win/RoASD-MediaWriter-setup.exe ./RoASD-MediaWriter-win64.exe
 
       - name: Portable
         shell: bash
@@ -165,13 +164,66 @@ jobs:
           mkdir -p RoASD-MediaWriter-portable
           cp -r build/app/release/* RoASD-MediaWriter-portable/
 
-          7z a -tzip "RoASD-MediaWriter-win64-portable-${{ env.TAG_NAME }}.zip" ./RoASD-MediaWriter-portable/*
+          7z a -tzip RoASD-MediaWriter-win64-portable.zip ./RoASD-MediaWriter-portable/*
 
       - name: Upload Windows builds
         uses: actions/upload-artifact@v6
         with:
-          name: RoASD-MediaWriter-win64-${{ env.TAG_NAME }}
+          name: release-windows
           path: |
-            RoASD-MediaWriter-win64-${{ env.TAG_NAME }}.exe
-            RoASD-MediaWriter-win64-portable-${{ env.TAG_NAME }}.zip
+            RoASD-MediaWriter-win64.exe
+            RoASD-MediaWriter-win64-portable.zip
           if-no-files-found: error
+
+      # Installs the app as a user would, opens it, takes a picture of the screen and removes it.
+      - name: Install, start and uninstall
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = "$env:ProgramFiles\Ro-ASD MediaWriter"
+          $key = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Ro-ASD MediaWriter'
+          # a 32-bit installer writes here
+          $key32 = 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Ro-ASD MediaWriter'
+          $setup = Start-Process .\RoASD-MediaWriter-win64.exe -ArgumentList '/S' -PassThru
+          if (-not $setup.WaitForExit(180000)) { throw 'The installer does not finish' }
+          if ($setup.ExitCode -ne 0) { throw "The installer failed: $($setup.ExitCode)" }
+          foreach ($file in 'ro-mediawriter.exe', 'helper.exe', 'gpgv.exe', 'liblzma.dll', 'uninstall.exe') {
+            if (-not (Test-Path "$dir\$file")) { throw "$file is missing" }
+          }
+          $entry = Get-ItemProperty ($key, $key32 | Where-Object { Test-Path $_ } | Select-Object -First 1)
+          if ($entry.DisplayVersion -ne $env:TAG_NAME) { throw "Installed version: $($entry.DisplayVersion)" }
+
+          # without the Qt of the runner: only what was installed may be used
+          $env:PATH = "$env:SystemRoot\system32;$env:SystemRoot"
+          Get-ChildItem env: | Where-Object { $_.Name -match '^(QT|QML)' } | ForEach-Object { Remove-Item "env:$($_.Name)" }
+          $env:QT_FORCE_STDERR_LOGGING = '1'
+          $app = Start-Process "$dir\ro-mediawriter.exe" -ArgumentList '--team-test', '--verbose' -PassThru `
+            -RedirectStandardError app.log -RedirectStandardOutput app.out
+          Start-Sleep 20
+          Get-Content app.log, app.out | Select-Object -First 60
+          if ($app.HasExited) { throw "The app closed by itself: $($app.ExitCode)" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $picture = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+          [System.Drawing.Graphics]::FromImage($picture).CopyFromScreen($area.Location, [System.Drawing.Point]::Empty, $area.Size)
+          $picture.Save("$PWD\windows-screen.png")
+          $app.Refresh()
+          if ($app.MainWindowHandle -eq 0) { throw 'The app shows no window' }
+          Stop-Process -Id $app.Id
+          $app.WaitForExit()
+
+          $remove = Start-Process "$dir\uninstall.exe" -ArgumentList '/S', "_?=$dir" -PassThru
+          if (-not $remove.WaitForExit(120000)) { throw 'The uninstaller does not finish' }
+          if (Test-Path "$dir\ro-mediawriter.exe") { throw 'The uninstaller left the app behind' }
+
+      - name: Upload picture and log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: windows-smoke-test
+          path: |
+            windows-screen.png
+            app.log
+          if-no-files-found: ignore
+          retention-days: 7

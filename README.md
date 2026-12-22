@@ -26,7 +26,7 @@ The app icon and logo are the Ro-ASD logo from Ro-Theme, and the picture behind 
 
 ## Releases
 
-`VERSION` holds the version. A `vX.Y.Z` tag on `main` runs [`release.yml`](.github/workflows/release.yml), which publishes the Fedora 44 RPM, its SRPM, `SHA256SUMS`, the component manifest and attestations for the Ro-ASD package repository. The Windows installer is built by the manual [`windows.yml`](.github/workflows/windows.yml) workflow.
+`VERSION` holds the version. A `vX.Y.Z` tag on `main` runs [`release.yml`](.github/workflows/release.yml), which publishes the Fedora 44 RPM, its SRPM, `SHA256SUMS`, the component manifest and attestations for the Ro-ASD package repository. The same release carries the Windows installer and portable zip, built and tried out by [`windows.yml`](.github/workflows/windows.yml), with their own `SHA256SUMS-windows`. The latest installer is always at `https://github.com/Project-Ro-ASD/Ro-MediaWriter/releases/latest/download/RoASD-MediaWriter-win64.exe`.
 
 ## Troubleshooting
 
