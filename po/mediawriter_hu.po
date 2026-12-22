@@ -735,404 +735,404 @@ msgctxt "main|"
 msgid "Media Writer"
 msgstr ""
 
-#: ../src/app/qml/main.qml:75 ../src/app/qml/main.qml:538
+#: ../src/app/qml/main.qml:75 ../src/app/qml/main.qml:539
 msgctxt "main|"
 msgid "Choose a file from your computer…"
 msgstr ""
 
-#: ../src/app/qml/main.qml:101
+#: ../src/app/qml/main.qml:102
 #, qt-format
 msgctxt "main|"
 msgid "%1 GB"
 msgstr "%1 GB"
 
-#: ../src/app/qml/main.qml:125
+#: ../src/app/qml/main.qml:126
 msgctxt "main|"
 msgid "Image files"
 msgstr "Lemezképek"
 
-#: ../src/app/qml/main.qml:125
+#: ../src/app/qml/main.qml:126
 msgctxt "main|"
 msgid "All files (*)"
 msgstr "Minden fájl (*)"
 
-#: ../src/app/qml/main.qml:348
+#: ../src/app/qml/main.qml:349
 msgctxt "main|"
 msgid "Drop the file here."
 msgstr ""
 
-#: ../src/app/qml/main.qml:348
+#: ../src/app/qml/main.qml:349
 msgctxt "main|"
 msgid "It will be written instead of a Ro-ASD release."
 msgstr ""
 
-#: ../src/app/qml/main.qml:351
+#: ../src/app/qml/main.qml:352
 msgctxt "main|"
-msgid "No computer can start from this file."
+msgid "This file needs a different tool."
 msgstr ""
 
-#: ../src/app/qml/main.qml:351
+#: ../src/app/qml/main.qml:352
 msgctxt "main|"
 msgid ""
-"It has no boot record for USB drives. That is normal for Windows: write its "
-"files with Microsoft's own tool."
+"Media Writer cannot prepare a drive from this kind of file. If you want to "
+"install Windows, Microsoft's Media Creation Tool does that for you."
 msgstr ""
 
-#: ../src/app/qml/main.qml:353
+#: ../src/app/qml/main.qml:354
 msgctxt "main|"
 msgid "Plug in a USB drive."
 msgstr ""
 
-#: ../src/app/qml/main.qml:353
+#: ../src/app/qml/main.qml:354
 msgctxt "main|"
 msgid "It needs at least 4 GB, and nothing on it that you want to keep."
 msgstr ""
 
-#: ../src/app/qml/main.qml:355
+#: ../src/app/qml/main.qml:356
 msgctxt "main|"
 msgid "The list of releases is missing."
 msgstr ""
 
-#: ../src/app/qml/main.qml:357
+#: ../src/app/qml/main.qml:358
 msgctxt "main|"
 msgid "Nothing to download yet."
 msgstr ""
 
-#: ../src/app/qml/main.qml:357
+#: ../src/app/qml/main.qml:358
 msgctxt "main|"
 msgid "No Ro-ASD release has been published yet. Try again later."
 msgstr ""
 
-#: ../src/app/qml/main.qml:360
+#: ../src/app/qml/main.qml:361
 msgctxt "main|"
 msgid "The drive will be erased."
 msgstr ""
 
-#: ../src/app/qml/main.qml:360
+#: ../src/app/qml/main.qml:361
 msgctxt "main|"
 msgid ""
 "This drive is unusually large. Make sure that it is not your external hard "
 "disk."
 msgstr ""
 
-#: ../src/app/qml/main.qml:360
+#: ../src/app/qml/main.qml:361
 msgctxt "main|"
 msgid "Before it starts, make sure that you have copies of the files on it."
 msgstr ""
 
-#: ../src/app/qml/main.qml:362 ../src/app/qml/main.qml:364
-#: ../src/app/qml/main.qml:369
+#: ../src/app/qml/main.qml:363 ../src/app/qml/main.qml:365
+#: ../src/app/qml/main.qml:370
 #, qt-format
 msgctxt "main|"
 msgid "%1 is on its way."
 msgstr ""
 
-#: ../src/app/qml/main.qml:362
+#: ../src/app/qml/main.qml:363
 msgctxt "main|"
 msgid "You can go on using your computer in the meantime."
 msgstr ""
 
-#: ../src/app/qml/main.qml:364
+#: ../src/app/qml/main.qml:365
 msgctxt "main|"
 msgid "The signature of the download is being checked."
 msgstr ""
 
-#: ../src/app/qml/main.qml:366
+#: ../src/app/qml/main.qml:367
 msgctxt "main|"
 msgid "Waiting where you left off."
 msgstr ""
 
-#: ../src/app/qml/main.qml:366 ../src/app/qml/main.qml:411
+#: ../src/app/qml/main.qml:367 ../src/app/qml/main.qml:412
 msgctxt "main|"
 msgid "The downloaded part is kept."
 msgstr ""
 
-#: ../src/app/qml/main.qml:369
+#: ../src/app/qml/main.qml:370
 msgctxt "main|"
 msgid "The USB drive that installs the distribution is being prepared."
 msgstr ""
 
-#: ../src/app/qml/main.qml:369 ../src/app/qml/main.qml:377
+#: ../src/app/qml/main.qml:370 ../src/app/qml/main.qml:378
 msgctxt "main|"
 msgid "Leave the drive plugged in until this is finished."
 msgstr ""
 
-#: ../src/app/qml/main.qml:371
+#: ../src/app/qml/main.qml:372
 msgctxt "main|"
 msgid "Your drive is ready."
 msgstr ""
 
-#: ../src/app/qml/main.qml:371
+#: ../src/app/qml/main.qml:372
 msgctxt "main|"
 msgid "Now go to the computer you want to install on."
 msgstr ""
 
-#: ../src/app/qml/main.qml:373
+#: ../src/app/qml/main.qml:374
 msgctxt "main|"
 msgid "Writing did not finish."
 msgstr ""
 
-#: ../src/app/qml/main.qml:373
+#: ../src/app/qml/main.qml:374
 msgctxt "main|"
 msgid "The drive may be faulty. Try again with another one."
 msgstr ""
 
-#: ../src/app/qml/main.qml:375
+#: ../src/app/qml/main.qml:376
 msgctxt "main|"
 msgid "The download did not finish."
 msgstr ""
 
-#: ../src/app/qml/main.qml:377
+#: ../src/app/qml/main.qml:378
 msgctxt "main|"
 msgid "The drive is being restored."
 msgstr ""
 
-#: ../src/app/qml/main.qml:379
+#: ../src/app/qml/main.qml:380
 msgctxt "main|"
 msgid "The drive is back to normal."
 msgstr ""
 
-#: ../src/app/qml/main.qml:379
+#: ../src/app/qml/main.qml:380
 msgctxt "main|"
 msgid "You can use it for your files again."
 msgstr ""
 
-#: ../src/app/qml/main.qml:381
+#: ../src/app/qml/main.qml:382
 msgctxt "main|"
 msgid "Restoring did not work."
 msgstr ""
 
-#: ../src/app/qml/main.qml:381
+#: ../src/app/qml/main.qml:382
 msgctxt "main|"
 msgid "Try restoring the drive with the tools of your system."
 msgstr ""
 
-#: ../src/app/qml/main.qml:383
+#: ../src/app/qml/main.qml:384
 msgctxt "main|"
 msgid "Installing begins with a USB drive."
 msgstr ""
 
-#: ../src/app/qml/main.qml:383
+#: ../src/app/qml/main.qml:384
 msgctxt "main|"
 msgid ""
 "The file you chose is written to it. With this drive you install the "
 "distribution on any computer."
 msgstr ""
 
-#: ../src/app/qml/main.qml:383
+#: ../src/app/qml/main.qml:384
 msgctxt "main|"
 msgid ""
 "Prepare it here, then try Ro-ASD on any computer and install it when you "
 "like it."
 msgstr ""
 
-#: ../src/app/qml/main.qml:388
+#: ../src/app/qml/main.qml:389
 msgctxt "main|"
 msgid "Stop now?"
 msgstr ""
 
-#: ../src/app/qml/main.qml:388
+#: ../src/app/qml/main.qml:389
 msgctxt "main|"
 msgid "The drive cannot be used until you restore it or write to it again."
 msgstr ""
 
-#: ../src/app/qml/main.qml:391
+#: ../src/app/qml/main.qml:392
 msgctxt "main|"
 msgid "Everything on it will be deleted. This cannot be undone."
 msgstr ""
 
-#: ../src/app/qml/main.qml:393
+#: ../src/app/qml/main.qml:394
 msgctxt "main|"
 msgid ""
 "Everything on it will be deleted, and the full capacity becomes available "
 "again."
 msgstr ""
 
-#: ../src/app/qml/main.qml:395
+#: ../src/app/qml/main.qml:396
 msgctxt "main|"
 msgid "Reconnecting"
 msgstr ""
 
-#: ../src/app/qml/main.qml:395
+#: ../src/app/qml/main.qml:396
 msgctxt "main|"
 msgid "The connection was lost. The download goes on by itself."
 msgstr ""
 
-#: ../src/app/qml/main.qml:395
+#: ../src/app/qml/main.qml:396
 msgctxt "main|"
 msgid "Downloading"
 msgstr "Letöltés"
 
-#: ../src/app/qml/main.qml:397
+#: ../src/app/qml/main.qml:398
 msgctxt "main|"
 msgid "Download paused"
 msgstr ""
 
-#: ../src/app/qml/main.qml:399
+#: ../src/app/qml/main.qml:400
 msgctxt "main|"
 msgid "Checking the download"
 msgstr "Letöltés ellenőrzése"
 
-#: ../src/app/qml/main.qml:401
+#: ../src/app/qml/main.qml:402
 msgctxt "main|"
 msgid "Writing to the drive"
 msgstr ""
 
-#: ../src/app/qml/main.qml:403
+#: ../src/app/qml/main.qml:404
 msgctxt "main|"
 msgid "Checking the written data"
 msgstr "A kiírt adatok ellenőrzése"
 
-#: ../src/app/qml/main.qml:405
+#: ../src/app/qml/main.qml:406
 msgctxt "main|"
 msgid "Restoring"
 msgstr ""
 
-#: ../src/app/qml/main.qml:407
+#: ../src/app/qml/main.qml:408
 #, qt-format
 msgctxt "main|"
 msgid "Written to %1."
 msgstr ""
 
-#: ../src/app/qml/main.qml:409
+#: ../src/app/qml/main.qml:410
 msgctxt "main|"
 msgid "The drive was unplugged."
 msgstr ""
 
-#: ../src/app/qml/main.qml:420
+#: ../src/app/qml/main.qml:421
 msgctxt "main|"
 msgid "Stop"
 msgstr ""
 
-#: ../src/app/qml/main.qml:420
+#: ../src/app/qml/main.qml:421
 msgctxt "main|"
 msgid "Continue"
 msgstr "Folytatás"
 
-#: ../src/app/qml/main.qml:423 ../src/app/qml/main.qml:425
+#: ../src/app/qml/main.qml:424 ../src/app/qml/main.qml:426
 msgctxt "main|"
 msgid "Do not erase"
 msgstr ""
 
-#: ../src/app/qml/main.qml:423
+#: ../src/app/qml/main.qml:424
 msgctxt "main|"
 msgid "Erase and write"
 msgstr ""
 
-#: ../src/app/qml/main.qml:425
+#: ../src/app/qml/main.qml:426
 msgctxt "main|"
 msgid "Erase and restore"
 msgstr ""
 
-#: ../src/app/qml/main.qml:427 ../src/app/qml/main.qml:429
-#: ../src/app/qml/main.qml:431 ../src/app/qml/main.qml:434
+#: ../src/app/qml/main.qml:428 ../src/app/qml/main.qml:430
+#: ../src/app/qml/main.qml:432 ../src/app/qml/main.qml:435
 msgctxt "main|"
 msgid "Cancel"
 msgstr "Mégse"
 
-#: ../src/app/qml/main.qml:427
+#: ../src/app/qml/main.qml:428
 msgctxt "main|"
 msgid "Pause"
 msgstr ""
 
-#: ../src/app/qml/main.qml:429
+#: ../src/app/qml/main.qml:430
 msgctxt "main|"
 msgid "Resume"
 msgstr ""
 
-#: ../src/app/qml/main.qml:436
+#: ../src/app/qml/main.qml:437
 msgctxt "main|"
 msgid "Write another drive"
 msgstr ""
 
-#: ../src/app/qml/main.qml:436 ../src/app/qml/main.qml:442
+#: ../src/app/qml/main.qml:437 ../src/app/qml/main.qml:443
 msgctxt "main|"
 msgid "Finish"
 msgstr "Befejezés"
 
-#: ../src/app/qml/main.qml:438 ../src/app/qml/main.qml:440
-#: ../src/app/qml/main.qml:444
+#: ../src/app/qml/main.qml:439 ../src/app/qml/main.qml:441
+#: ../src/app/qml/main.qml:445
 msgctxt "main|"
 msgid "Back"
 msgstr ""
 
-#: ../src/app/qml/main.qml:438 ../src/app/qml/main.qml:440
-#: ../src/app/qml/main.qml:444 ../src/app/qml/main.qml:682
+#: ../src/app/qml/main.qml:439 ../src/app/qml/main.qml:441
+#: ../src/app/qml/main.qml:445 ../src/app/qml/main.qml:683
 msgctxt "main|"
 msgid "Try again"
 msgstr ""
 
-#: ../src/app/qml/main.qml:511
+#: ../src/app/qml/main.qml:512
 msgctxt "main|"
 msgid "More"
 msgstr ""
 
-#: ../src/app/qml/main.qml:532
+#: ../src/app/qml/main.qml:533
 msgctxt "main|"
 msgid "Restore the drive…"
 msgstr ""
 
-#: ../src/app/qml/main.qml:544
+#: ../src/app/qml/main.qml:545
 msgctxt "main|"
 msgid "About"
 msgstr "Névjegy"
 
-#: ../src/app/qml/main.qml:557
+#: ../src/app/qml/main.qml:558
 msgctxt "main|"
 msgid "Minimize"
 msgstr ""
 
-#: ../src/app/qml/main.qml:563
+#: ../src/app/qml/main.qml:564
 msgctxt "main|"
 msgid "Close"
 msgstr "Bezárás"
 
-#: ../src/app/qml/main.qml:636 ../src/app/qml/main.qml:645
+#: ../src/app/qml/main.qml:637 ../src/app/qml/main.qml:646
 msgctxt "main|"
 msgid "Release"
 msgstr ""
 
-#: ../src/app/qml/main.qml:644
+#: ../src/app/qml/main.qml:645
 msgctxt "main|"
 msgid "Loading…"
 msgstr ""
 
-#: ../src/app/qml/main.qml:644
+#: ../src/app/qml/main.qml:645
 msgctxt "main|"
 msgid "List not available"
 msgstr ""
 
-#: ../src/app/qml/main.qml:644
+#: ../src/app/qml/main.qml:645
 msgctxt "main|"
 msgid "Choose a file…"
 msgstr ""
 
-#: ../src/app/qml/main.qml:658 ../src/app/qml/main.qml:669
+#: ../src/app/qml/main.qml:659 ../src/app/qml/main.qml:670
 msgctxt "main|"
 msgid "USB drive"
 msgstr ""
 
-#: ../src/app/qml/main.qml:668
+#: ../src/app/qml/main.qml:669
 msgctxt "main|"
 msgid "Waiting for a drive"
 msgstr ""
 
-#: ../src/app/qml/main.qml:668
+#: ../src/app/qml/main.qml:669
 msgctxt "main|"
 msgid "Select a drive"
 msgstr ""
 
-#: ../src/app/qml/main.qml:682
+#: ../src/app/qml/main.qml:683
 msgctxt "main|"
 msgid "Write"
 msgstr "Kiírás"
 
-#: ../src/app/qml/main.qml:682
+#: ../src/app/qml/main.qml:683
 msgctxt "main|"
 msgid "Download and write"
 msgstr ""
 
-#: ../src/app/qml/main.qml:703
+#: ../src/app/qml/main.qml:704
 #, qt-format
 msgctxt "main|"
 msgid "%1%"

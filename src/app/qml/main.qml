@@ -349,7 +349,7 @@ T.ApplicationWindow {
             return [qsTr("Drop the file here."), qsTr("It will be written instead of a Ro-ASD release.")]
         switch (phase) {
         case "unusable":
-            return [qsTr("No computer can start from this file."), qsTr("It has no boot record for USB drives. That is normal for Windows: write its files with Microsoft's own tool.")]
+            return [qsTr("This file needs a different tool."), qsTr("Media Writer cannot prepare a drive from this kind of file. If you want to install Windows, Microsoft's Media Creation Tool does that for you.")]
         case "nodrive":
             return [qsTr("Plug in a USB drive."), qsTr("It needs at least 4 GB, and nothing on it that you want to keep.")]
         case "offline":
