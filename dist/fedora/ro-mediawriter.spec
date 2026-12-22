@@ -7,7 +7,7 @@
 # replace it and both can be installed side by side. Never Provides/Obsoletes mediawriter.
 
 Name:           ro-mediawriter
-Version:        1.2.0
+Version:        1.2.1
 Release:        1%{?dist}
 Summary:        Write Ro-ASD images to USB drives
 
@@ -78,6 +78,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.roasd.Medi
 %{_datadir}/icons/hicolor/*/apps/org.roasd.MediaWriter.png
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.2.1-1
+- Publish the Windows installer and portable build with every release
+
 * Tue Dec 22 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.2.0-1
 - Draw the window, its boxes, buttons and menu as in the approved design
 - Neutral texts for images of other distributions

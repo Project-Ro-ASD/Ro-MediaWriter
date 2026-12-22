@@ -162,9 +162,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  windows:
+    name: Windows
+    needs: metadata
+    uses: ./.github/workflows/windows.yml
+
   release:
     name: Publish V2 Contract Release
-    needs: [metadata, rpm]
+    needs: [metadata, rpm, windows]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -182,6 +187,12 @@ jobs:
           pattern: release-rpms-*
           path: bundle
           merge-multiple: true
+
+      - name: Download Windows builds
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: release-windows
+          path: bundle
 
       - name: Install RPM query tools
         run: |
@@ -234,6 +245,9 @@ jobs:
           cd bundle
           mapfile -t RPMS < <(find . -maxdepth 1 -type f -name '*.rpm' -printf '%f\n' | sort)
           sha256sum "${RPMS[@]}" > SHA256SUMS
+          # The package pipeline fetches SHA256SUMS with the RPMs only and checks every line:
+          # the Windows files need a list of their own.
+          sha256sum RoASD-MediaWriter-win64.exe RoASD-MediaWriter-win64-portable.zip > SHA256SUMS-windows
 
           python3 - <<'PY'
           import hashlib, json, os, pathlib, subprocess
@@ -280,13 +294,17 @@ jobs:
           PY
 
           sha256sum -c SHA256SUMS
+          sha256sum -c SHA256SUMS-windows
 
       - name: Attest exact release bundle
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
             bundle/*.rpm
+            bundle/RoASD-MediaWriter-win64.exe
+            bundle/RoASD-MediaWriter-win64-portable.zip
             bundle/SHA256SUMS
+            bundle/SHA256SUMS-windows
             bundle/component-artifact-manifest-v1.json
 
       - name: Upload complete bundle to draft release
@@ -295,7 +313,10 @@ jobs:
           set -euo pipefail
           gh release upload "$TAG" \
             bundle/*.rpm \
+            bundle/RoASD-MediaWriter-win64.exe \
+            bundle/RoASD-MediaWriter-win64-portable.zip \
             bundle/SHA256SUMS \
+            bundle/SHA256SUMS-windows \
             bundle/component-artifact-manifest-v1.json
 
       - name: Verify draft assets and publish
@@ -305,10 +326,10 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t EXPECTED < <(
-            { find bundle -maxdepth 1 -type f -name '*.rpm' -printf '%f\n'; printf '%s\n' SHA256SUMS component-artifact-manifest-v1.json; } | sort
+            { find bundle -maxdepth 1 -type f -name '*.rpm' -printf '%f\n'; printf '%s\n' SHA256SUMS SHA256SUMS-windows component-artifact-manifest-v1.json RoASD-MediaWriter-win64.exe RoASD-MediaWriter-win64-portable.zip; } | sort
           )
           mapfile -t ACTUAL < <(gh api "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets" --paginate --jq '.[].name' | sort)
-          [[ "${#EXPECTED[@]}" -eq 4 ]]
+          [[ "${#EXPECTED[@]}" -eq 7 ]]
           diff -u <(printf '%s\n' "${EXPECTED[@]}") <(printf '%s\n' "${ACTUAL[@]}")
 
           gh release edit "$TAG" --draft=false
