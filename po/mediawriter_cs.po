@@ -33,465 +33,115 @@ msgstr ""
 "X-Generator: Weblate 2026.10.1\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/app/qml/AboutDialog.qml:40
+#: ../src/app/qml/AboutDialog.qml:47
 msgctxt "AboutDialog|"
 msgid "About Media Writer"
 msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:49
+#: ../src/app/qml/AboutDialog.qml:56
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Version %1"
 msgstr "Verze %1"
 
-#: ../src/app/qml/AboutDialog.qml:56
+#: ../src/app/qml/AboutDialog.qml:63
 msgctxt "AboutDialog|"
 msgid "Media Writer is checking for new releases"
 msgstr ""
 
-#: ../src/app/qml/AboutDialog.qml:62
+#: ../src/app/qml/AboutDialog.qml:69
 #, qt-format
 msgctxt "AboutDialog|"
 msgid "Please report bugs or your suggestions on %1"
 msgstr "Hlaste prosím chyby nebo pište své návrhy na %1"
 
-#: ../src/app/qml/AboutDialog.qml:84
+#: ../src/app/qml/AboutDialog.qml:91
 msgctxt "AboutDialog|"
 msgid "Close"
 msgstr "Zavřít"
 
-#: ../src/app/qml/CancelDialog.qml:48
-msgctxt "CancelDialog|"
-msgid "Cancel Download?"
-msgstr "Přerušit stahování?"
-
-#: ../src/app/qml/CancelDialog.qml:50
-msgctxt "CancelDialog|"
-msgid "Cancel Writing?"
-msgstr "Přerušit zápis?"
-
-#: ../src/app/qml/CancelDialog.qml:52
-msgctxt "CancelDialog|"
-msgid "Cancel Verification?"
-msgstr "Přerušit ověřování?"
-
-#: ../src/app/qml/CancelDialog.qml:59
-msgctxt "CancelDialog|"
-msgid ""
-"Download and media writing will be aborted. This process can be resumed any "
-"time later."
-msgstr ""
-"Stahování a zápis souboru budou zrušeny. V tomto procesu lze kdykoliv "
-"pokračovat."
-
-#: ../src/app/qml/CancelDialog.qml:61
-msgctxt "CancelDialog|"
-msgid ""
-"Writing process will be aborted and your drive will have to be restored "
-"afterwards."
-msgstr "Proces zápisu bude zrušen a disk bude potřeba později obnovit."
-
-#: ../src/app/qml/CancelDialog.qml:63
-msgctxt "CancelDialog|"
-msgid "This operation is safe to be cancelled."
-msgstr "Je bezpečné tuto operaci ukončit."
-
-#: ../src/app/qml/CancelDialog.qml:80
-msgctxt "CancelDialog|"
-msgid "Continue"
-msgstr "Pokračovat"
-
-#: ../src/app/qml/CancelDialog.qml:101
-msgctxt "CancelDialog|"
-msgid "Cancel Download"
-msgstr "Přerušit stahování"
-
-#: ../src/app/qml/CancelDialog.qml:103
-msgctxt "CancelDialog|"
-msgid "Cancel Writing"
-msgstr "Přerušit zápis"
-
-#: ../src/app/qml/CancelDialog.qml:105
-msgctxt "CancelDialog|"
-msgid "Cancel Verification"
-msgstr "Přerušit ověřování"
-
-#: ../src/app/qml/CancelDialog.qml:107
-msgctxt "CancelDialog|"
-msgid "Cancel"
-msgstr "Storno"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:40
-msgctxt "DeviceWarningDialog|"
-msgid "Erase confirmation"
-msgstr "Potvrzení vymazání"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:45
-#, qt-format
-msgctxt "DeviceWarningDialog|"
-msgid "%1 (%2) will be erased to write %3."
-msgstr ""
-
-#: ../src/app/qml/DeviceWarningDialog.qml:45
-msgctxt "DeviceWarningDialog|"
-msgid "The selected drive was disconnected."
-msgstr ""
-
-#: ../src/app/qml/DeviceWarningDialog.qml:60
-msgctxt "DeviceWarningDialog|"
-msgid "Cancel"
-msgstr "Storno"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:80
-msgctxt "DeviceWarningDialog|"
-msgid "Write"
-msgstr "Zapsat"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:82
-msgctxt "DeviceWarningDialog|"
-msgid "Download"
-msgstr ""
-
-#: ../src/app/qml/DeviceWarningDialog.qml:83
-msgctxt "DeviceWarningDialog|"
-msgid "Download && Write"
-msgstr "Stáhnout a zapsat"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:95
-msgctxt "DeviceWarningDialog|"
-msgid "GB"
-msgstr "GB"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:97
-msgctxt "DeviceWarningDialog|"
-msgid "MB"
-msgstr "MB"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:99
-msgctxt "DeviceWarningDialog|"
-msgid "KB"
-msgstr "KB"
-
-#: ../src/app/qml/DeviceWarningDialog.qml:101
-msgctxt "DeviceWarningDialog|"
-msgid "Bytes"
-msgstr "Bajtů"
-
-#: ../src/app/downloadmanager.cpp:241
+#: ../src/app/downloadmanager.cpp:167
 msgctxt "Download|"
 msgid "Unable to fetch the requested image."
 msgstr "Nepodařilo se získat požadovaný obraz."
 
-#: ../src/app/downloadmanager.cpp:335
+#: ../src/app/downloadmanager.cpp:260
 msgctxt "Download|"
 msgid "The server returned an invalid download range."
 msgstr ""
 
-#: ../src/app/downloadmanager.cpp:365
+#: ../src/app/downloadmanager.cpp:290
 msgctxt "Download|"
 msgid "You ran out of space in your Downloads folder."
 msgstr "Ve vaší složce pro stažené soubory došlo místo."
 
-#: ../src/app/downloadmanager.cpp:367
+#: ../src/app/downloadmanager.cpp:292
 msgctxt "Download|"
 msgid "The download file is not writable."
 msgstr "Není možné zapisovat do stahovaného souboru."
 
-#: ../src/app/downloadmanager.cpp:475
+#: ../src/app/downloadmanager.cpp:407
+msgctxt "Download|"
+msgid "The connection was closed before the download was complete."
+msgstr ""
+
+#: ../src/app/downloadmanager.cpp:448
 msgctxt "Download|"
 msgid "Connection timed out"
 msgstr "Čas k připojení vypršel"
-
-#: ../src/app/qml/DownloadPage.qml:37
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "%1 Successfully Written"
-msgstr "Obraz %1 úspěšně zapsán"
-
-#: ../src/app/qml/DownloadPage.qml:39
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Writing %1"
-msgstr "Zapisuji %1"
-
-#: ../src/app/qml/DownloadPage.qml:41
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Downloading %1"
-msgstr "Stahuje se %1"
-
-#: ../src/app/qml/DownloadPage.qml:43
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Download of %1 paused"
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:45
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Preparing %1"
-msgstr "Připravuje se %1"
-
-#: ../src/app/qml/DownloadPage.qml:47
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Ready to write %1"
-msgstr "Připraveno k zápisu %1"
-
-#: ../src/app/qml/DownloadPage.qml:49
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Failed to download %1"
-msgstr "Stahování %1 se nezdařilo"
-
-#: ../src/app/qml/DownloadPage.qml:57
-msgctxt "DownloadPage|"
-msgid " B left)"
-msgstr " B zbývá)"
-
-#: ../src/app/qml/DownloadPage.qml:58
-msgctxt "DownloadPage|"
-msgid " KB left)"
-msgstr " KB zbývá)"
-
-#: ../src/app/qml/DownloadPage.qml:59
-msgctxt "DownloadPage|"
-msgid " MB left)"
-msgstr " MB zbývá)"
-
-#: ../src/app/qml/DownloadPage.qml:60
-msgctxt "DownloadPage|"
-msgid " GB left)"
-msgstr " GB zbývá)"
-
-#: ../src/app/qml/DownloadPage.qml:63 ../src/app/qml/DownloadPage.qml:64
-#: ../src/app/qml/DownloadPage.qml:65 ../src/app/qml/DownloadPage.qml:66
-#, qt-format
-msgctxt "DownloadPage|"
-msgid " (%1"
-msgstr " (%1"
-
-#: ../src/app/qml/DownloadPage.qml:76
-msgctxt "DownloadPage|"
-msgid "Your drive was unplugged during the process"
-msgstr "Vaše úložiště bylo při zpracování odpojeno"
-
-#: ../src/app/qml/DownloadPage.qml:111
-msgctxt "DownloadPage|"
-msgid "The downloaded part is kept. Resume continues where it stopped."
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:112
-msgctxt "DownloadPage|"
-msgid "Downloads are saved to the downloads folder."
-msgstr "Tento soubor bude uložený ve vaší složce pro stažené soubory."
-
-#: ../src/app/qml/DownloadPage.qml:122
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "By writing, you will lose all of the data on %1."
-msgstr "Zápisem ztratíte všechna data na disku %1."
-
-#: ../src/app/qml/DownloadPage.qml:130
-msgctxt "DownloadPage|"
-msgid "Please insert a USB drive."
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:139
-msgctxt "DownloadPage|"
-msgid ""
-"Your drive is being resized to a smaller capacity. You may resize it back to "
-"normal by running Media Writer again and selecting the Restore option."
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:147
-msgctxt "DownloadPage|"
-msgid "Selected:"
-msgstr "Vybráno:"
-
-#: ../src/app/qml/DownloadPage.qml:147
-msgctxt "DownloadPage|"
-msgid "None"
-msgstr "Žádné"
-
-#: ../src/app/qml/DownloadPage.qml:155
-msgctxt "DownloadPage|"
-msgid "This image may be incompatible with your hardware."
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:166
-#, qt-format
-msgctxt "DownloadPage|"
-msgid ""
-"The selected drive's size is %1. It's possible you have selected an external "
-"drive by accident!"
-msgstr ""
-"Vybraný disk je velký %1. Je možné, že jste omylem vybrali externí pevný "
-"disk!"
-
-#: ../src/app/qml/DownloadPage.qml:174
-#, qt-format
-msgctxt "DownloadPage|"
-msgid "Restart and boot from %1 to start using %2."
-msgstr "Restartujte a spusťte systém z %1, abyste mohli začít používat %2."
-
-#: ../src/app/qml/DownloadPage.qml:249
-msgctxt "DownloadPage|"
-msgid "Cancel"
-msgstr "Storno"
-
-#: ../src/app/qml/DownloadPage.qml:280
-msgctxt "DownloadPage|"
-msgid "Write"
-msgstr "Zápis"
-
-#: ../src/app/qml/DownloadPage.qml:282
-msgctxt "DownloadPage|"
-msgid "Finish"
-msgstr "Dokončit"
-
-#: ../src/app/qml/DownloadPage.qml:284
-msgctxt "DownloadPage|"
-msgid "Pause"
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:286
-msgctxt "DownloadPage|"
-msgid "Resume"
-msgstr ""
-
-#: ../src/app/qml/DownloadPage.qml:288
-msgctxt "DownloadPage|"
-msgid "Retry"
-msgstr "Opakovat"
 
 #: ../src/app/drivemanager.cpp:272
 msgctxt "Drive|"
 msgid "The drive was removed while it was written to."
 msgstr "Disk byl odpojen v průběhu zápisu."
 
-#: ../src/app/drivemanager.cpp:398
+#: ../src/app/drivemanager.cpp:397
 msgctxt "Drive|"
 msgid "This drive is not large enough."
 msgstr "Tento disk není dostatečně velký."
 
-#: ../src/app/drivemanager.cpp:406
+#: ../src/app/drivemanager.cpp:405
 msgctxt "Drive|"
 msgid "Could not find the helper binary. Check your installation."
 msgstr "Nelze nalézt pomocný binární soubor. Zkontrolujte svou instalaci."
 
-#: ../src/app/drivemanager.cpp:447
+#: ../src/app/drivemanager.cpp:446
 msgctxt "Drive|"
 msgid ""
 "The image was written, but the check was stopped. The drive may not work."
 msgstr ""
 
-#: ../src/app/drivemanager.cpp:449
+#: ../src/app/drivemanager.cpp:448
 msgctxt "Drive|"
 msgid "Stopped before writing has finished."
 msgstr "Zastaveno ještě před koncem zápisu."
 
-#: ../src/app/drivemanager.cpp:521
+#: ../src/app/drivemanager.cpp:520
 msgctxt "Drive|"
 msgid "Finished!"
 msgstr "Dokončeno!"
 
-#: ../src/app/drivemanager.cpp:521
+#: ../src/app/drivemanager.cpp:520
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 was successful"
 msgstr "Zapisování %1 bylo úspěšné"
 
-#: ../src/app/drivemanager.cpp:552
+#: ../src/app/drivemanager.cpp:551
 msgctxt "Drive|"
 msgid "The written data could not be checked. The drive may not work."
 msgstr ""
 
-#: ../src/app/drivemanager.cpp:556
+#: ../src/app/drivemanager.cpp:555
 msgctxt "Drive|"
 msgid "Error"
 msgstr "Chyba"
 
-#: ../src/app/drivemanager.cpp:556
+#: ../src/app/drivemanager.cpp:555
 #, qt-format
 msgctxt "Drive|"
 msgid "Writing %1 failed"
 msgstr "Zapisování %1 se nezdařilo"
-
-#: ../src/app/qml/DrivePage.qml:31
-msgctxt "DrivePage|"
-msgid "Write Options"
-msgstr "Možnosti zápisu"
-
-#: ../src/app/qml/DrivePage.qml:38
-msgctxt "DrivePage|"
-msgid "Release"
-msgstr ""
-
-#: ../src/app/qml/DrivePage.qml:55
-msgctxt "DrivePage|"
-msgid "Selected file"
-msgstr "Vybraný soubor"
-
-#: ../src/app/qml/DrivePage.qml:102
-msgctxt "DrivePage|"
-msgid "Drop to select this file"
-msgstr ""
-
-#: ../src/app/qml/DrivePage.qml:105
-msgctxt "DrivePage|"
-msgid "None – select a file or drop it here"
-msgstr ""
-
-#: ../src/app/qml/DrivePage.qml:114
-msgctxt "DrivePage|"
-msgid "Select..."
-msgstr "Vybrat…"
-
-#: ../src/app/qml/DrivePage.qml:131
-msgctxt "DrivePage|"
-msgid "Image files"
-msgstr "Soubory obrazů"
-
-#: ../src/app/qml/DrivePage.qml:131
-msgctxt "DrivePage|"
-msgid "All files (*)"
-msgstr "Všechny soubory (*)"
-
-#: ../src/app/qml/DrivePage.qml:143
-msgctxt "DrivePage|"
-msgid "USB Drive"
-msgstr "USB Disk"
-
-#: ../src/app/qml/DrivePage.qml:151
-msgctxt "DrivePage|"
-msgid "There are no portable drives connected"
-msgstr "Nejsou připojeny žádné přenosné disky"
-
-#: ../src/app/qml/DrivePage.qml:151
-msgctxt "DrivePage|"
-msgid "Select a drive"
-msgstr ""
-
-#: ../src/app/qml/DrivePage.qml:170 ../src/app/qml/DrivePage.qml:186
-msgctxt "DrivePage|"
-msgid "Download"
-msgstr "Stažený obraz"
-
-#: ../src/app/qml/DrivePage.qml:175
-msgctxt "DrivePage|"
-msgid "Delete download after writing"
-msgstr "Smazat stažený obraz po dokončení zápisu"
-
-#: ../src/app/qml/DrivePage.qml:184
-msgctxt "DrivePage|"
-msgid "Write"
-msgstr "Zápis"
-
-#: ../src/app/qml/DrivePage.qml:187
-msgctxt "DrivePage|"
-msgid "Download && Write"
-msgstr "Stáhnout a zapsat"
 
 #: ../src/helper/linux/job.cpp:50
 msgctxt "Job|"
@@ -500,83 +150,10 @@ msgid ""
 "again."
 msgstr ""
 
-#: ../src/app/linuxdrivemanager.cpp:168
+#: ../src/app/linuxdrivemanager.cpp:167
 msgctxt "LinuxDriveProvider|"
 msgid "UDisks2 seems to be unavailable or unaccessible on your system."
 msgstr "Zdá se, že je na vašem systému UDisks2 nedostupný či nepřístupný."
-
-#: ../src/app/qml/MainPage.qml:30
-msgctxt "MainPage|"
-msgid "Choose a Ro-ASD release"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:43
-#, qt-format
-msgctxt "MainPage|"
-msgid "%1 GB"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:44
-#, qt-format
-msgctxt "MainPage|"
-msgid "%1 MB"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:120
-msgctxt "MainPage|"
-msgid "Loading Ro-ASD releases…"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:124
-msgctxt "MainPage|"
-msgid "There is no team test image at the moment."
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:125
-msgctxt "MainPage|"
-msgid "No Ro-ASD release has been published yet. Try again later."
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:132
-msgctxt "MainPage|"
-msgid "Try again"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:140
-msgctxt "MainPage|"
-msgid "Show the current team test image"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:159
-msgctxt "MainPage|"
-msgid "Write an image file…"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:175
-#, qt-format
-msgctxt "MainPage|"
-msgid "Restore %1"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:175
-msgctxt "MainPage|"
-msgid "Restore a USB drive"
-msgstr ""
-
-#: ../src/app/qml/MainPage.qml:183
-msgctxt "MainPage|"
-msgid "About"
-msgstr "O aplikaci"
-
-#: ../src/app/qml/Page.qml:100
-msgctxt "Page|"
-msgid "Previous"
-msgstr "Předchozí"
-
-#: ../src/app/qml/Page.qml:110
-msgctxt "Page|"
-msgid "Next"
-msgstr "Další"
 
 #: ../src/app/portalfiledialog.cpp:143
 msgctxt "PortalFileDialog|"
@@ -623,227 +200,237 @@ msgctxt "QFileSystemModel|"
 msgid "%1 byte(s)"
 msgstr "%1 bajtů"
 
-#: ../src/app/releasemanager.cpp:249
+#: ../src/app/releasemanager.cpp:268
 msgctxt "Release|"
 msgid "Pick a file from your drive(s)"
 msgstr "Vyberte soubor ze svého disku (nebo disků)"
 
-#: ../src/app/releasemanager.cpp:250
+#: ../src/app/releasemanager.cpp:269
 msgctxt "Release|"
 msgid ""
 "<p>Here you can choose a OS image from your hard drive to be written to your "
 "flash disk</p><p>Currently it is only supported to write raw disk images "
 "(.iso or .bin)</p>"
-msgstr ""
-"<p>Zde můžete pro zapsání vybrat obraz operačního systému z vašeho pevného "
-"disku.</p><p>V současné době je podporováno pouze zapisování surových obrazů "
-"disků (.iso nebo .bin)</p>"
+msgstr "<p>Zde můžete pro zapsání vybrat obraz operačního systému z vašeho pevného disku.</p><p>V současné době je podporováno pouze zapisování surových obrazů disků (.iso nebo .bin)</p>"
 
-#: ../src/app/releasemanager.cpp:935
+#: ../src/app/releasemanager.cpp:969
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 64bit"
 msgstr "Intel/AMD 64bit"
 
-#: ../src/app/releasemanager.cpp:935
+#: ../src/app/releasemanager.cpp:969
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (64-bit)"
 msgstr "ISO obraz pro Intel, AMD a další kompatibilní PC (64-bit)"
 
-#: ../src/app/releasemanager.cpp:936
+#: ../src/app/releasemanager.cpp:970
 msgctxt "ReleaseArchitecture|"
 msgid "Intel/AMD 32bit"
 msgstr "Intel/AMD 32bit"
 
-#: ../src/app/releasemanager.cpp:936
+#: ../src/app/releasemanager.cpp:970
 msgctxt "ReleaseArchitecture|"
 msgid "ISO format image for Intel, AMD and other compatible PCs (32-bit)"
 msgstr "ISO obraz pro Intel, AMD a další kompatibilní PC (32-bit)"
 
-#: ../src/app/releasemanager.cpp:937
+#: ../src/app/releasemanager.cpp:971
 msgctxt "ReleaseArchitecture|"
 msgid "ARM v7"
 msgstr "ARM v7"
 
-#: ../src/app/releasemanager.cpp:937
+#: ../src/app/releasemanager.cpp:971
 msgctxt "ReleaseArchitecture|"
 msgid ""
 "LZMA-compressed raw image for ARM v7-A machines like the Raspberry Pi 2 and 3"
-msgstr ""
-"Surový obraz pro stroje s procesory ARM v7-A (například Raspberry Pi 2 a 3), "
-"komprimovaný pomocí LZMA"
+msgstr "Surový obraz pro stroje s procesory ARM v7-A (například Raspberry Pi 2 a 3), komprimovaný pomocí LZMA"
 
-#: ../src/app/releasemanager.cpp:938
+#: ../src/app/releasemanager.cpp:972
 msgctxt "ReleaseArchitecture|"
 msgid "AArch64"
 msgstr "AArch64"
 
-#: ../src/app/releasemanager.cpp:938
+#: ../src/app/releasemanager.cpp:972
 msgctxt "ReleaseArchitecture|"
 msgid "LZMA-compressed raw image for AArch64 machines"
 msgstr "LZMA - komprimovaný surový obraz pro AArch64"
 
-#: ../src/app/releasemanager.cpp:248
+#: ../src/app/releasemanager.cpp:267
 msgctxt "ReleaseListModel|"
 msgid "Custom image"
 msgstr "Vlastní obraz"
 
-#: ../src/app/releasemanager.cpp:259
+#: ../src/app/releasemanager.cpp:278
 msgctxt "ReleaseListModel|"
 msgid "Ro-ASD test image"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:91
+#: ../src/app/releasemanager.cpp:94
 msgctxt "ReleaseManager|"
-msgid ""
-"The list of Ro-ASD releases could not be loaded. Check your internet "
-"connection and try again."
+msgid "No Ro-ASD release list has been published yet. Try again later."
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:118
+#: ../src/app/releasemanager.cpp:96
 msgctxt "ReleaseManager|"
 msgid ""
-"The team test image could not be loaded. Check your internet connection and "
+"The list of Ro-ASD releases is not available right now. Try again later."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:101
+msgctxt "ReleaseManager|"
+msgid ""
+"The Ro-ASD release server cannot be reached right now. Your internet "
+"connection is working; try again later."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:102 ../src/app/releasemanager.cpp:139
+msgctxt "ReleaseManager|"
+msgid ""
+"The Ro-ASD servers could not be reached. Check your internet connection and "
 "try again."
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:722
+#: ../src/app/releasemanager.cpp:141
+msgctxt "ReleaseManager|"
+msgid "The team test image is not available right now. Try again later."
+msgstr ""
+
+#: ../src/app/releasemanager.cpp:741
 msgctxt "ReleaseVariant|"
 msgid ""
 "The downloaded image failed verification and was removed. Retry to download "
 "it again."
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:732
+#: ../src/app/releasemanager.cpp:751
 msgctxt "ReleaseVariant|"
 msgid "The downloaded image is corrupted"
 msgstr "Stažený obraz je poškozený"
 
-#: ../src/app/releasemanager.cpp:736
+#: ../src/app/releasemanager.cpp:755
 msgctxt "ReleaseVariant|"
 msgid "The downloaded file is not readable."
 msgstr "Není možné přečíst stažený soubor."
 
-#: ../src/app/releasemanager.cpp:746
+#: ../src/app/releasemanager.cpp:765
 msgctxt "ReleaseVariant|"
 msgid "Unable to rename the temporary file."
 msgstr "Nepovedlo se přejmenovat dočasný soubor."
 
-#: ../src/app/releasemanager.cpp:816
+#: ../src/app/releasemanager.cpp:848
 msgctxt "ReleaseVariant|"
 msgid ""
 "The Ro-ASD checksum list is unavailable. Go back to the release list and try "
 "again."
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:824
+#: ../src/app/releasemanager.cpp:856
 msgctxt "ReleaseVariant|"
 msgid ""
 "The Ro-ASD signature could not be verified. Make sure the GnuPG verifier is "
 "installed."
 msgstr ""
 
-#: ../src/app/releasemanager.h:350
+#: ../src/app/releasemanager.h:355
 msgctxt "ReleaseVariant|"
 msgid "Preparing"
 msgstr "Připravuje se"
 
-#: ../src/app/releasemanager.h:351
+#: ../src/app/releasemanager.h:356
 msgctxt "ReleaseVariant|"
 msgid "Downloading"
 msgstr "Stahuje se"
 
-#: ../src/app/releasemanager.h:352
+#: ../src/app/releasemanager.h:357
 msgctxt "ReleaseVariant|"
 msgid "Checking the download"
 msgstr "Ověřování stažených dat"
 
-#: ../src/app/releasemanager.h:353
+#: ../src/app/releasemanager.h:358
 msgctxt "ReleaseVariant|"
 msgid "Ready to write"
 msgstr "Připraveno k zápisu"
 
-#: ../src/app/releasemanager.h:354
+#: ../src/app/releasemanager.h:359
 msgctxt "ReleaseVariant|"
 msgid "Image file was saved to your downloads folder. Writing is not possible"
-msgstr ""
-"Soubor obrazu byl uložen do vaší složky stahování. Není možné zapisovat"
+msgstr "Soubor obrazu byl uložen do vaší složky stahování. Není možné zapisovat"
 
-#: ../src/app/releasemanager.h:355
+#: ../src/app/releasemanager.h:360
 msgctxt "ReleaseVariant|"
 msgid "Writing"
 msgstr "Zápis"
 
-#: ../src/app/releasemanager.h:356
+#: ../src/app/releasemanager.h:361
 msgctxt "ReleaseVariant|"
 msgid "Checking the written data"
 msgstr "Ověřování zapsaných dat"
 
-#: ../src/app/releasemanager.h:357
+#: ../src/app/releasemanager.h:362
 msgctxt "ReleaseVariant|"
 msgid "Finished!"
 msgstr "Dokončeno!"
 
-#: ../src/app/releasemanager.h:358
+#: ../src/app/releasemanager.h:363
 msgctxt "ReleaseVariant|"
 msgid "The written data is corrupted"
 msgstr "Zapsaná data jsou poškozená"
 
-#: ../src/app/releasemanager.h:359
+#: ../src/app/releasemanager.h:364
 msgctxt "ReleaseVariant|"
 msgid "Download failed"
 msgstr "Stahování se nezdařilo"
 
-#: ../src/app/releasemanager.h:360
+#: ../src/app/releasemanager.h:365
 msgctxt "ReleaseVariant|"
 msgid "Error"
 msgstr "Chyba"
 
-#: ../src/app/releasemanager.h:361
+#: ../src/app/releasemanager.h:366
 msgctxt "ReleaseVariant|"
 msgid "Download paused"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:473
+#: ../src/app/releasemanager.cpp:492
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "Ro-ASD %1"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:474
+#: ../src/app/releasemanager.cpp:493
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 · %2 · %3"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:487
+#: ../src/app/releasemanager.cpp:506
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Alpha"
 msgstr "%1 Alpha"
 
-#: ../src/app/releasemanager.cpp:489
+#: ../src/app/releasemanager.cpp:508
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Beta"
 msgstr "%1 Beta"
 
-#: ../src/app/releasemanager.cpp:491
+#: ../src/app/releasemanager.cpp:510
 #, qt-format
 msgctxt "ReleaseVersion|"
 msgid "%1 Release Candidate"
 msgstr "%1 kandidát na vydání"
 
-#: ../src/app/releasemanager.cpp:510
+#: ../src/app/releasemanager.cpp:529
 msgctxt "ReleaseVersion|"
 msgid "Stable"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:512
+#: ../src/app/releasemanager.cpp:531
 msgctxt "ReleaseVersion|"
 msgid "Beta"
 msgstr ""
 
-#: ../src/app/releasemanager.cpp:514
+#: ../src/app/releasemanager.cpp:533
 msgctxt "ReleaseVersion|"
 msgid "Team test"
 msgstr ""
@@ -935,72 +522,66 @@ msgctxt "RestoreJob|"
 msgid "Failed to format the partition to exFAT"
 msgstr "Nepodařilo se naformátovat oddíl na exFAT"
 
-#: ../src/app/qml/RestorePage.qml:39
+#: ../src/app/qml/Steps.qml:17
+msgctxt "Steps|"
+msgid "Write the drive"
+msgstr ""
+
+#: ../src/app/qml/Steps.qml:18
+msgctxt "Steps|"
+msgid "Ro-ASD was written to the drive and checked from start to end."
+msgstr ""
+
+#: ../src/app/qml/Steps.qml:18
+msgctxt "Steps|"
+msgid "Ro-ASD is downloaded, verified and written to your USB drive."
+msgstr ""
+
+#: ../src/app/qml/Steps.qml:21
+msgctxt "Steps|"
+msgid "Start from the drive"
+msgstr ""
+
+#: ../src/app/qml/Steps.qml:22
+msgctxt "Steps|"
+msgid ""
+"Plug it into the computer you want to install on and choose it in the boot "
+"menu at startup."
+msgstr ""
+
+#: ../src/app/qml/Steps.qml:25
+msgctxt "Steps|"
+msgid "Try it, then install"
+msgstr ""
+
+#: ../src/app/qml/Steps.qml:26
+msgctxt "Steps|"
+msgid ""
+"Ro-ASD runs from the drive and leaves your disk alone. If you like it, start "
+"the installation there."
+msgstr ""
+
+#: ../src/app/qml/TimeLeft.qml:20
+msgctxt "TimeLeft|"
+msgid "Calculating the remaining time…"
+msgstr ""
+
+#: ../src/app/qml/TimeLeft.qml:22
+msgctxt "TimeLeft|"
+msgid "Less than a minute left"
+msgstr ""
+
+#: ../src/app/qml/TimeLeft.qml:22
 #, qt-format
-msgctxt "RestorePage|"
-msgid "Restore Drive <b>%1</b>"
-msgstr "Obnovit Disk <b>%1</b>"
-
-#: ../src/app/qml/RestorePage.qml:39
-msgctxt "RestorePage|"
-msgid "Restore Drive"
-msgstr "Vrátit disk na původní kapacitu"
-
-#: ../src/app/qml/RestorePage.qml:48
-msgctxt "RestorePage|"
-msgid "Select a drive to restore"
-msgstr "Vyberte disk pro vrácení na původní kapacitu"
-
-#: ../src/app/qml/RestorePage.qml:70
-msgctxt "RestorePage|"
-msgid ""
-"<p align=\"justify\"> To reclaim all space available on the drive, it has to "
-"be restored to its factory settings. The live system and all saved data will "
-"be deleted.</p> <p align=\"justify\"> You don't need to restore the drive if "
-"you want to write another live system to it.</p> <p align=\"justify\"> Do "
-"you want to restore it to factory settings? </p>"
-msgstr ""
-"<p align=\"justify\"> Pro získání všeho volného místa na disku je potřeba "
-"jej obnovit do továrního nastavení. Živý systém a všechna uložená data budou "
-"smazána.</p> <p align=\"justify\"> Pokud chcete na disk zapsat jiný živý "
-"systém, tak disk obnovovat nemusíte.</p> <p align=\"justify\"> Chcete "
-"pokračovat? </p>"
-
-#: ../src/app/qml/RestorePage.qml:87
-msgctxt "RestorePage|"
-msgid ""
-"<p align=\"justify\">Please wait while Media Writer restores your portable "
-"drive.</p>"
+msgctxt "TimeLeft|"
+msgid "About %1 minutes left"
 msgstr ""
 
-#: ../src/app/qml/RestorePage.qml:103
-msgctxt "RestorePage|"
-msgid "Your drive was successfully restored!"
-msgstr "Váš disk byl úspěšně obnoven!"
-
-#: ../src/app/qml/RestorePage.qml:112
-msgctxt "RestorePage|"
-msgid ""
-"Unfortunately, an error occurred during the process. Please try restoring "
-"the drive using your system tools."
+#: ../src/app/qml/TimeLeft.qml:22
+#, qt-format
+msgctxt "TimeLeft|"
+msgid "About %1 hours left"
 msgstr ""
-"Bohužel, v průběhu obnovování nastala chyba.<br>Pokuste se prosím o obnovu "
-"pomocí nástrojů vašeho systému."
-
-#: ../src/app/qml/RestorePage.qml:122
-msgctxt "RestorePage|"
-msgid "Restoring finished"
-msgstr "Obnova dokončena"
-
-#: ../src/app/qml/RestorePage.qml:139
-msgctxt "RestorePage|"
-msgid "Finish"
-msgstr "Dokončit"
-
-#: ../src/app/qml/RestorePage.qml:139
-msgctxt "RestorePage|"
-msgid "Restore"
-msgstr "Obnovit"
 
 #: ../src/helper/linux/writejob.cpp:71 ../src/helper/win/writejob.cpp:520
 msgctxt "WriteJob|"
@@ -1133,21 +714,374 @@ msgctxt "WriteJob|"
 msgid "Couldn't seek to the beginning of the drive for verification"
 msgstr "Nebylo možné přejít na začátek jednotky pro ověření"
 
-#: ../src/app/main.cpp:70 ../src/app/qml/main.qml:136
-#: ../src/app/qml/main.qml:175
+#: ../src/app/qml/main.qml:31 ../src/app/main.cpp:70
 msgctxt "main|"
 msgid "Media Writer"
 msgstr ""
 
-#: ../src/app/qml/main.qml:155
+#: ../src/app/qml/main.qml:119 ../src/app/qml/main.qml:749
 msgctxt "main|"
-msgid "Select Drive"
-msgstr "Vybrat disk"
+msgid "Choose a file from your computer…"
+msgstr ""
 
-#: ../src/app/qml/main.qml:186
+#: ../src/app/qml/main.qml:143
+#, qt-format
 msgctxt "main|"
-msgid "Restore"
-msgstr "Obnovit"
+msgid "%1 GB"
+msgstr "%1 GB"
+
+#: ../src/app/qml/main.qml:167
+msgctxt "main|"
+msgid "Image files"
+msgstr "Soubory obrazů"
+
+#: ../src/app/qml/main.qml:167
+msgctxt "main|"
+msgid "All files (*)"
+msgstr "Všechny soubory (*)"
+
+#: ../src/app/qml/main.qml:381
+msgctxt "main|"
+msgid "Drop the file here."
+msgstr ""
+
+#: ../src/app/qml/main.qml:381
+msgctxt "main|"
+msgid "It will be written instead of a Ro-ASD release."
+msgstr ""
+
+#: ../src/app/qml/main.qml:384
+msgctxt "main|"
+msgid "Plug in a USB drive."
+msgstr ""
+
+#: ../src/app/qml/main.qml:384
+msgctxt "main|"
+msgid "It needs at least 4 GB, and nothing on it that you want to keep."
+msgstr ""
+
+#: ../src/app/qml/main.qml:386
+msgctxt "main|"
+msgid "The list of releases is missing."
+msgstr ""
+
+#: ../src/app/qml/main.qml:388
+msgctxt "main|"
+msgid "Nothing to download yet."
+msgstr ""
+
+#: ../src/app/qml/main.qml:388
+msgctxt "main|"
+msgid "No Ro-ASD release has been published yet. Try again later."
+msgstr ""
+
+#: ../src/app/qml/main.qml:391
+msgctxt "main|"
+msgid "The drive will be erased."
+msgstr ""
+
+#: ../src/app/qml/main.qml:391
+msgctxt "main|"
+msgid ""
+"This drive is unusually large. Make sure that it is not your external hard "
+"disk."
+msgstr ""
+
+#: ../src/app/qml/main.qml:391
+msgctxt "main|"
+msgid "Make sure that you have copies of the files on it."
+msgstr ""
+
+#: ../src/app/qml/main.qml:393 ../src/app/qml/main.qml:395
+#: ../src/app/qml/main.qml:400
+#, qt-format
+msgctxt "main|"
+msgid "%1 is on its way."
+msgstr ""
+
+#: ../src/app/qml/main.qml:393
+msgctxt "main|"
+msgid "You can go on using your computer in the meantime."
+msgstr ""
+
+#: ../src/app/qml/main.qml:395
+msgctxt "main|"
+msgid "The signature of the download is being checked."
+msgstr ""
+
+#: ../src/app/qml/main.qml:397
+msgctxt "main|"
+msgid "Waiting where you left off."
+msgstr ""
+
+#: ../src/app/qml/main.qml:397 ../src/app/qml/main.qml:442
+msgctxt "main|"
+msgid "The downloaded part is kept."
+msgstr ""
+
+#: ../src/app/qml/main.qml:400 ../src/app/qml/main.qml:408
+msgctxt "main|"
+msgid "Leave the drive plugged in until this is finished."
+msgstr ""
+
+#: ../src/app/qml/main.qml:402
+msgctxt "main|"
+msgid "Your drive is ready."
+msgstr ""
+
+#: ../src/app/qml/main.qml:402
+msgctxt "main|"
+msgid "The file was written and checked from start to end."
+msgstr ""
+
+#: ../src/app/qml/main.qml:402
+msgctxt "main|"
+msgid "Now go to the computer you want to install on."
+msgstr ""
+
+#: ../src/app/qml/main.qml:404
+msgctxt "main|"
+msgid "Writing did not finish."
+msgstr ""
+
+#: ../src/app/qml/main.qml:404
+msgctxt "main|"
+msgid "Try again with another drive."
+msgstr ""
+
+#: ../src/app/qml/main.qml:406
+msgctxt "main|"
+msgid "The download did not finish."
+msgstr ""
+
+#: ../src/app/qml/main.qml:408
+msgctxt "main|"
+msgid "The drive is being restored."
+msgstr ""
+
+#: ../src/app/qml/main.qml:410
+msgctxt "main|"
+msgid "The drive is back to normal."
+msgstr ""
+
+#: ../src/app/qml/main.qml:410
+msgctxt "main|"
+msgid "You can use it for your files again."
+msgstr ""
+
+#: ../src/app/qml/main.qml:412
+msgctxt "main|"
+msgid "Restoring did not work."
+msgstr ""
+
+#: ../src/app/qml/main.qml:412
+msgctxt "main|"
+msgid "Try restoring the drive with the tools of your system."
+msgstr ""
+
+#: ../src/app/qml/main.qml:414
+msgctxt "main|"
+msgid "Installing begins with a USB drive."
+msgstr ""
+
+#: ../src/app/qml/main.qml:414
+msgctxt "main|"
+msgid ""
+"Prepare it here, then try Ro-ASD on any computer and install it when you "
+"like it."
+msgstr ""
+
+#: ../src/app/qml/main.qml:419
+msgctxt "main|"
+msgid "Stop now?"
+msgstr ""
+
+#: ../src/app/qml/main.qml:419
+msgctxt "main|"
+msgid "The drive cannot be used until you restore it or write to it again."
+msgstr ""
+
+#: ../src/app/qml/main.qml:422
+msgctxt "main|"
+msgid "Everything on it will be deleted. This cannot be undone."
+msgstr ""
+
+#: ../src/app/qml/main.qml:424
+msgctxt "main|"
+msgid ""
+"Ro-ASD and all other data on it will be deleted, and the full capacity "
+"becomes available again."
+msgstr ""
+
+#: ../src/app/qml/main.qml:426
+msgctxt "main|"
+msgid "Reconnecting"
+msgstr ""
+
+#: ../src/app/qml/main.qml:426
+msgctxt "main|"
+msgid "The connection was lost. The download goes on by itself."
+msgstr ""
+
+#: ../src/app/qml/main.qml:426
+msgctxt "main|"
+msgid "Downloading"
+msgstr "Stahuje se"
+
+#: ../src/app/qml/main.qml:428
+msgctxt "main|"
+msgid "Download paused"
+msgstr ""
+
+#: ../src/app/qml/main.qml:430
+msgctxt "main|"
+msgid "Checking the download"
+msgstr "Ověřování stažených dat"
+
+#: ../src/app/qml/main.qml:432
+msgctxt "main|"
+msgid "Writing to the drive"
+msgstr ""
+
+#: ../src/app/qml/main.qml:434
+msgctxt "main|"
+msgid "Checking the written data"
+msgstr "Ověřování zapsaných dat"
+
+#: ../src/app/qml/main.qml:436
+msgctxt "main|"
+msgid "Restoring"
+msgstr ""
+
+#: ../src/app/qml/main.qml:440
+msgctxt "main|"
+msgid "The drive was unplugged."
+msgstr ""
+
+#: ../src/app/qml/main.qml:451
+msgctxt "main|"
+msgid "Stop"
+msgstr ""
+
+#: ../src/app/qml/main.qml:451
+msgctxt "main|"
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: ../src/app/qml/main.qml:454 ../src/app/qml/main.qml:456
+#: ../src/app/qml/main.qml:458 ../src/app/qml/main.qml:460
+#: ../src/app/qml/main.qml:462 ../src/app/qml/main.qml:465
+msgctxt "main|"
+msgid "Cancel"
+msgstr "Storno"
+
+#: ../src/app/qml/main.qml:454
+msgctxt "main|"
+msgid "Erase and write"
+msgstr ""
+
+#: ../src/app/qml/main.qml:456
+msgctxt "main|"
+msgid "Erase and restore"
+msgstr ""
+
+#: ../src/app/qml/main.qml:458
+msgctxt "main|"
+msgid "Pause"
+msgstr ""
+
+#: ../src/app/qml/main.qml:460
+msgctxt "main|"
+msgid "Resume"
+msgstr ""
+
+#: ../src/app/qml/main.qml:467
+msgctxt "main|"
+msgid "Write another drive"
+msgstr ""
+
+#: ../src/app/qml/main.qml:467 ../src/app/qml/main.qml:474
+msgctxt "main|"
+msgid "Finish"
+msgstr "Dokončit"
+
+#: ../src/app/qml/main.qml:469 ../src/app/qml/main.qml:471
+msgctxt "main|"
+msgid "Back"
+msgstr ""
+
+#: ../src/app/qml/main.qml:469 ../src/app/qml/main.qml:471
+#: ../src/app/qml/main.qml:665
+msgctxt "main|"
+msgid "Try again"
+msgstr ""
+
+#: ../src/app/qml/main.qml:562
+msgctxt "main|"
+msgid "More"
+msgstr ""
+
+#: ../src/app/qml/main.qml:604 ../src/app/qml/main.qml:618
+msgctxt "main|"
+msgid "Release"
+msgstr ""
+
+#: ../src/app/qml/main.qml:617
+msgctxt "main|"
+msgid "Loading…"
+msgstr ""
+
+#: ../src/app/qml/main.qml:617
+msgctxt "main|"
+msgid "Choose a file…"
+msgstr ""
+
+#: ../src/app/qml/main.qml:637 ../src/app/qml/main.qml:652
+msgctxt "main|"
+msgid "USB drive"
+msgstr ""
+
+#: ../src/app/qml/main.qml:651
+msgctxt "main|"
+msgid "Waiting for a drive"
+msgstr ""
+
+#: ../src/app/qml/main.qml:651
+msgctxt "main|"
+msgid "Select a drive"
+msgstr ""
+
+#: ../src/app/qml/main.qml:665
+msgctxt "main|"
+msgid "Write"
+msgstr "Zapsat"
+
+#: ../src/app/qml/main.qml:665
+msgctxt "main|"
+msgid "Download and write"
+msgstr ""
+
+#: ../src/app/qml/main.qml:684
+#, qt-format
+msgctxt "main|"
+msgid "%1%"
+msgstr ""
+
+#: ../src/app/qml/main.qml:754
+msgctxt "main|"
+msgid "Delete download after writing"
+msgstr "Smazat stažený obraz po dokončení zápisu"
+
+#: ../src/app/qml/main.qml:763
+#, qt-format
+msgctxt "main|"
+msgid "Restore %1…"
+msgstr ""
+
+#: ../src/app/qml/main.qml:772
+msgctxt "main|"
+msgid "About"
+msgstr "O aplikaci"
 
 #. (itstool) path: component/id
 #: ../src/app/data/org.roasd.MediaWriter.metainfo.xml.in:4

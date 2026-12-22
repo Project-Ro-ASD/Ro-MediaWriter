@@ -24,7 +24,7 @@ import QtQuick.Layouts
 ModalDialog {
     id: aboutDialog
     width: Math.max(420, units.gridUnit * 22)
-    height: Math.max(240, units.gridUnit * 12)
+    height: Math.max(240, units.gridUnit * 17)
     closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
 
     contentItem: ColumnLayout {
@@ -35,6 +35,13 @@ ModalDialog {
             leftPadding: units.gridUnit
             rightPadding: units.gridUnit
             spacing: units.gridUnit
+
+            Image {
+                source: "qrc:/brandLogo"
+                sourceSize.height: units.gridUnit * 4
+                height: units.gridUnit * 4
+                fillMode: Image.PreserveAspectFit
+            }
 
             Heading {
                 text: qsTr("About Media Writer")

@@ -11,7 +11,7 @@ Version:        1.0.2
 Release:        1%{?dist}
 Summary:        Write Ro-ASD images to USB drives
 
-# The app icon and the in-app logo are the Ro-ASD logo from Ro-Theme (CC-BY-SA-4.0).
+# The app icon, the in-app logo and the picture behind the window come from Ro-Theme (CC-BY-SA-4.0).
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
 URL:            https://github.com/Project-Ro-ASD/Ro-MediaWriter
 # git archive --prefix=ro-mediawriter-%%{version}/ v%%{version}
