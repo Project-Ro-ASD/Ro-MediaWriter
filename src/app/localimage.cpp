@@ -14,9 +14,11 @@ LocalImage LocalImage::read(const QString &path)
     if (!file.seek(32768))
         return image;
     const QByteArray volume = file.read(2048);
+    const QByteArray bootRecord = file.read(2048);
     if (volume.size() < 72 || volume.mid(1, 5) != "CD001")
         return image; // compressed or not a disc image: nothing is known about it
     image.roAsd = volume.mid(40, 32).startsWith("Ro-ASD");
     image.startsFromUsb = start.endsWith(QByteArrayLiteral("\x55\xaa"));
+    image.windows = volume.mid(318, 128).startsWith("MICROSOFT CORPORATION") && bootRecord.mid(1, 5) == "CD001" && bootRecord.mid(7, 32).startsWith("EL TORITO SPECIFICATION");
     return image;
 }

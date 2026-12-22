@@ -87,6 +87,7 @@ class ReleaseManager : public QSortFilterProxyModel
     // What is known about the local file, see LocalImage
     Q_PROPERTY(bool localFileIsRoAsd READ localFileIsRoAsd NOTIFY localFileChanged)
     Q_PROPERTY(bool localFileStartsFromUsb READ localFileStartsFromUsb NOTIFY localFileChanged)
+    Q_PROPERTY(bool localFileIsWindows READ localFileIsWindows NOTIFY localFileChanged)
 public:
     enum Row { OfficialRow = 0, LocalRow = 1, TestingRow = 2 };
 
@@ -106,6 +107,7 @@ public:
     ReleaseVariant *localFile() const;
     bool localFileIsRoAsd() const;
     bool localFileStartsFromUsb() const;
+    bool localFileIsWindows() const;
 
     Release *selected() const;
     int selectedIndex() const;

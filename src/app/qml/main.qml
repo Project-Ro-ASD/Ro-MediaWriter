@@ -349,7 +349,8 @@ T.ApplicationWindow {
             return [qsTr("Drop the file here."), qsTr("It will be written instead of a Ro-ASD release.")]
         switch (phase) {
         case "unusable":
-            return [qsTr("This file needs a different tool."), qsTr("Media Writer cannot prepare a drive from this kind of file. If you want to install Windows, Microsoft's Media Creation Tool does that for you.")]
+            return releases.localFileIsWindows ? [qsTr("This is a Windows installation file."), qsTr("Media Writer cannot prepare a drive for Windows. Microsoft's Media Creation Tool does that for you.")]
+                                               : [qsTr("This file does not start from a USB drive."), qsTr("Computers cannot start from a drive that is prepared with it. You can choose another file.")]
         case "nodrive":
             return [qsTr("Plug in a USB drive."), qsTr("It needs at least 4 GB, and nothing on it that you want to keep.")]
         case "offline":
@@ -642,8 +643,15 @@ T.ApplicationWindow {
                     model: mainWindow.choices
                     textRole: "text"
                     currentIndex: mainWindow.choiceIndex
-                    displayText: currentIndex >= 0 ? currentText : releases.beingUpdated ? qsTr("Loading…") : releases.catalogError ? qsTr("List not available") : qsTr("Choose a file…")
+                    displayText: mainWindow.choice ? mainWindow.choice.text : releases.beingUpdated ? qsTr("Loading…") : releases.catalogError ? qsTr("List not available") : qsTr("Choose a file…")
                     Accessible.name: qsTr("Release")
+                    // the box goes back to its first entry when the list changes
+                    onCurrentIndexChanged: Qt.callLater(follow)
+                    onModelChanged: Qt.callLater(follow)
+                    function follow() {
+                        if (currentIndex !== mainWindow.choiceIndex)
+                            currentIndex = Qt.binding(() => mainWindow.choiceIndex)
+                    }
                     onActivated: index => {
                         const picked = mainWindow.choices[index]
                         if (picked.kind === "local")

@@ -10,6 +10,8 @@ struct LocalImage {
     // False for a disc image without a boot record: it starts from a DVD, but not from a USB drive it
     // is copied to. The installation images of Windows are like that.
     bool startsFromUsb = true;
+    // An installation image of Windows: a disc from Microsoft that a computer can start from.
+    bool windows = false;
 
     static LocalImage read(const QString &path);
 };

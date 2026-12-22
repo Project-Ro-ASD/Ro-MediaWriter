@@ -190,6 +190,11 @@ bool ReleaseManager::localFileStartsFromUsb() const
     return m_localImage.startsFromUsb;
 }
 
+bool ReleaseManager::localFileIsWindows() const
+{
+    return m_localImage.windows;
+}
+
 Release *ReleaseManager::selected() const
 {
     if (m_selectedIndex >= 0 && m_selectedIndex < m_sourceModel->rowCount())

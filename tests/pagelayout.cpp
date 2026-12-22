@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QFileInfo>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
 #include <QQmlContext>
@@ -67,6 +68,7 @@ QtObject {
         property var localFile: ({ iso: "" })
         property bool localFileIsRoAsd: false
         property bool localFileStartsFromUsb: true
+        property bool localFileIsWindows: false
         property int selectedIndex: 0
         property bool teamTesting: false
         property bool beingUpdated: false
@@ -300,6 +302,7 @@ const State states[]{
     {"otherWrite", true, 5, nullptr},
     {"otherDone", true, 7, nullptr},
     {"unusable", false, 0, nullptr},
+    {"windows", false, 0, nullptr},
 };
 }
 
@@ -389,10 +392,12 @@ int main(int argc, char *argv[])
                     const QByteArray name(state.name);
                     for (const char *flag : {"asking", "cancelling", "restoring", "running"})
                         window->setProperty(flag, false);
-                    const bool other = name.startsWith("other") || name == "unusable";
+                    const bool other = name.startsWith("other") || name == "unusable" || name == "windows";
+                    const char *image = name == "windows" ? "/home/user/Windows11.iso" : name == "unusable" ? "/home/user/backup-2019.iso" : "/home/user/debian-live-13.2.0-amd64-kde.iso";
                     mock->setProperty("plugged", name != "nodrive");
-                    releases->setProperty("localFileStartsFromUsb", name != "unusable");
-                    releases->setProperty("localFile", QVariantMap{{"iso", other ? "/home/user/debian-live-13.2.0-amd64-kde.iso" : ""}});
+                    releases->setProperty("localFileStartsFromUsb", name != "unusable" && name != "windows");
+                    releases->setProperty("localFileIsWindows", name == "windows");
+                    releases->setProperty("localFile", QVariantMap{{"iso", other ? image : ""}});
                     window->setProperty("choiceKey", other ? "local" : "");
                     releases->setProperty("available", name != "offline");
                     releases->setProperty("catalogError",
@@ -401,19 +406,26 @@ int main(int argc, char *argv[])
                     variant->setProperty("reconnecting", name == "reconnecting");
                     variant->setProperty("errorString", name.endsWith("ailed") ? QCoreApplication::translate("WriteJob", "The data read back from the drive does not match the image. Your drive is probably damaged.") : QString());
                     window->setProperty("withDownload", true);
-                    window->setProperty("target", name == "choose" || name == "otherChoose" || name == "unusable" || name == "nodrive" || name == "offline" ? QVariant::fromValue<QObject *>(nullptr) : mock->property("drive"));
+                    window->setProperty("target",
+                                        name == "choose" || name == "otherChoose" || name == "unusable" || name == "windows" || name == "nodrive" || name == "offline" ? QVariant::fromValue<QObject *>(nullptr) : mock->property("drive"));
                     window->setProperty("running", state.running);
                     if (state.flag)
                         window->setProperty(state.flag, true);
                     const QString expected = name == "reconnecting" ? QStringLiteral("download")
                         : name == "stop" || name == "otherWrite"    ? QStringLiteral("write")
                         : name == "otherDone"                       ? QStringLiteral("done")
+                        : name == "windows"                         ? QStringLiteral("unusable")
                         : name == "otherChoose"                     ? QStringLiteral("choose")
                                                                     : QString::fromLatin1(name);
                     app.processEvents();
                     app.processEvents();
                     if (window->property("phase").toString() != expected) {
                         qWarning("%s: the window is in state %s", state.name, qPrintable(window->property("phase").toString()));
+                        ++failures;
+                    }
+                    const QObject *box = window->findChild<QObject *>("sourceBox");
+                    if (other && (!box->property("displayText").toString().contains(QFileInfo(QLatin1String(image)).fileName()) || box->property("currentIndex") != window->property("choiceIndex"))) {
+                        qWarning("%s: the box shows \"%s\" instead of the chosen file", state.name, qPrintable(box->property("displayText").toString()));
                         ++failures;
                     }
                     failures += check(window, language + ", " + QLatin1String(name) + (round ? ", small" : ""));
