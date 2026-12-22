@@ -15,7 +15,7 @@ import sys
 
 OUTPUT = pathlib.Path(__file__).resolve().parent.parent / "src/app/data/theme/ro-colors.json"
 KEYS = ("bg", "bgAlt", "surface", "border", "controlBorder", "text", "textSecondary", "disabled",
-        "accent", "selectionText", "link", "visited")
+        "accent", "selectionText", "link", "visited", "positive", "negative")
 
 
 def build(theme: pathlib.Path) -> str:

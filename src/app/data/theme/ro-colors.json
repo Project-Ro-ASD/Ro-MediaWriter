@@ -1,6 +1,6 @@
 {
   "source": "Project-Ro-ASD/Ro-Theme core/tokens",
-  "version": "2.3.1",
+  "version": "2.3.3",
   "light": {
     "bg": "#F3F3F5",
     "bgAlt": "#E7E8EB",
@@ -13,7 +13,9 @@
     "accent": "#3059A6",
     "selectionText": "#FFFFFF",
     "link": "#3059A6",
-    "visited": "#6B4FBB"
+    "visited": "#6B4FBB",
+    "positive": "#1E7643",
+    "negative": "#B3261E"
   },
   "dark": {
     "bg": "#1E1F21",
@@ -27,6 +29,8 @@
     "accent": "#7DA2E8",
     "selectionText": "#0F1A33",
     "link": "#7DA2E8",
-    "visited": "#B39DFF"
+    "visited": "#B39DFF",
+    "positive": "#6CCB8A",
+    "negative": "#FF8A80"
   }
 }
