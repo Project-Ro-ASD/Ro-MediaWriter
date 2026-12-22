@@ -781,6 +781,19 @@ void ReleaseVariant::onFileDownloaded(const QString &path, const QString &hash)
     }
 }
 
+void ReleaseVariant::onDownloadInterrupted(bool interrupted)
+{
+    if (m_reconnecting != interrupted) {
+        m_reconnecting = interrupted;
+        Q_EMIT reconnectingChanged();
+    }
+}
+
+bool ReleaseVariant::reconnecting() const
+{
+    return m_reconnecting;
+}
+
 void ReleaseVariant::onDownloadError(const QString &message)
 {
     setErrorString(message);
@@ -933,6 +946,8 @@ void ReleaseVariant::setStatus(Status s)
 {
     if (m_status != s) {
         m_status = s;
+        if (s != DOWNLOADING)
+            onDownloadInterrupted(false);
         Q_EMIT statusChanged();
     }
 }

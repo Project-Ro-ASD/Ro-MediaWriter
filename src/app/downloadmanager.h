@@ -83,6 +83,11 @@ public:
         Q_UNUSED(text)
     }
     virtual void onDownloadError(const QString &message) = 0;
+    // The connection was lost and is tried again (true), or data arrives again (false).
+    virtual void onDownloadInterrupted(bool interrupted)
+    {
+        Q_UNUSED(interrupted)
+    }
 };
 
 /**
@@ -105,6 +110,10 @@ public:
 
     bool hasCatchedUp();
 
+    // Seconds to wait before each new attempt after the connection was lost. The attempts start
+    // over whenever data has arrived, so a long download survives any number of short breaks.
+    static inline QList<double> retryDelays{2, 4, 8, 15, 30};
+
 private slots:
     void start();
     void catchUp();
@@ -115,8 +124,14 @@ private slots:
     void onFinished();
     void onDownloadProgress(qint64 bytesReceived, qint64 bytesTotal);
     void onTimedOut();
+    void reconnect();
 
 private:
+    // Drops the broken connection and schedules another one; false when all attempts are used up.
+    bool retryLater();
+
+    int m_retries{0};
+    QTimer m_retryTimer{};
     qint64 m_previousSize{0};
     qint64 m_bytesDownloaded{0};
     QNetworkReply *m_reply{nullptr};
@@ -151,7 +166,8 @@ public:
 
     QString downloadFile(DownloadReceiver *receiver, const QUrl &url, const QString &folder = dir(), Progress *progress = nullptr);
 
-    QNetworkReply *tryAnotherMirror();
+    // Requests the current download, from where its file ends.
+    QNetworkReply *requestCurrent();
 
     Q_INVOKABLE void cancel();
     Q_INVOKABLE bool isDownloaded(const QUrl &url) const;
@@ -161,7 +177,7 @@ private:
     static DownloadManager *_self;
 
     Download *m_current{nullptr};
-    QStringList m_mirrorCache{};
+    QUrl m_url;
 
     QNetworkAccessManager m_manager;
 };

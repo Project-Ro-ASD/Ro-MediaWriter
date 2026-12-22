@@ -23,31 +23,14 @@ QtObject {
     id: units
     
     property double gridUnit: fontMetrics.boundingRect.height
+    // the user's font size; larger texts are multiples of it
+    readonly property double basePointSize: Qt.application.font.pointSize > 0 ? Qt.application.font.pointSize : 10
     property list<QtObject> children: [
         TextMetrics {
             id: fontMetrics
             text: "M"
         }
     ]
-    
-    enum MainSelect {
-        Download,
-        Write,
-        Restore
-    }
-    
-    enum Page {
-        MainPage,
-        DrivePage,
-        DownloadPage,
-        RestorePage
-    }
-    
-    enum Source {
-        Product,
-        Local,
-        Other
-    }
     
     enum DownloadStatus {
         Preparing,

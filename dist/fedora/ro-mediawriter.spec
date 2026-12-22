@@ -7,11 +7,11 @@
 # replace it and both can be installed side by side. Never Provides/Obsoletes mediawriter.
 
 Name:           ro-mediawriter
-Version:        1.0.2
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        Write Ro-ASD images to USB drives
 
-# The app icon and the in-app logo are the Ro-ASD logo from Ro-Theme (CC-BY-SA-4.0).
+# The app icon, the in-app logo and the picture behind the window come from Ro-Theme (CC-BY-SA-4.0).
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
 URL:            https://github.com/Project-Ro-ASD/Ro-MediaWriter
 # git archive --prefix=ro-mediawriter-%%{version}/ v%%{version}
@@ -77,6 +77,11 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.roasd.Medi
 %{_datadir}/icons/hicolor/*/apps/org.roasd.MediaWriter.png
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.1.0-1
+- New single-screen design: version, USB drive and one button
+- Resume an interrupted download on its own; show the time left
+- A partly downloaded file is no longer taken as complete
+
 * Tue Dec 22 2026 Ro-ASD <ro-asd@users.noreply.github.com> - 1.0.2-1
 - Keep the page buttons visible with a long USB drive name
 - Tell a missing release list or server from a missing internet connection

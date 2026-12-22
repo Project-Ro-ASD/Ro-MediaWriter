@@ -22,7 +22,7 @@ On Linux the main program is installed as `$PREFIX/bin/ro-mediawriter` and its h
 
 On Ro-ASD the app follows the system: Ro-Style draws the controls and the Ro colour scheme gives the colours. On Windows and other desktops it uses Qt's Fusion style with the Ro palette, light or dark as the system prefers. That palette is a copy of the Ro-Theme colour tokens in [`src/app/data/theme/ro-colors.json`](src/app/data/theme/ro-colors.json); update it with `tools/sync-ro-colors.py --theme <Ro-Theme checkout>` (pull requests check that it is in sync). `RO_MEDIAWRITER_THEME=ro` or `=system` forces one of the two for testing.
 
-The app icon and logo are the Ro-ASD logo from Ro-Theme (CC-BY-SA-4.0).
+The app icon and logo are the Ro-ASD logo from Ro-Theme, and the picture behind the window is its wallpaper Ro Kumul 2 (`src/app/data/backdrop`), both CC-BY-SA-4.0. The waving edge that colours the picture while a drive is written is a shader; after changing `src/app/shaders/wave.frag` run `tools/build-shaders.sh`, which writes the compiled `.qsb` file next to it.
 
 ## Releases
 

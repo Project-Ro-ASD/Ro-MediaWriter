@@ -3,6 +3,7 @@
 
 #include "utilities.h"
 
+#include <QApplication>
 #include <QColor>
 #include <QEvent>
 #include <QFile>
@@ -11,6 +12,7 @@
 #include <QJsonObject>
 #include <QPalette>
 #include <QQuickStyle>
+#include <QStyle>
 #include <QStyleHints>
 
 namespace
@@ -170,6 +172,36 @@ bool RoTheme::eventFilter(QObject *watched, QEvent *event)
         Q_EMIT colorsChanged();
     }
     return QObject::eventFilter(watched, event);
+}
+
+bool RoTheme::dark() const
+{
+    return m_colors.value(QStringLiteral("window")).value<QColor>().lightnessF() < 0.5;
+}
+
+QColor RoTheme::token(const char *name) const
+{
+    QFile file(QStringLiteral(":/theme/ro-colors.json"));
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    const QJsonObject all = QJsonDocument::fromJson(file.readAll()).object();
+    return QColor::fromString(all[dark() ? QLatin1String("dark") : QLatin1String("light")][QLatin1String(name)].toString());
+}
+
+QColor RoTheme::positive() const
+{
+    return token("positive");
+}
+
+QColor RoTheme::negative() const
+{
+    return token("negative");
+}
+
+bool RoTheme::animated() const
+{
+    const QStyle *style = QApplication::style();
+    return !style || style->styleHint(QStyle::SH_Widget_Animation_Duration) > 0;
 }
 
 bool RoTheme::active() const
