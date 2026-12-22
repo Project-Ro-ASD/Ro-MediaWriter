@@ -28,6 +28,15 @@ The app icon and logo are the Ro-ASD logo from Ro-Theme, and the picture behind 
 
 `VERSION` holds the version. A `vX.Y.Z` tag on `main` runs [`release.yml`](.github/workflows/release.yml), which publishes the Fedora 44 RPM, its SRPM, `SHA256SUMS`, the component manifest and attestations for the Ro-ASD package repository. The same release carries the Windows installer and portable zip, built and tried out by [`windows.yml`](.github/workflows/windows.yml), with their own `SHA256SUMS-windows`. The latest installer is always at `https://github.com/Project-Ro-ASD/Ro-MediaWriter/releases/latest/download/RoASD-MediaWriter-win64.exe`.
 
+## Code signing policy
+
+The Windows files are not signed yet. We are applying to [SignPath Foundation](https://signpath.org/), which signs open source projects free of charge. From the first signed release on: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **What is signed:** only the app, its drive helper and the installer, built from this repository by [`windows.yml`](.github/workflows/windows.yml).
+- **Committers and reviewers:** [members of Project-Ro-ASD](https://github.com/orgs/Project-Ro-ASD/people). A member reviews every change that comes from somebody else before it is merged.
+- **Approvers:** the `release-engineering` team of Project-Ro-ASD. One of its members approves each signing request by hand.
+- **Privacy:** the app contacts other systems only to look up, download and verify images. [PRIVACY.md](PRIVACY.md) says what it sends.
+
 ## Troubleshooting
 
 If something goes wrong, please open an issue and attach the log: start the app with `ro-mediawriter --logging` (Linux) or `ro-mediawriter.exe --logging` (Windows), then take `RoASDMediaWriter.log` from your Documents folder. It contains no personal data, only information about your system and the events of the session.
