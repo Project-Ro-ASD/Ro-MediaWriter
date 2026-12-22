@@ -21,14 +21,15 @@
 #include <QApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickStyle>
 #include <QStyleHints>
 #include <QTranslator>
 
+#include "appearance.h"
 #include "crashhandler.h"
 #include "drivemanager.h"
 #include "portalfiledialog.h"
 #include "releasemanager.h"
-#include "rotheme.h"
 
 int main(int argc, char **argv)
 {
@@ -56,7 +57,8 @@ int main(int argc, char **argv)
 
     mDebug() << "Application constructed";
 
-    auto *roTheme = new RoTheme(app);
+    // Only for what the application does not draw itself, like a file dialog without a system one.
+    QQuickStyle::setStyle(QStringLiteral("Fusion"));
 
     QTranslator translator;
     QLocale locale(QLocale::system().language(), QLocale::system().script(), QLocale::system().territory());
@@ -80,7 +82,7 @@ int main(int argc, char **argv)
     engine.rootContext()->setContextProperty("portalFileDialog", new PortalFileDialog(&app));
     engine.rootContext()->setContextProperty("mediawriterVersion", MEDIAWRITER_VERSION);
     engine.rootContext()->setContextProperty("releases", new ReleaseManager());
-    engine.rootContext()->setContextProperty("roTheme", roTheme);
+    engine.rootContext()->setContextProperty("appearance", new Appearance(&app));
 
     mDebug() << "Loading the QML source code";
 

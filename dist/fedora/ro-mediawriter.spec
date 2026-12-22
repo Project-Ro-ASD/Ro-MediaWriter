@@ -41,8 +41,9 @@ Requires:       qt6-qtsvg%{?_isa}
 Requires:       polkit
 Requires:       udisks2
 Requires:       hicolor-icon-theme
-# On Ro-ASD the controls are drawn by the system style (Ro-Style) through the KDE QML style
-Recommends:     kf6-qqc2-desktop-style
+# The fonts of the design; without them the system font is used
+Recommends:     google-noto-sans-vf-fonts
+Recommends:     rsms-inter-fonts
 # signed SHA256SUMS of Ro-ASD images are checked with gpgv
 Requires:       /usr/bin/gpgv
 

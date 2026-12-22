@@ -65,6 +65,8 @@ QtObject {
         property var testing: ({ versions: [], versionIndex: 0 })
         property var variant: mocks.variant
         property var localFile: ({ iso: "" })
+        property bool localFileIsRoAsd: false
+        property bool localFileStartsFromUsb: true
         property int selectedIndex: 0
         property bool teamTesting: false
         property bool beingUpdated: false
@@ -82,32 +84,6 @@ QtObject {
     }
 }
 )";
-
-QVariantMap theme(bool dark)
-{
-    const auto c = [dark](const char *light, const char *night) {
-        return QColor::fromString(QLatin1String(dark ? night : light));
-    };
-    QVariantMap colors;
-    for (const char *role : {"window", "light"})
-        colors.insert(role, c("#F3F3F5", "#1E1F21"));
-    for (const char *role : {"base", "toolTipBase", "brightText"})
-        colors.insert(role, c("#FFFFFF", "#2B2D2F"));
-    for (const char *role : {"alternateBase", "button", "midlight"})
-        colors.insert(role, c("#E7E8EB", "#37393C"));
-    for (const char *role : {"windowText", "text", "buttonText", "toolTipText"})
-        colors.insert(role, c("#2B2D2F", "#EDEEF0"));
-    for (const char *role : {"highlight", "accent", "link", "linkVisited"})
-        colors.insert(role, c("#3059A6", "#7DA2E8"));
-    colors.insert("highlightedText", c("#FFFFFF", "#0F1A33"));
-    colors.insert("placeholderText", c("#5D5F65", "#B4B5B9"));
-    for (const char *role : {"mid", "dark", "shadow"})
-        colors.insert(role, c("#C8C9CD", "#4B4D52"));
-    QVariantMap disabled;
-    for (const char *role : {"windowText", "text", "buttonText", "placeholderText", "highlight"})
-        disabled.insert(role, c("#9E9FA4", "#707276"));
-    return {{"active", true}, {"dark", dark}, {"animated", false}, {"positive", c("#1E7643", "#6CCB8A")}, {"negative", c("#B3261E", "#FF8A80")}, {"colors", colors}, {"disabledColors", disabled}};
-}
 
 void collect(QQuickItem *root, QList<QQuickItem *> &buttons, QHash<QString, QQuickItem *> &named)
 {
@@ -127,8 +103,19 @@ QRectF box(const QQuickItem *item)
     return item->mapRectToScene(QRectF(0, 0, item->width(), item->height()));
 }
 
+// Lays out everything now instead of with the next frame.
+void polish(QQuickItem *item)
+{
+    const auto children = item->childItems();
+    for (QQuickItem *child : children)
+        polish(child);
+    item->ensurePolished();
+}
+
 int check(QQuickWindow *window, const QString &what)
 {
+    for (int pass = 0; pass < 3; ++pass)
+        polish(window->contentItem());
     int failures = 0;
     const auto fail = [&](const QString &why) {
         qWarning("%s: %s (window %dx%d)", qPrintable(what), qPrintable(why), window->width(), window->height());
@@ -201,7 +188,7 @@ void checkFlow(QQuickWindow *window, QObject *mock)
 
     press(window, "Download and write");
     expect("ask", "", "Nothing may be written before the erasing is confirmed");
-    press(window, "Cancel");
+    press(window, "Do not erase");
     expect("choose", "", "Declining leaves the drive alone");
 
     press(window, "Download and write");
@@ -242,7 +229,7 @@ void checkFlow(QQuickWindow *window, QObject *mock)
     status(10);
     press(window, "Try again");
     expect("ask", "", "Another attempt to write asks again");
-    press(window, "Cancel");
+    press(window, "Do not erase");
 
     press(window, "Download and write");
     press(window, "Erase and write");
@@ -252,12 +239,23 @@ void checkFlow(QQuickWindow *window, QObject *mock)
     press(window, "Finish");
     expect("choose", "", "Finish leads back to the choice");
 
+    QObject *releases = mock->property("releases").value<QObject *>();
+    releases->setProperty("localFile", QVariantMap{{"iso", "/home/user/windows.iso"}});
+    releases->setProperty("localFileStartsFromUsb", false);
+    window->setProperty("choiceKey", "local");
+    expect("unusable", "", "An image that cannot start is recognised");
+    QMetaObject::invokeMethod(window, "ask");
+    expect("unusable", "", "No drive is erased for it");
+    window->setProperty("choiceKey", "");
+    releases->setProperty("localFileStartsFromUsb", true);
+    expect("choose", "", "Another choice is possible at once");
+
     const auto askRestore = [&] {
         QMetaObject::invokeMethod(window, "askRestore", Q_ARG(QVariant, QVariant::fromValue(drive)));
     };
     askRestore();
     expect("restoreAsk", "", "Nothing may be restored before it is confirmed");
-    press(window, "Cancel");
+    press(window, "Do not erase");
     expect("choose", "", "Declining leaves the drive alone");
     askRestore();
     press(window, "Erase and restore");
@@ -297,6 +295,11 @@ const State states[]{
     {"downloadFailed", true, 9, nullptr},
     {"failed", true, 10, nullptr},
     {"restoreAsk", false, 0, "restoring"},
+    // an image that is not Ro-ASD
+    {"otherChoose", false, 0, nullptr},
+    {"otherWrite", true, 5, nullptr},
+    {"otherDone", true, 7, nullptr},
+    {"unusable", false, 0, nullptr},
 };
 }
 
@@ -338,7 +341,7 @@ int main(int argc, char *argv[])
             for (const char *name : {"drives", "releases", "downloadManager"})
                 engine.rootContext()->setContextProperty(name, mock->property(name).value<QObject *>());
             engine.rootContext()->setContextProperty("portalFileDialog", mock->property("portal").value<QObject *>());
-            engine.rootContext()->setContextProperty("roTheme", theme(dark));
+            engine.rootContext()->setContextProperty("appearance", QVariantMap{{"dark", dark}, {"animated", false}});
             engine.rootContext()->setContextProperty("mediawriterVersion", "test");
             engine.load(QUrl(QStringLiteral("qrc:/qml/main.qml")));
             auto *window = engine.rootObjects().isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
@@ -386,7 +389,11 @@ int main(int argc, char *argv[])
                     const QByteArray name(state.name);
                     for (const char *flag : {"asking", "cancelling", "restoring", "running"})
                         window->setProperty(flag, false);
+                    const bool other = name.startsWith("other") || name == "unusable";
                     mock->setProperty("plugged", name != "nodrive");
+                    releases->setProperty("localFileStartsFromUsb", name != "unusable");
+                    releases->setProperty("localFile", QVariantMap{{"iso", other ? "/home/user/debian-live-13.2.0-amd64-kde.iso" : ""}});
+                    window->setProperty("choiceKey", other ? "local" : "");
                     releases->setProperty("available", name != "offline");
                     releases->setProperty("catalogError",
                                           name == "offline" ? QCoreApplication::translate("ReleaseManager", "The Ro-ASD release server cannot be reached right now. Your internet connection is working; try again later.") : QString());
@@ -394,11 +401,15 @@ int main(int argc, char *argv[])
                     variant->setProperty("reconnecting", name == "reconnecting");
                     variant->setProperty("errorString", name.endsWith("ailed") ? QCoreApplication::translate("WriteJob", "The data read back from the drive does not match the image. Your drive is probably damaged.") : QString());
                     window->setProperty("withDownload", true);
-                    window->setProperty("target", name == "choose" || name == "nodrive" || name == "offline" ? QVariant::fromValue<QObject *>(nullptr) : mock->property("drive"));
+                    window->setProperty("target", name == "choose" || name == "otherChoose" || name == "unusable" || name == "nodrive" || name == "offline" ? QVariant::fromValue<QObject *>(nullptr) : mock->property("drive"));
                     window->setProperty("running", state.running);
                     if (state.flag)
                         window->setProperty(state.flag, true);
-                    const QString expected = name == "reconnecting" ? QStringLiteral("download") : name == "stop" ? QStringLiteral("write") : QString::fromLatin1(name);
+                    const QString expected = name == "reconnecting" ? QStringLiteral("download")
+                        : name == "stop" || name == "otherWrite"    ? QStringLiteral("write")
+                        : name == "otherDone"                       ? QStringLiteral("done")
+                        : name == "otherChoose"                     ? QStringLiteral("choose")
+                                                                    : QString::fromLatin1(name);
                     app.processEvents();
                     app.processEvents();
                     if (window->property("phase").toString() != expected) {

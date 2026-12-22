@@ -16,7 +16,4 @@
     <qresource prefix="/shaders">
         <file alias="wave.frag.qsb">shaders/wave.frag.qsb</file>
     </qresource>
-    <qresource prefix="/theme">
-        <file alias="ro-colors.json">data/theme/ro-colors.json</file>
-    </qresource>
 </RCC>
